@@ -1,6 +1,6 @@
 # What Improved (SVH v1 → SVH v2) — Executive Transformation Ledger
 
-> **Navigation:** [Repository Home](../README.md) &nbsp;|&nbsp; [Architecture Guide](../GUIDE_Architecture_and_V1_to_V2_Improvements.md) &nbsp;|&nbsp; **What Improved** &nbsp;|&nbsp; [Where the Conjecture Stands](../where-the-conjecture-stands/README.md)
+> **Navigation:** [Repository Home](../README.md) &nbsp;|&nbsp; [Theorem Census](../THEOREM_CENSUS.md) &nbsp;|&nbsp; [Architecture Guide](../GUIDE_Architecture_and_V1_to_V2_Improvements.md) &nbsp;|&nbsp; **What Improved** &nbsp;|&nbsp; [Where the Conjecture Stands](../where-the-conjecture-stands/README.md)
 
 This folder documents **every concrete mathematical, formal-verification, algorithmic, applied, and graphical improvement** implemented between SVH v1 ([`svh-beal-conjecture`](https://github.com/svh-silverhorses/svh-beal-conjecture) + [`svh-fractions-to-complexplane-step-by-step-unified-textbook`](https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook)) and **SVH Unified Synthesis v2** — scored on the exact same open equations ($\mathcal{P}, \mathcal{R}, \mathcal{T}, \mathcal{U}_{\text{geo}}$) established in [`svh-theorem-comparison-parsability-practicality-atlas`](https://github.com/svh-silverhorses/svh-theorem-comparison-parsability-practicality-atlas).
 

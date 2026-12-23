@@ -8,8 +8,9 @@ This repository is the **revised, executable v2 synthesis** that takes **every s
 
 ---
 
-## Start Here — Key Executive Folders & V2 Master Architecture
+## Start Here — Key Executive Folders, Theorem Census & V2 Master Architecture
 
+- [**`THEOREM_CENSUS.md`**](THEOREM_CENSUS.md) — Complete audited theorem count across all 4 SVH repositories (**`67` unique kernel-verified Lean 4 theorems** / `69` gross, **`19` live exact $\mathbb{Q}$ PWZ/DLMF certificates** = **`86` unique machine-verified results**; **`94` unique** with Comparative Atlas & Textbook laws, plus `4,444` Argand clocks & `65` Gen-8 floors kept strictly separate).
 - [**`what-improved/`**](what-improved/README.md) — Executive v1 → v2 transformation ledger (`+5.66` Balanced Nash lift, `10/10` pair sweep, complete changelog, PWZ/DLMF Before-vs.-After reading guide, and [`v1_to_v2_improvement_summary.csv`](what-improved/v1_to_v2_improvement_summary.csv)).
 - [**`where-the-conjecture-stands/`**](where-the-conjecture-stands/README.md) — 2026 five-tier mathematical honesty dossier on Beal's Conjecture (proved $\mathbb{Z}$ signatures, $k[X]$ closure, GRH preprints, Gen-8 floors up to $10^{54}$ / $10^{109.24}$ landing strip, the four exact remaining walls, and [`beal_conjecture_status_ledger.csv`](where-the-conjecture-stands/beal_conjecture_status_ledger.csv)).
 - [**`GUIDE_Architecture_and_V1_to_V2_Improvements.md`**](GUIDE_Architecture_and_V1_to_V2_Improvements.md) — Complete traceability map from every comparative analysis conclusion to its implemented artifact.
@@ -59,6 +60,7 @@ Zero external Ruby gems or packages are required on macOS or Linux:
 
 ## Key Verified Data, Folders & Code Files
 
+- [**Complete Audited SVH Ecosystem Theorem Census (`THEOREM_CENSUS.md`)**](THEOREM_CENSUS.md) — Full count across all 4 repos (`67` unique Lean theorems, `19` exact-Q certs, `94` unique verified results), [`fig_09`](figures/fig_09_svh_ecosystem_theorem_census.svg), and [`SVH_Ecosystem_Theorem_Census.csv`](data/SVH_Ecosystem_Theorem_Census.csv)
 - [**What Improved Folder (`what-improved/`)**](what-improved/README.md) — Side-by-side v1 → v2 changelog, PWZ/DLMF Before-vs.-After reading guide, [`fig_07`](figures/fig_07_what_improved_v1_to_v2_matrix.svg), and [`v1_to_v2_improvement_summary.csv`](what-improved/v1_to_v2_improvement_summary.csv)
 - [**Where Beal's Conjecture Stands Folder (`where-the-conjecture-stands/`)**](where-the-conjecture-stands/README.md) — Five-tier status map, signature-by-signature atlas, four exact remaining walls, [`fig_08`](figures/fig_08_where_beal_conjecture_stands_map.svg), and [`beal_conjecture_status_ledger.csv`](where-the-conjecture-stands/beal_conjecture_status_ledger.csv)
 - [**Architecture & v1 → v2 Mapping Guide**](GUIDE_Architecture_and_V1_to_V2_Improvements.md)

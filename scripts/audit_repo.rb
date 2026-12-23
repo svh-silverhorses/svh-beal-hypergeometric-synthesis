@@ -8,10 +8,11 @@ require 'open3'
 ROOT = File.expand_path('..', __dir__)
 issues = []
 
-# 1. Verify all 4 required CSV files and exact row counts
+# 1. Verify all 5 required CSV files and exact row counts
 csv_expectations = [
   ['data/SVH_PWZ_DLMF_Verified_Certificates.csv', 19],
   ['data/SVH_v1_vs_v2_Improvement_Ledger.csv', 10],
+  ['data/SVH_Ecosystem_Theorem_Census.csv', 12],
   ['what-improved/v1_to_v2_improvement_summary.csv', 6],
   ['where-the-conjecture-stands/beal_conjecture_status_ledger.csv', 14]
 ]
@@ -36,9 +37,9 @@ else
   issues << 'Missing scripts/svh_pwz_dlmf_engine.rb'
 end
 
-# 3. Validate all 9 SVG figures (REXML well-formedness + zero '!' + Rule 20: zero raw ASCII math leaks)
+# 3. Validate all 10 SVG figures (REXML well-formedness + zero '!' + Rule 20: zero raw ASCII math leaks)
 svg_files = Dir.glob(File.join(ROOT, 'figures', '*.svg')).sort
-issues << "Expected 9 SVG files, got #{svg_files.length}" unless svg_files.length == 9
+issues << "Expected 10 SVG files, got #{svg_files.length}" unless svg_files.length == 10
 
 ASCII_MATH_BANNED = [
   /theta\^|theta\+/i,
@@ -80,14 +81,14 @@ svg_files.each do |svg|
   end
 end
 
-# 4. Audit all 15 Markdown files across 20 strict GitHub MathJax + SVH style rules
+# 4. Audit all 16 Markdown files across 20 strict GitHub MathJax + SVH style rules
 md_files = (
   Dir.glob(File.join(ROOT, '*.md')) +
   Dir.glob(File.join(ROOT, 'revisions', '*.md')) +
   Dir.glob(File.join(ROOT, 'what-improved', '*.md')) +
   Dir.glob(File.join(ROOT, 'where-the-conjecture-stands', '*.md'))
 ).sort
-issues << "Expected 15 Markdown files, got #{md_files.length}" unless md_files.length == 15
+issues << "Expected 16 Markdown files, got #{md_files.length}" unless md_files.length == 16
 
 md_files.each do |path|
   rel = path.sub("#{ROOT}/", '')
@@ -218,7 +219,7 @@ md_files.each do |path|
 end
 
 if issues.empty?
-  puts "AUDIT PASSED (20/20 RULES): 0 issues across #{md_files.length} Markdown files, #{svg_files.length} typeset bold SVGs, 4 CSVs, and 19/19 live PWZ/DLMF certificates."
+  puts "AUDIT PASSED (20/20 RULES): 0 issues across #{md_files.length} Markdown files, #{svg_files.length} typeset bold SVGs, 5 CSVs, and 19/19 live PWZ/DLMF certificates."
   exit 0
 else
   warn "AUDIT FAILED (#{issues.length} issues):"
