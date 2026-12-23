@@ -8,22 +8,21 @@ require 'open3'
 ROOT = File.expand_path('..', __dir__)
 issues = []
 
-# 1. Verify required CSV files and exact row counts
-cert_csv = File.join(ROOT, 'data', 'SVH_PWZ_DLMF_Verified_Certificates.csv')
-ledger_csv = File.join(ROOT, 'data', 'SVH_v1_vs_v2_Improvement_Ledger.csv')
-
-if File.exist?(cert_csv)
-  rows = CSV.read(cert_csv, headers: true)
-  issues << "Cert CSV: expected 19 rows, got #{rows.length}" unless rows.length == 19
-else
-  issues << 'Missing data/SVH_PWZ_DLMF_Verified_Certificates.csv'
-end
-
-if File.exist?(ledger_csv)
-  rows = CSV.read(ledger_csv, headers: true)
-  issues << "Ledger CSV: expected 10 rows, got #{rows.length}" unless rows.length == 10
-else
-  issues << 'Missing data/SVH_v1_vs_v2_Improvement_Ledger.csv'
+# 1. Verify all 4 required CSV files and exact row counts
+csv_expectations = [
+  ['data/SVH_PWZ_DLMF_Verified_Certificates.csv', 19],
+  ['data/SVH_v1_vs_v2_Improvement_Ledger.csv', 10],
+  ['what-improved/v1_to_v2_improvement_summary.csv', 6],
+  ['where-the-conjecture-stands/beal_conjecture_status_ledger.csv', 14]
+]
+csv_expectations.each do |rel_csv, expected_rows|
+  full = File.join(ROOT, rel_csv)
+  if File.exist?(full)
+    rows = CSV.read(full, headers: true)
+    issues << "#{rel_csv}: expected #{expected_rows} rows, got #{rows.length}" unless rows.length == expected_rows
+  else
+    issues << "Missing #{rel_csv}"
+  end
 end
 
 # 2. Live execution check of the exact-Rational PWZ/DLMF Ruby engine
@@ -37,34 +36,67 @@ else
   issues << 'Missing scripts/svh_pwz_dlmf_engine.rb'
 end
 
-# 3. Validate all 7 SVG figures (REXML well-formedness + zero non-factorial '!' + bold palette check)
+# 3. Validate all 9 SVG figures (REXML well-formedness + zero '!' + Rule 20: zero raw ASCII math leaks)
 svg_files = Dir.glob(File.join(ROOT, 'figures', '*.svg')).sort
-issues << "Expected 7 SVG files, got #{svg_files.length}" unless svg_files.length == 7
+issues << "Expected 9 SVG files, got #{svg_files.length}" unless svg_files.length == 9
+
+ASCII_MATH_BANNED = [
+  /theta\^|theta\+/i,
+  /Gamma\(/,
+  /delta_p/,
+  /\bgamma in Z\b/,
+  /10\^[0-9]/,
+  /\b2\^[nN]\b/,
+  /\bk\^2\b/,
+  /\br\^4\b/,
+  /\bt\^6\b/,
+  /\bA\^3\/B\^4\b/,
+  /\bX_ns\+|\bX_s\+/,
+  /\bW_6\b/,
+  /\bC0_max\b/,
+  /\bDelta_F\b/,
+  /\bsum\(b\)/,
+  /\|<a b>\|/,
+  /\s->\s|\s=>\s|\s<=\s|\s>=\s/
+].freeze
+
 svg_files.each do |svg|
   raw = File.read(svg, encoding: 'UTF-8')
   begin
-    REXML::Document.new(raw)
+    doc = REXML::Document.new(raw)
+    doc.elements.each('//text') do |el|
+      full_txt = el.texts.map(&:value).join + el.elements.map { |c| c.text.to_s }.join
+      if full_txt.include?('!')
+        issues << "#{File.basename(svg)}: text contains exclamation point: #{full_txt}"
+      end
+      ASCII_MATH_BANNED.each do |pat|
+        if full_txt.match?(pat)
+          issues << "#{File.basename(svg)}: raw ASCII math (#{pat.source}) in text: #{full_txt}"
+        end
+      end
+    end
   rescue => e
     issues << "#{File.basename(svg)}: XML parse error: #{e.message}"
   end
-  # Strip XML comments <!-- ... --> before checking for exclamation points
-  no_comments = raw.gsub(/<!--.*?-->/m, '')
-  if no_comments.match?(/(?<![0-9a-zA-Z\)\]])!/) || no_comments.match?(/[a-zA-Z]{2,}!/)
-    issues << "#{File.basename(svg)}: contains non-factorial exclamation point"
-  end
 end
 
-# 4. Audit all Markdown files across 16 strict GitHub MathJax + SVH style rules
-md_files = (Dir.glob(File.join(ROOT, '*.md')) + Dir.glob(File.join(ROOT, 'revisions', '*.md'))).sort
-issues << "Expected 9 Markdown files, got #{md_files.length}" unless md_files.length == 9
+# 4. Audit all 15 Markdown files across 20 strict GitHub MathJax + SVH style rules
+md_files = (
+  Dir.glob(File.join(ROOT, '*.md')) +
+  Dir.glob(File.join(ROOT, 'revisions', '*.md')) +
+  Dir.glob(File.join(ROOT, 'what-improved', '*.md')) +
+  Dir.glob(File.join(ROOT, 'where-the-conjecture-stands', '*.md'))
+).sort
+issues << "Expected 15 Markdown files, got #{md_files.length}" unless md_files.length == 15
 
 md_files.each do |path|
   rel = path.sub("#{ROOT}/", '')
   content = File.read(path, encoding: 'UTF-8')
   lines = content.lines
 
-  # Count math spans (keep well under GitHub's 500 MathJax limit per file)
-  inline_count = content.scan(/(?<!\$)\$(?!\$)(?:`[^`]+`|[^$\n]+?)(?<!\$)\$(?!\$)/).length
+  # Ignore escaped \$ when counting math spans
+  clean_for_count = content.gsub('\\$', '')
+  inline_count = clean_for_count.scan(/(?<!\$)\$(?!\$)(?:`[^`]+`|[^$\n]+?)(?<!\$)\$(?!\$)/).length
   display_count = content.scan(/^\$\$$/).length / 2
   total_math = inline_count + display_count
   issues << "#{rel}: math expression count #{total_math} exceeds 450 safety threshold" if total_math > 450
@@ -113,9 +145,8 @@ md_files.each do |path|
       end
     end
 
-    # Ignore image markdown lines ![alt](...) when checking exclamation marks
-    line_no_images = line.gsub(/!\[[^\]]*\]\([^)]*\)/, '')
-    # First protect $`...`$ math spans, then remove non-math `...` code spans
+    # Ignore image markdown lines ![alt](...) and escaped currency \$
+    line_no_images = line.gsub(/!\[[^\]]*\]\([^)]*\)/, '').gsub('\\$', 'USD')
     bt_math_spans = []
     protected_line = line_no_images.gsub(/\$`([^`]+)`\$/) do
       bt_math_spans << Regexp.last_match(1)
@@ -133,7 +164,7 @@ md_files.each do |path|
     issues << "#{rel}:#{ln}: disallowed \\operatorname" if line_no_code.include?('\operatorname') || bt_math_spans.any? { |s| s.include?('\operatorname') }
     issues << "#{rel}:#{ln}: deprecated phrase 'rim tan'" if prose_only.match?(/\brim tan\b/i)
 
-    # Rule 8-12: Inline math hygiene checks
+    # Rules 8-12: Inline math hygiene checks
     bt_math_spans.each do |expr|
       issues << "#{rel}:#{ln}: use ^{\\ast} instead of ^* in inline math: #{expr}" if expr.include?('^*')
       issues << "#{rel}:#{ln}: raw < or > inside inline math: #{expr}" if expr.match?(/(?<![\\a-zA-Z])[<>](?!=)/)
@@ -149,10 +180,9 @@ md_files.each do |path|
     issues << "#{rel}:#{ln}: adjacent $–$ or $-$ pattern" if line_no_code.match?(/\$[–—-]\$/)
     issues << "#{rel}:#{ln}: hyphen directly before $ (word-$)" if line_no_code.match?(/[A-Za-z]-\$(?!`)/)
 
-    # Rule 14: No $ inside markdown links [text](url)
+    # Rules 14 & 16: No $ inside markdown links + verify local links exist
     line_no_images.scan(/\[([^\]]+)\]\(([^)]+)\)/) do |ltxt, lurl|
       issues << "#{rel}:#{ln}: math $ inside link text: [#{ltxt}]" if ltxt.include?('$')
-      # Rule 16: Verify local relative links exist
       unless lurl.start_with?('http://', 'https://', '#')
         target = File.expand_path(lurl.split('#').first, File.dirname(path))
         issues << "#{rel}:#{ln}: broken local link -> #{lurl}" unless File.exist?(target)
@@ -168,7 +198,7 @@ md_files.each do |path|
       issues << "#{rel}:#{ln}: >=2 underscores in standard $...$ on one line (use $`...`$ for GitHub CommonMark safety)"
     end
 
-    # Rule 18: Forbid *...* italics wrapping inline math $...$ (GitHub skips MathJax inside <em>)
+    # Rule 18: Forbid *...* italics wrapping inline math $...$
     line_no_bold = line_no_code.gsub(/\*\*[^*\n]+?\*\*/, '')
     line_no_bold.scan(/(?<!\*)\*([^*\n]+?)\*(?!\*)/) do |m|
       if m[0].include?('$') || m[0].include?('@@BTMATH')
@@ -176,7 +206,7 @@ md_files.each do |path|
       end
     end
 
-    # Rule 19: Forbid escaped braces \{ or \} in standard $...$ inside GFM table rows (use $`\lbrace ... \rbrace`$)
+    # Rule 19: Forbid raw \{ or \} in standard $...$ inside GFM table rows
     if stripped.start_with?('|')
       line_no_code.scan(/(?<!\$)\$([^$\n]+?)\$(?!\$)/) do |m|
         if m[0].include?('\{') || m[0].include?('\}')
@@ -188,7 +218,7 @@ md_files.each do |path|
 end
 
 if issues.empty?
-  puts "AUDIT PASSED: 0 issues across #{md_files.length} Markdown files, #{svg_files.length} bold SVGs, 2 CSVs, and 19/19 live PWZ/DLMF certificates."
+  puts "AUDIT PASSED (20/20 RULES): 0 issues across #{md_files.length} Markdown files, #{svg_files.length} typeset bold SVGs, 4 CSVs, and 19/19 live PWZ/DLMF certificates."
   exit 0
 else
   warn "AUDIT FAILED (#{issues.length} issues):"

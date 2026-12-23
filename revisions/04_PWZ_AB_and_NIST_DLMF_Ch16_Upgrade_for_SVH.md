@@ -95,7 +95,9 @@ $$
 \left[\vartheta^3 - t\left(\vartheta + \frac{2}{3}\right)\left(\vartheta + \frac{11}{12}\right)\left(\vartheta + \frac{17}{12}\right)\right] G(t) = 0.
 $$
 
-Our engine [`svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) verifies this ODE with **`0/1` exact rational residual across every coefficient $m = 1 \dots 25$** (`DLMF-16.8`), immediately yielding the complete Riemann–Fuchsian local exponent table at all three regular singularities $\{0, 1, \infty\} \subset \Phi$:
+> **How to Read $\vartheta$ in Plain English:** The Euler log-derivative operator $\vartheta = t \frac{d}{dt}$ acts on any power $t^m$ simply by multiplying it by its exponent $m$ ($\vartheta(t^m) = m t^m$, so $\vartheta^3(t^m) = m^3 t^m$). Applying the bracketed operator above to $`G(t) = \sum_{m \ge 0} b_m t^m`$ immediately reads off the exact coefficient law $`m^3 b_m = \left(m - \frac{1}{3}\right)\left(m - \frac{1}{12}\right)\left(m + \frac{5}{12}\right) b_{m-1}`$.
+
+Our engine [`svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) verifies this ODE with **`0/1` exact rational residual across every coefficient $m = 1 \dots 25$** (`DLMF-16.8`), immediately yielding the complete Riemann–Fuchsian local exponent table at all three regular singularities $`\lbrace 0, 1, \infty \rbrace \subset \Phi`$:
 
 | Regular Singularity in $\Phi$ | Exact Local Exponents (DLMF §16.8.6) | Geometric & Analytic Interpretation for SVH |
 | :---: | :---: | :--- |

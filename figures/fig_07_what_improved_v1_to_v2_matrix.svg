@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-label="What Improved From SVH v1 to v2 Across All 10 Pairs">
+  <title>What Improved From SVH v1 to v2 Across All 10 Pairs</title>
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accentStripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="45%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="v1Bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="extBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="v2Bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="v1BarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="extBarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <linearGradient id="v2BarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="1117" height="677" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="18" y="18" width="1084" height="78" rx="12" fill="url(#hdrGrad)" filter="url(#cardShadow)"/>
+<rect x="18" y="90" width="1084" height="6" rx="3" fill="url(#accentStripe)"/>
+<text x="38" y="51" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20.5" font-weight="800">What Improved (SVH v1 → v2): Balanced Nash Uplift Across All 10 Pairs</text>
+<text x="38" y="75" fill="#E2E8F0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8" font-weight="500">Blue Dot = SVH v1  ·  Orange Diamond = External Peer  ·  Green Dot = SVH v2 Implemented  ·  Scale: 50 to 100</text>
+
+
+<!-- Legend Row -->
+<circle cx="52" cy="116" r="7" fill="#0284C7" stroke="#0C4A6E" stroke-width="2"/>
+<text x="68" y="121" fill="#0C4A6E" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800">SVH v1 Baseline</text>
+<polygon points="212,108 220,116 212,124 204,116" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
+<text x="228" y="121" fill="#7C2D12" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800">External Peer Benchmark</text>
+<circle cx="424" cy="116" r="8" fill="#10B981" stroke="#064E3B" stroke-width="2"/>
+<text x="440" y="121" fill="#064E3B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800">SVH v2 Revised Implementation</text>
+<rect x="668" y="106" width="16" height="16" rx="4" fill="#047857"/>
+<text x="692" y="121" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800">Green Pill = Flipped v1 Deficit Into v2 Lead (4B &amp; 5B)</text>
+
+<line x1="344.0" y1="146" x2="344.0" y2="578" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="344.0" y="138" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800">50</text>
+<line x1="452.0" y1="146" x2="452.0" y2="578" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="452.0" y="138" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800">60</text>
+<line x1="560.0" y1="146" x2="560.0" y2="578" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="560.0" y="138" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800">70</text>
+<line x1="668.0" y1="146" x2="668.0" y2="578" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="668.0" y="138" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800">80</text>
+<line x1="776.0" y1="146" x2="776.0" y2="578" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="776.0" y="138" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800">90</text>
+<line x1="884.0" y1="146" x2="884.0" y2="578" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="884.0" y="138" text-anchor="middle" fill="#334155" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800">100</text>
+<rect x="24" y="148" width="1072" height="38" rx="6" fill="#F8FAFC"/>
+<text x="36" y="171" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700">1A · Mathlib4 Infinite-Family PR</text>
+<line x1="705.6" y1="166" x2="746.7" y2="166" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+<polygon points="673.0,158 681.0,166 673.0,174 665.0,166" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
+<circle cx="705.6" cy="166" r="7.5" fill="#0284C7" stroke="#0C4A6E" stroke-width="2.0"/>
+<circle cx="746.7" cy="166" r="8.5" fill="#10B981" stroke="#064E3B" stroke-width="2.2"/>
+<rect x="904" y="154" width="182" height="24" rx="6" fill="#0F172A"/>
+<text x="995" y="170" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">83.5 → 87.3 (+3.8)</text>
+<rect x="24" y="190" width="1072" height="38" rx="6" fill="#FFFFFF"/>
+<text x="36" y="213" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700">1B · Dual Archimedean / Buium Wall</text>
+<line x1="630.4" y1="208" x2="673.7" y2="208" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+<polygon points="424.0,200 432.0,208 424.0,216 416.0,208" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
+<circle cx="630.4" cy="208" r="7.5" fill="#0284C7" stroke="#0C4A6E" stroke-width="2.0"/>
+<circle cx="673.7" cy="208" r="8.5" fill="#10B981" stroke="#064E3B" stroke-width="2.2"/>
+<rect x="904" y="196" width="182" height="24" rx="6" fill="#0F172A"/>
+<text x="995" y="212" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">76.5 → 80.5 (+4.0)</text>
+<rect x="24" y="232" width="1072" height="38" rx="6" fill="#F8FAFC"/>
+<text x="36" y="255" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700">2A · Infinite A03 (p ≡ 11, 13 mod 24)</text>
+<line x1="647.4" y1="250" x2="697.2" y2="250" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+<polygon points="550.2,242 558.2,250 550.2,258 542.2,250" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
+<circle cx="647.4" cy="250" r="7.5" fill="#0284C7" stroke="#0C4A6E" stroke-width="2.0"/>
+<circle cx="697.2" cy="250" r="8.5" fill="#10B981" stroke="#064E3B" stroke-width="2.2"/>
+<rect x="904" y="238" width="182" height="24" rx="6" fill="#0F172A"/>
+<text x="995" y="254" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">78.1 → 82.7 (+4.6)</text>
+<rect x="24" y="274" width="1072" height="38" rx="6" fill="#FFFFFF"/>
+<text x="36" y="297" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700">2B · BDMTV X<tspan baseline-shift="sub" font-size="72%">ns</tspan><tspan baseline-shift="super" font-size="72%">+</tspan>(13) + A03 Stack</text>
+<line x1="586.7" y1="292" x2="681.3" y2="292" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+<polygon points="538.3,284 546.3,292 538.3,300 530.3,292" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
+<circle cx="586.7" cy="292" r="7.5" fill="#0284C7" stroke="#0C4A6E" stroke-width="2.0"/>
+<circle cx="681.3" cy="292" r="8.5" fill="#10B981" stroke="#064E3B" stroke-width="2.2"/>
+<rect x="904" y="280" width="182" height="24" rx="6" fill="#0F172A"/>
+<text x="995" y="296" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">72.5 → 81.2 (+8.8)</text>
+<rect x="24" y="316" width="1072" height="38" rx="6" fill="#F8FAFC"/>
+<text x="36" y="339" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700">3A · Landing Strip vs. Pasten Chasm</text>
+<line x1="689.3" y1="334" x2="731.0" y2="334" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+<polygon points="411.3,326 419.3,334 411.3,342 403.3,334" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
+<circle cx="689.3" cy="334" r="7.5" fill="#0284C7" stroke="#0C4A6E" stroke-width="2.0"/>
+<circle cx="731.0" cy="334" r="8.5" fill="#10B981" stroke="#064E3B" stroke-width="2.2"/>
+<rect x="904" y="322" width="182" height="24" rx="6" fill="#0F172A"/>
+<text x="995" y="338" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">82.0 → 85.8 (+3.9)</text>
+<rect x="24" y="358" width="1072" height="38" rx="6" fill="#FFFFFF"/>
+<text x="36" y="381" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700">3B · Gen-8 Mesh + Live Cert Export</text>
+<line x1="642.0" y1="376" x2="682.5" y2="376" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+<polygon points="609.1,368 617.1,376 609.1,384 601.1,376" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
+<circle cx="642.0" cy="376" r="7.5" fill="#0284C7" stroke="#0C4A6E" stroke-width="2.0"/>
+<circle cx="682.5" cy="376" r="8.5" fill="#10B981" stroke="#064E3B" stroke-width="2.2"/>
+<rect x="904" y="364" width="182" height="24" rx="6" fill="#0F172A"/>
+<text x="995" y="380" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">77.6 → 81.3 (+3.8)</text>
+<rect x="24" y="400" width="1072" height="38" rx="6" fill="#F8FAFC"/>
+<text x="36" y="423" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700">4A · Zero-Wall + DLMF §16.2/§16.8 ODE</text>
+<line x1="562.8" y1="418" x2="670.0" y2="418" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+<polygon points="547.4,410 555.4,418 547.4,426 539.4,418" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
+<circle cx="562.8" cy="418" r="7.5" fill="#0284C7" stroke="#0C4A6E" stroke-width="2.0"/>
+<circle cx="670.0" cy="418" r="8.5" fill="#10B981" stroke="#064E3B" stroke-width="2.2"/>
+<rect x="904" y="406" width="182" height="24" rx="6" fill="#0F172A"/>
+<text x="995" y="422" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">70.3 → 80.2 (+9.9)</text>
+<rect x="24" y="442" width="1072" height="38" rx="6" fill="#FFFFFF"/>
+<text x="36" y="465" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700">4B · Ch03 + PWZ (A=B) &amp; DLMF Ch. 16</text>
+<line x1="731.0" y1="460" x2="804.8" y2="460" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+<polygon points="747.0,452 755.0,460 747.0,468 739.0,460" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
+<circle cx="731.0" cy="460" r="7.5" fill="#0284C7" stroke="#0C4A6E" stroke-width="2.0"/>
+<circle cx="804.8" cy="460" r="8.5" fill="#10B981" stroke="#064E3B" stroke-width="2.2"/>
+<rect x="904" y="448" width="182" height="24" rx="6" fill="#047857"/>
+<text x="995" y="464" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">85.8 → 92.7 (+6.8 FLIP)</text>
+<rect x="24" y="484" width="1072" height="38" rx="6" fill="#F8FAFC"/>
+<text x="36" y="507" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700">5A · 4,444 Clocks + Needham Φ Bridge</text>
+<line x1="733.6" y1="502" x2="778.1" y2="502" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+<polygon points="704.8,494 712.8,502 704.8,510 696.8,502" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
+<circle cx="733.6" cy="502" r="7.5" fill="#0284C7" stroke="#0C4A6E" stroke-width="2.0"/>
+<circle cx="778.1" cy="502" r="8.5" fill="#10B981" stroke="#064E3B" stroke-width="2.2"/>
+<rect x="904" y="490" width="182" height="24" rx="6" fill="#0F172A"/>
+<text x="995" y="506" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">86.1 → 90.2 (+4.1)</text>
+<rect x="24" y="526" width="1072" height="38" rx="6" fill="#FFFFFF"/>
+<text x="36" y="549" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700">5B · Stochastic AHM + DFT + HZ Split</text>
+<line x1="683.2" y1="544" x2="757.7" y2="544" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+<polygon points="735.6,536 743.6,544 735.6,552 727.6,544" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
+<circle cx="683.2" cy="544" r="7.5" fill="#0284C7" stroke="#0C4A6E" stroke-width="2.0"/>
+<circle cx="757.7" cy="544" r="8.5" fill="#10B981" stroke="#064E3B" stroke-width="2.2"/>
+<rect x="904" y="532" width="182" height="24" rx="6" fill="#047857"/>
+<text x="995" y="548" text-anchor="middle" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">81.4 → 88.3 (+6.9 FLIP)</text>
+
+
+<rect x="24" y="592" width="1072" height="68" rx="12" fill="#0F172A" filter="url(#cardShadow)"/>
+<text x="44" y="619" fill="#6EE7B7" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="800">Every Single Pair Rose (+3.8 to +9.9 Points) — Zero Regressions Across All 10 Domains</text>
+<text x="44" y="643" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.8" font-weight="700">Biggest Jumps: 4A (+9.9) &amp; 2B (+8.8)  ·  Deficits Flipped: 4B (85.8 → 92.7 vs. 87.3) &amp; 5B (81.4 → 88.3 vs. 86.3)  ·  10/10 Sweep</text>
+
+</svg>

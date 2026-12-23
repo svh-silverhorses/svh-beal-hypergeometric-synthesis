@@ -8,9 +8,11 @@ This repository is the **revised, executable v2 synthesis** that takes **every s
 
 ---
 
-## Start Here — V2 Master Architecture & Verified V1 → V2 Uplift
+## Start Here — Key Executive Folders & V2 Master Architecture
 
-Scan the visual blueprint below for all six implemented upgrades, or read the complete mapping from every comparative analysis conclusion in [**`GUIDE_Architecture_and_V1_to_V2_Improvements.md`**](GUIDE_Architecture_and_V1_to_V2_Improvements.md).
+- [**`what-improved/`**](what-improved/README.md) — Executive v1 → v2 transformation ledger (`+5.66` Balanced Nash lift, `10/10` pair sweep, complete changelog, PWZ/DLMF Before-vs.-After reading guide, and [`v1_to_v2_improvement_summary.csv`](what-improved/v1_to_v2_improvement_summary.csv)).
+- [**`where-the-conjecture-stands/`**](where-the-conjecture-stands/README.md) — 2026 five-tier mathematical honesty dossier on Beal's Conjecture (proved $\mathbb{Z}$ signatures, $k[X]$ closure, GRH preprints, Gen-8 floors up to $10^{54}$ / $10^{109.24}$ landing strip, the four exact remaining walls, and [`beal_conjecture_status_ledger.csv`](where-the-conjecture-stands/beal_conjecture_status_ledger.csv)).
+- [**`GUIDE_Architecture_and_V1_to_V2_Improvements.md`**](GUIDE_Architecture_and_V1_to_V2_Improvements.md) — Complete traceability map from every comparative analysis conclusion to its implemented artifact.
 
 ![SVH Unified Synthesis v2 Architecture Blueprint](figures/fig_00_v2_unified_synthesis_blueprint.svg)
 
@@ -39,7 +41,7 @@ Scored identically using the open equations ($\mathcal{P}, \mathcal{R}, \mathcal
 | **Rev 03** | Analysis 03 — Proof-Collision vs. Pasten Chasm | Live Landing-Strip Calculator inside [`svh_pwz_dlmf_engine.rb`](scripts/svh_pwz_dlmf_engine.rb) | Certifies $`C_0^{\max}`$ from $10^{21.15}$ up to **$10^{109.24}$** on `(4, 5, 23)` at $10^{54}$ | [Revision 03](revisions/03_Proof_Collision_Landing_Strip_vs_Pasten_Subexponential_Chasm.md) |
 | **Rev 04** | Analysis 04 — **PWZ (*A=B*) & NIST DLMF Ch. 16** | Exact-`Rational` Gosper, WZ 1-line certs, Picard–Fuchs ODE & Clausen solver | **`19/19` live certs passed**; Pair 4B jumps to **`92.7`** (new #1 overall, beating `87.3`) | [Revision 04](revisions/04_PWZ_AB_and_NIST_DLMF_Ch16_Upgrade_for_SVH.md) |
 | **Rev 05** | Analysis 05 — Needham + Stochastic AHM + DFT + Optics | General Normal/Exp/LogN Newsvendor + Simpson–DFT (`2.22e-16` err) + HZ split | Pair 5B jumps **`81.4 → 88.3` (`+6.9`)**, surpassing standalone external `86.3` | [Revision 05](revisions/05_Unified_Visual_CA_Stochastic_Newsvendor_DFT_and_Quantum_Optics.md) |
-| **Rev 06** | Analysis 06 — Re-Scoring & Pareto Frontier | [`scripts/build_v2_atlas.rb`](scripts/build_v2_atlas.rb) + 2 verified CSV ledgers + 7 bold SVGs | Balanced Nash **`79.37 → 85.03` (`+5.66`)** across all 10 pairs | [Revision 06](revisions/06_V1_to_V2_Quantitative_ReScoring_and_Pareto_Frontier.md) |
+| **Rev 06** | Analysis 06 — Re-Scoring & Pareto Frontier | [`scripts/build_v2_atlas.rb`](scripts/build_v2_atlas.rb) + 4 verified CSV ledgers + 9 typeset bold SVGs | Balanced Nash **`79.37 → 85.03` (`+5.66`)** across all 10 pairs | [Revision 06](revisions/06_V1_to_V2_Quantitative_ReScoring_and_Pareto_Frontier.md) |
 
 ---
 
@@ -55,8 +57,10 @@ Zero external Ruby gems or packages are required on macOS or Linux:
 
 ---
 
-## Key Verified Data & Code Files
+## Key Verified Data, Folders & Code Files
 
+- [**What Improved Folder (`what-improved/`)**](what-improved/README.md) — Side-by-side v1 → v2 changelog, PWZ/DLMF Before-vs.-After reading guide, [`fig_07`](figures/fig_07_what_improved_v1_to_v2_matrix.svg), and [`v1_to_v2_improvement_summary.csv`](what-improved/v1_to_v2_improvement_summary.csv)
+- [**Where Beal's Conjecture Stands Folder (`where-the-conjecture-stands/`)**](where-the-conjecture-stands/README.md) — Five-tier status map, signature-by-signature atlas, four exact remaining walls, [`fig_08`](figures/fig_08_where_beal_conjecture_stands_map.svg), and [`beal_conjecture_status_ledger.csv`](where-the-conjecture-stands/beal_conjecture_status_ledger.csv)
 - [**Architecture & v1 → v2 Mapping Guide**](GUIDE_Architecture_and_V1_to_V2_Improvements.md)
 - [**Executable PWZ (*A=B*) + NIST DLMF Ch. 16 Ruby Engine (`19/19` Exact-Q Certificates)**](scripts/svh_pwz_dlmf_engine.rb)
 - [**Mathlib4-Ready Lean 4 Upstream PR Module (Kernel-Verified: Infinite Family mod 24 & Odd-p Lock)**](lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean)
