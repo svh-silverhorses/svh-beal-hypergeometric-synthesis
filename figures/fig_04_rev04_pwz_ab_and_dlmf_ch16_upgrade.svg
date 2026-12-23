@@ -80,7 +80,7 @@
 <!-- Right Panel: NIST DLMF Ch. 16 Unification With SVH Rank-3 3F2 -->
 <rect x="560" y="114" width="516" height="492" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" filter="url(#cardShadow)"/>
 <rect x="560" y="114" width="516" height="38" rx="10" fill="#047857"/>
-<text x="578" y="139" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="800">NIST DLMF Ch. 16 Breakthroughs on SVH 3F2(2/3,11/12,17/12; 1,1; t)</text>
+<text x="578" y="138" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">NIST DLMF Ch. 16 Unification on SVH 3F2(2/3, 11/12, 17/12; 1, 1; t)</text>
 
 <rect x="578" y="166" width="480" height="86" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="2.0"/>
 <rect x="578" y="166" width="8" height="86" rx="3" fill="#047857"/>

@@ -435,7 +435,11 @@ c_bars.each_with_index do |(lbl, logc0, note, grad, dk), i|
   c3_svg << %(<text x="38" y="#{y + 23}" fill="#0F172A" font-family="#{FONT_SANS}" font-size="13.5" font-weight="700">#{esc(lbl)}</text>\n)
   c3_svg << %(<rect x="284" y="#{y + 4}" width="430" height="28" rx="6" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>\n)
   c3_svg << %(<rect x="284" y="#{y + 4}" width="#{format('%.1f', bw)}" height="28" rx="6" fill="#{grad}" stroke="#{dk}" stroke-width="1.8"/>\n)
-  c3_svg << %(<text x="#{format('%.1f', 284 + bw + 10)}" y="#{y + 23}" fill="#0F172A" font-family="#{FONT_MONO}" font-size="12.5" font-weight="800">10^#{format('%.2f', logc0)}</text>\n)
+  if bw > 310
+    c3_svg << %(<text x="#{format('%.1f', 284 + bw - 10)}" y="#{y + 23}" text-anchor="end" fill="#FFFFFF" font-family="#{FONT_MONO}" font-size="12.5" font-weight="800">10^#{format('%.2f', logc0)}</text>\n)
+  else
+    c3_svg << %(<text x="#{format('%.1f', 284 + bw + 10)}" y="#{y + 23}" fill="#0F172A" font-family="#{FONT_MONO}" font-size="12.5" font-weight="800">10^#{format('%.2f', logc0)}</text>\n)
+  end
   c3_svg << %(<text x="810" y="#{y + 23}" fill="#334155" font-family="#{FONT_MONO}" font-size="11.8" font-weight="700">#{esc(note)}</text>\n)
 end
 
@@ -508,7 +512,7 @@ fig04_body = <<~BODY
   <!-- Right Panel: NIST DLMF Ch. 16 Unification With SVH Rank-3 3F2 -->
   <rect x="560" y="114" width="516" height="492" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" filter="url(#cardShadow)"/>
   <rect x="560" y="114" width="516" height="38" rx="10" fill="#047857"/>
-  <text x="578" y="139" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="15" font-weight="800">NIST DLMF Ch. 16 Breakthroughs on SVH 3F2(2/3,11/12,17/12; 1,1; t)</text>
+  <text x="578" y="138" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="13.2" font-weight="800">NIST DLMF Ch. 16 Unification on SVH 3F2(2/3, 11/12, 17/12; 1, 1; t)</text>
 
   <rect x="578" y="166" width="480" height="86" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="2.0"/>
   <rect x="578" y="166" width="8" height="86" rx="3" fill="#047857"/>

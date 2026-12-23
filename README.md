@@ -22,11 +22,11 @@ Scored identically using the open equations ($\mathcal{P}, \mathcal{R}, \mathcal
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Parsability ($\mathcal{P}$)** | 83.70 | 59.43 | **85.22** | `+1.52` | **SVH v2 leads `+25.79`** |
 | **Practicality ($\mathcal{R}$)** | 87.88 | 74.82 | **91.95** | **`+4.07`** | **SVH v2 leads `+17.13`** (leads all `10/10` pairs) |
-| **Theoretical Scope & Depth ($\mathcal{T}$)** | 66.48 | **92.49** | 77.67 | **`+11.19`** | **External leads `+14.82`** *(honest gap: no unconditional $\mathbb{Z}$ Beal proof yet)* |
+| **Theoretical Scope & Depth ($\mathcal{T}$)** | 66.48 | **92.49** | 77.67 | **`+11.19`** | **External leads `+14.82`** (honest gap: no unconditional $\mathbb{Z}$ Beal proof yet) |
 | **Balanced Usefulness ($`\mathcal{U}_{\text{geo}}`$)** | 79.37 | 73.15 | **85.03** | **`+5.66`** | **SVH v2 leads `+11.88`** (`10/10` pairs; new #1 framework: **Pair 4B v2 at `92.7`**) |
 | **Educator / Student ($`\mathcal{U}_{\text{geo}}`$)** | 81.98 | 67.79 | **85.92** | **`+3.94`** | **SVH v2 leads `+18.13`** (`10/10` pairs) |
 | **Applied Engineer ($`\mathcal{U}_{\text{geo}}`$)** | 82.03 | 73.35 | **87.16** | **`+5.13`** | **SVH v2 leads `+13.81`** (`10/10` pairs) |
-| **Frontier Researcher ($`\mathcal{U}_{\text{geo}}`$)** | 73.72 | 81.60 | **82.07** | **`+8.35`** | **SVH v2 edges Nash Researcher `+0.47`** *(while trailing raw $\mathcal{T}$ honestly)* |
+| **Frontier Researcher ($`\mathcal{U}_{\text{geo}}`$)** | 73.72 | 81.60 | **82.07** | **`+8.35`** | **SVH v2 edges Nash Researcher `+0.47`** (while trailing raw $\mathcal{T}$ honestly) |
 
 ---
 

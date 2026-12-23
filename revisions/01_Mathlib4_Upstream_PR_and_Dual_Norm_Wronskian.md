@@ -56,6 +56,6 @@ Rather than presenting Buium's $p$-derivation $\delta_p(x) = \frac{x - x^p}{p}$ 
 | Pair | Metric | SVH v1 | External Peer | **SVH v2** | v1 → v2 Delta |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | **1A** | Parsability / Practicality / Depth ($\mathcal{P} / \mathcal{R} / \mathcal{T}$) | `90.3 / 87.5 / 72.1` | `62.2 / 88.8 / 96.9` | **`88.9 / 91.8 / 80.6`** | `-1.4 / +4.3 / +8.5` |
-| **1A** | **Balanced Nash Usefulness ($`\mathcal{U}_{\text{geo}}`$)** | `83.5` | `80.5` | **`87.3`** | **`+3.8`** *(now beats External on $\mathcal{R}$ too)* |
+| **1A** | **Balanced Nash Usefulness ($`\mathcal{U}_{\text{geo}}`$)** | `83.5` | `80.5` | **`87.3`** | **`+3.8`** (now beats External on $\mathcal{R}$ too) |
 | **1B** | Parsability / Practicality / Depth ($\mathcal{P} / \mathcal{R} / \mathcal{T}$) | `82.5 / 82.5 / 64.2` | `45.4 / 49.5 / 89.6` | **`83.7 / 86.5 / 70.8`** | `+1.2 / +4.0 / +6.6` |
 | **1B** | **Balanced Nash Usefulness ($`\mathcal{U}_{\text{geo}}`$)** | `76.5` | `57.4` | **`80.5`** | **`+4.0`** |

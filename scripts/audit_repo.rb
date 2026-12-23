@@ -167,6 +167,23 @@ md_files.each do |path|
     if std_math_underscores >= 2
       issues << "#{rel}:#{ln}: >=2 underscores in standard $...$ on one line (use $`...`$ for GitHub CommonMark safety)"
     end
+
+    # Rule 18: Forbid *...* italics wrapping inline math $...$ (GitHub skips MathJax inside <em>)
+    line_no_bold = line_no_code.gsub(/\*\*[^*\n]+?\*\*/, '')
+    line_no_bold.scan(/(?<!\*)\*([^*\n]+?)\*(?!\*)/) do |m|
+      if m[0].include?('$') || m[0].include?('@@BTMATH')
+        issues << "#{rel}:#{ln}: italic *...* wraps inline math (GitHub skips MathJax inside <em>)"
+      end
+    end
+
+    # Rule 19: Forbid escaped braces \{ or \} in standard $...$ inside GFM table rows (use $`\lbrace ... \rbrace`$)
+    if stripped.start_with?('|')
+      line_no_code.scan(/(?<!\$)\$([^$\n]+?)\$(?!\$)/) do |m|
+        if m[0].include?('\{') || m[0].include?('\}')
+          issues << "#{rel}:#{ln}: raw \\{ or \\} in standard $...$ inside table row (use $`\\lbrace ... \\rbrace`$)"
+        end
+      end
+    end
   end
 end
 

@@ -99,9 +99,9 @@ Our engine [`svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) verifie
 
 | Regular Singularity in $\Phi$ | Exact Local Exponents (DLMF §16.8.6) | Geometric & Analytic Interpretation for SVH |
 | :---: | :---: | :--- |
-| **$t = 0$** (Origin) | $\{0,\; 0,\; 0\}$ | **Maximal Unipotent Monodromy (`MUM(0)`):** triple degenerate exponent, identical to mirror-symmetry Calabi–Yau Picard–Fuchs periods. |
-| **$t = 1$** (Thermal Wall) | $\{0,\; 1,\; s\} = \{0,\; 1,\; -1\}$ | **Simple Planck Pole ($s = -1$):** drives $\mu(t) = \frac{t}{1 - t}$ divergence with exact residue $K = 0.7892164650$. |
-| **$t = \infty$** (Outer Plane) | $\left\{\frac{2}{3},\; \frac{11}{12},\; \frac{17}{12}\right\}$ | **Pairwise differences $\frac{1}{4}, \frac{1}{2}, \frac{3}{4} \notin \mathbb{Z}$:** guarantees **three pure power-series outer continuation branches with ZERO logarithms** via DLMF §16.8.8 connection formulas. |
+| **$t = 0$** (Origin) | $`\lbrace 0,\; 0,\; 0 \rbrace`$ | **Maximal Unipotent Monodromy (`MUM(0)`):** triple degenerate exponent, identical to mirror-symmetry Calabi–Yau Picard–Fuchs periods. |
+| **$t = 1$** (Thermal Wall) | $`\lbrace 0,\; 1,\; s \rbrace = \lbrace 0,\; 1,\; -1 \rbrace`$ | **Simple Planck Pole ($s = -1$):** drives $\mu(t) = \frac{t}{1 - t}$ divergence with exact residue $K = 0.7892164650$. |
+| **$t = \infty$** (Outer Plane) | $`\left\lbrace \frac{2}{3},\; \frac{11}{12},\; \frac{17}{12} \right\rbrace`$ | **Pairwise differences $\frac{1}{4}, \frac{1}{2}, \frac{3}{4} \notin \mathbb{Z}$:** guarantees **three pure power-series outer continuation branches with ZERO logarithms** via DLMF §16.8.8 connection formulas. |
 
 Furthermore, applying **NIST DLMF §16.3.1** — $`\frac{d}{dt}{}_3F_2(\mathbf{a}; \mathbf{b}; t) = \frac{\prod a_i}{\prod b_j}{}_3F_2(\mathbf{a}+1; \mathbf{b}+1; t)`$ — directly hands SVH the exact **`Bezel-Barrier Tangent` slope** and **2nd-order curvature** at $t = 0$ (`DLMF-16.3`):
 
