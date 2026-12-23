@@ -1,0 +1,13 @@
+Category,Path_or_Folder,Artifact_Count,Verification_Status,Summary
+Collective Dossier,consolidated-v2-dossier/README.md,1,AUDITED_20_RULES,Master index of the consolidated v2 submission and illustrated companion folder
+Collective Companion,consolidated-v2-dossier/SVH_V2_CONSOLIDATED_ILLUSTRATED_COMPANION.md,1,AUDITED_20_RULES,Single continuous illustrated monograph combining all 6 revisions census and all 11 bold SVGs
+Collective LaTeX,consolidated-v2-dossier/main_consolidated_v2.tex,1,AMSART_FORMATTED,Standalone publication-grade LaTeX manuscript unifying all v2 theorems and honest open walls
+Collective Cover Note,consolidated-v2-dossier/SVH_V2_COVER_LETTER_AND_SUBMISSION_SUMMARY.md,1,AUDITED_20_RULES,Editorial summary Mathlib4 PR scope anti-inflation disclosure and 17 USC 102b attribution
+Formal Lean 4 PR,lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean,4 theorems,KERNEL_VERIFIED_0_SORRY,Infinite-family p == 11 or 13 mod 24 symplectic kill plus universal odd-p Window-2 lock targeting Pillar 3
+Symbolic PWZ/DLMF Engine,scripts/svh_pwz_dlmf_engine.rb,19 certs,19_OF_19_EXACT_Q_PASS,Exact-Q Gosper solver 4 WZ certs DLMF 16.2/16.3/16.5/16.8/16.12 Proof-Collision AHM and Simpson-DFT
+Revision Chapters,revisions/01..06_*.md,6 chapters,AUDITED_20_RULES,Six complete domain synthesis revisions implementing all conclusions from Comparative Atlas Analyses 01-06
+What-Improved Folder,what-improved/,4 files,AUDITED_20_RULES,Executive v1-to-v2 ledger full changelog PWZ/DLMF plain-English before-after guide and summary CSV
+Beal Status Folder,where-the-conjecture-stands/,4 files,AUDITED_20_RULES,2026 five-tier honesty dossier signature atlas four exact remaining walls and 14-row status CSV
+Theorem Census,THEOREM_CENSUS.md + data/SVH_Ecosystem_Theorem_Census.csv,2 files,ZERO_DOUBLE_COUNTING,Audited census across all 4 SVH repos: 67 unique Lean theorems 19 exact-Q certs 94 unique total
+Data CSV Ledgers,data/SVH_*.csv,3 CSVs,SCHEMA_AND_ROW_VERIFIED,Verified PWZ/DLMF certificates (19) v1-vs-v2 score ledger (10) and ecosystem theorem census (12)
+Editorial SVG Figures,figures/fig_00..fig_10_*.svg,11 SVGs,REXML_AND_RULE_20_PASS,Eleven bold high-contrast SVGs with real Unicode math glyphs tspan super/subscripts including fig_10 5-Pillars roadmap

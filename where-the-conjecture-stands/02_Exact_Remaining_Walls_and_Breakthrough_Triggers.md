@@ -4,6 +4,8 @@
 
 To move Beal's Conjecture from its 2026 frontier to an unconditional proof over $\mathbb{Z}$, mathematics must cross **at least one** of four sharply defined structural walls. This page specifies each wall precisely alongside the **exact downstream breakthrough** that fires the instant that wall falls.
 
+![SVH v2 Five Pillars and Three Final Doors to Integer Beal Closure](../figures/fig_10_v2_five_pillars_and_three_doors_roadmap.svg)
+
 ---
 
 ## Wall 1 — The Exponential-to-Polynomial $abc$ / Szpiro Chasm

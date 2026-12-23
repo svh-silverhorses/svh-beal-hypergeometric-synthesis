@@ -8,13 +8,14 @@ require 'open3'
 ROOT = File.expand_path('..', __dir__)
 issues = []
 
-# 1. Verify all 5 required CSV files and exact row counts
+# 1. Verify all 6 required CSV files and exact row counts
 csv_expectations = [
   ['data/SVH_PWZ_DLMF_Verified_Certificates.csv', 19],
   ['data/SVH_v1_vs_v2_Improvement_Ledger.csv', 10],
   ['data/SVH_Ecosystem_Theorem_Census.csv', 12],
   ['what-improved/v1_to_v2_improvement_summary.csv', 6],
-  ['where-the-conjecture-stands/beal_conjecture_status_ledger.csv', 14]
+  ['where-the-conjecture-stands/beal_conjecture_status_ledger.csv', 14],
+  ['consolidated-v2-dossier/MANIFEST_All_V2_Artifacts.csv', 12]
 ]
 csv_expectations.each do |rel_csv, expected_rows|
   full = File.join(ROOT, rel_csv)
@@ -37,9 +38,9 @@ else
   issues << 'Missing scripts/svh_pwz_dlmf_engine.rb'
 end
 
-# 3. Validate all 10 SVG figures (REXML well-formedness + zero '!' + Rule 20: zero raw ASCII math leaks)
+# 3. Validate all 11 SVG figures (REXML well-formedness + zero '!' + Rule 20: zero raw ASCII math leaks)
 svg_files = Dir.glob(File.join(ROOT, 'figures', '*.svg')).sort
-issues << "Expected 10 SVG files, got #{svg_files.length}" unless svg_files.length == 10
+issues << "Expected 11 SVG files, got #{svg_files.length}" unless svg_files.length == 11
 
 ASCII_MATH_BANNED = [
   /theta\^|theta\+/i,
@@ -81,14 +82,15 @@ svg_files.each do |svg|
   end
 end
 
-# 4. Audit all 16 Markdown files across 20 strict GitHub MathJax + SVH style rules
+# 4. Audit all 19 Markdown files across 20 strict GitHub MathJax + SVH style rules
 md_files = (
   Dir.glob(File.join(ROOT, '*.md')) +
   Dir.glob(File.join(ROOT, 'revisions', '*.md')) +
   Dir.glob(File.join(ROOT, 'what-improved', '*.md')) +
-  Dir.glob(File.join(ROOT, 'where-the-conjecture-stands', '*.md'))
+  Dir.glob(File.join(ROOT, 'where-the-conjecture-stands', '*.md')) +
+  Dir.glob(File.join(ROOT, 'consolidated-v2-dossier', '*.md'))
 ).sort
-issues << "Expected 16 Markdown files, got #{md_files.length}" unless md_files.length == 16
+issues << "Expected 19 Markdown files, got #{md_files.length}" unless md_files.length == 19
 
 md_files.each do |path|
   rel = path.sub("#{ROOT}/", '')

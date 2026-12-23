@@ -962,6 +962,121 @@ fig09_body = <<~BODY
 BODY
 write_svg("fig_09_svh_ecosystem_theorem_census.svg", 1120, 632, "SVH Ecosystem Theorem Census Across All 4 Repositories", fig09_body)
 
+# === FIG 10: Upgraded SVH v2 Five-Pillars & Three-Doors Roadmap (Modeled on Original fig12) ===
+pillars_10 = [
+  ["Pillar 1",               "#D97706", "#FFF7ED", "#D97706", "#0F172A", "Frey Curves &amp;",    "Tate's Algorithm",           "0 files upstream",     "#DC2626", 68],
+  ["Pillar 2",               "#D97706", "#FFF7ED", "#D97706", "#0F172A", "Modular Forms &amp;",  "Ribet Lowering",             "Imperial FLT (2029)",  "#C2410C", 68],
+  ["Pillar 3 · v2 PR LIVE",  "#047857", "#ECFDF5", "#059669", "#064E3B", "Symplectic &amp;",     "Halberstadt III#{sup('∗')}", "1 PR Kernel-Verified", "#047857", 142],
+  ["Pillar 4",               "#D97706", "#FFF7ED", "#D97706", "#0F172A", "Quad. Chabauty &amp;", "#{x_ns(13)} Bridges",        "0 files upstream",     "#DC2626", 68],
+  ["Pillar 5 · DLMF Bridge", "#0369A1", "#F0F9FF", "#0284C7", "#0C4A6E", "HGM Motives &amp;",    "Effective Szpiro",           "0 Lean · ODE + Strip", "#0369A1", 150]
+]
+p10_svg = +""
+pillars_10.each_with_index do |(pill_lbl, pill_bg, card_bg, card_st, txt_col, t1, t2, stat, stat_col, pill_w), idx|
+  x = 42 + idx * 226
+  cx = x + 106
+  sw = idx == 2 ? "2.6" : "2.0"
+  p10_svg << <<~PIL
+    <rect x="#{x}" y="342" width="212" height="100" rx="10" fill="#{card_bg}" stroke="#{card_st}" stroke-width="#{sw}" filter="url(#cardShadow)"/>
+    <rect x="#{x + 10}" y="352" width="#{pill_w}" height="20" rx="10" fill="#{pill_bg}"/>
+    <text x="#{x + 10 + pill_w / 2}" y="366" text-anchor="middle" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="10.2" font-weight="800">#{pill_lbl}</text>
+    <text x="#{cx}" y="393" text-anchor="middle" fill="#{txt_col}" font-family="#{FONT_SANS}" font-size="13.2" font-weight="800">#{t1}</text>
+    <text x="#{cx}" y="411" text-anchor="middle" fill="#{txt_col}" font-family="#{FONT_SANS}" font-size="13.2" font-weight="800">#{t2}</text>
+    <text x="#{cx}" y="432" text-anchor="middle" fill="#{stat_col}" font-family="#{FONT_MONO}" font-size="10.8" font-weight="800">#{stat}</text>
+  PIL
+end
+
+arrows_up_10 = lambda do |y_bot, y_top, color|
+  [223, 600, 977].map do |ax|
+    <<~ARR
+      <line x1="#{ax}" y1="#{y_bot}" x2="#{ax}" y2="#{y_top + 8}" stroke="#{color}" stroke-width="3.2"/>
+      <polygon points="#{ax},#{y_top} #{ax - 7},#{y_top + 11} #{ax + 7},#{y_top + 11}" fill="#{color}"/>
+    ARR
+  end.join("\n")
+end
+
+fig10_body = <<~BODY
+  <!-- Cream Blueprint Background Matching Original 5-Pillars Layout -->
+  <rect x="3" y="3" width="1194" height="694" rx="14" fill="#FAF9F6"/>
+
+  <!-- Top Dark Navy Title Header -->
+  <rect x="18" y="18" width="1164" height="98" rx="12" fill="url(#hdrGrad)" filter="url(#cardShadow)"/>
+  <rect x="18" y="111" width="1164" height="5" rx="2.5" fill="url(#accentStripe)"/>
+  <rect x="36" y="28" width="290" height="22" rx="11" fill="#F59E0B"/>
+  <text x="181" y="43" text-anchor="middle" fill="#0F172A" font-family="#{FONT_SANS}" font-size="10.8" font-weight="800">SVH UNIFIED SYNTHESIS v2 · ROADMAP TO ℤ</text>
+  <text x="342" y="43" fill="#94A3B8" font-family="#{FONT_SANS}" font-size="11.5" font-weight="700">BEAL CONJECTURE &amp; PWZ / DLMF VISUAL ATLAS · 2026 EDITION</text>
+  <text x="36" y="77" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="21.0" font-weight="800">From 67 Unique Lean 4 Theorems &amp; 19 PWZ/DLMF Certs to Full Integer Beal Closure</text>
+  <text x="36" y="100" fill="#CBD5E1" font-family="#{FONT_SANS}" font-size="12.5" font-weight="500">The complete honest v2 map: 86 machine-verified results today (94 unique total), updated 5-Pillar Mathlib4 status (Pillar 3 PR live), and the 3 doors to ℤ</text>
+
+  <!-- TOP LAYER: Destination — 3 Final Doors Over Z -->
+  <rect x="24" y="128" width="1152" height="148" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.3" filter="url(#cardShadow)"/>
+  <rect x="24" y="128" width="1152" height="30" rx="10" fill="#0F172A"/>
+  <text x="600" y="148" text-anchor="middle" fill="#FCD34D" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">DESTINATION: FULL UNCONDITIONAL INTEGER BEAL CLOSURE OVER ℤ (3 FINAL DOORS)</text>
+
+  <!-- Door A (Purple) -->
+  <rect x="42" y="168" width="362" height="96" rx="10" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2.0"/>
+  <text x="223" y="188" text-anchor="middle" fill="#6D28D9" font-family="#{FONT_SANS}" font-size="12.2" font-weight="800">DOOR A · #1 OPEN SIGNATURE (3, 4, 13)</text>
+  <text x="223" y="209" text-anchor="middle" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">BDMTV 7-pt #{x_ns(13)} + SVH A03 (6 → 3 twists, no GRH)</text>
+  <text x="223" y="227" text-anchor="middle" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">Rank-3 HGM H(0, 1/4, 3/4; 1/3, 1/3, 1/3) + DLMF §16.8 ODE</text>
+  <text x="223" y="249" text-anchor="middle" fill="#7C3AED" font-family="#{FONT_MONO}" font-size="10.6" font-weight="800">Target: Unconditional Non-GRH (3, 4, 13) Closure</text>
+
+  <!-- Door B (Electric Blue) -->
+  <rect x="419" y="168" width="362" height="96" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="2.0"/>
+  <text x="600" y="188" text-anchor="middle" fill="#0369A1" font-family="#{FONT_SANS}" font-size="12.2" font-weight="800">DOOR B · GLOBAL GATE 1 (ALL EXPONENTS)</text>
+  <text x="600" y="209" text-anchor="middle" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">Bridge Pasten (2024) exp(c · R#{sup('ε')}) → Polynomial C#{sub('0')} · N#{sup('8')}</text>
+  <text x="600" y="227" text-anchor="middle" fill="#1E293B" font-family="#{FONT_SANS}" font-size="10.6" font-weight="600">C#{sub('0')} ≤ #{pow10('21.15')} (3,5,7) · ≤ #{pow10('27.14')} (3,4,13) · ≤ #{pow10('109.24')} (4,5,23)</text>
+  <text x="600" y="249" text-anchor="middle" fill="#0369A1" font-family="#{FONT_MONO}" font-size="10.6" font-weight="800">Instant Vise Closure Across Verified Frontier</text>
+
+  <!-- Door C (Vivid Emerald) -->
+  <rect x="796" y="168" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2.0"/>
+  <text x="977" y="188" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="12.2" font-weight="800">DOOR C · MATHLIB4 KERNEL CERTIFICATION</text>
+  <text x="977" y="209" text-anchor="middle" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">Upstream Pillar 3 PR + formalize Pillars 1, 2, 4, 5 in Lean 4</text>
+  <text x="977" y="227" text-anchor="middle" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">Promote conditional ProofC–ProofF bridges into ℤ theorems</text>
+  <text x="977" y="249" text-anchor="middle" fill="#047857" font-family="#{FONT_MONO}" font-size="10.6" font-weight="800">Zero-Sorry Machine Proof Over ℤ (Like k[X] Today)</text>
+
+  <!-- Upward Amber Arrows (Pillars -> Doors) -->
+  #{arrows_up_10.call(306, 279, "#D97706")}
+
+  <!-- MIDDLE LAYER: 5-Pillar Mathlib4 Chasm (Updated for v2) -->
+  <rect x="24" y="308" width="1152" height="148" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2" stroke-dasharray="8 5"/>
+  <text x="600" y="330" text-anchor="middle" fill="#B45309" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">THE MATHLIB4 FORMALIZATION CHASM — 5 PILLARS (v2 UPDATE: PILLAR 3 PR VERIFIED · 4 UPSTREAM PILLARS REMAINING)</text>
+  #{p10_svg}
+
+  <!-- Upward Emerald Arrows (Foundation -> Pillars) -->
+  #{arrows_up_10.call(486, 459, "#047857")}
+
+  <!-- BOTTOM LAYER: Already Formally Verified & Executable Today -->
+  <rect x="24" y="488" width="1152" height="148" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="2.4" filter="url(#cardShadow)"/>
+  <rect x="24" y="488" width="1152" height="30" rx="10" fill="#047857"/>
+  <text x="600" y="508" text-anchor="middle" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">✓ ALREADY FORMALLY VERIFIED &amp; EXECUTABLE TODAY (SVH v1 + v2 · 0 sorry · 20/20 AUDIT RULES GREEN)</text>
+
+  <!-- Foundation Card 1 -->
+  <rect x="42" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
+  <text x="223" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">67 Unique Lean 4 Theorems (69 Gross · 71 w/ Lem.)</text>
+  <text x="56" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Polynomial Beal k[X] CLOSED (ProofF, 0 sorry)</text>
+  <text x="56" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• v2 PR: ∀ p ≡ 11, 13 (mod 24) &amp; odd-p mod-16 lock</text>
+  <text x="56" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Exact AM–GM, 2#{sup('12')} parity, A03 (6 → 3) &amp; γ ∈ ℤ</text>
+
+  <!-- Foundation Card 2 -->
+  <rect x="419" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
+  <text x="600" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">19 / 19 PWZ (A=B) &amp; DLMF Certs + 482T+ Mesh</text>
+  <text x="433" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Exact-ℚ Gosper, 4 WZ certs &amp; Clausen #{f_pq(2, 1)}#{sup('2')} = #{f_pq(3, 2)}</text>
+  <text x="433" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• DLMF §16.2 K = 0.789216 &amp; §16.8 Picard–Fuchs ODE</text>
+  <text x="433" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Gen-8 floors #{pow10('38.5')} / #{pow10('40.0')} / #{pow10('54.0')} (strip #{pow10('109.24')})</text>
+
+  <!-- Foundation Card 3 -->
+  <rect x="796" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
+  <text x="977" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">94 Unique Verified Results · 4,444 Clocks · 4 Repos</text>
+  <text x="810" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• 86 machine-verified + 8 Atlas/Textbook named laws</text>
+  <text x="810" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Stochastic AHM Q#{sup('∗')} + Simpson–DFT (err 2.2 × #{pow10('−16')})</text>
+  <text x="810" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• v1 → v2 Balanced Nash: 79.37 → 85.03 (+5.66)</text>
+
+  <!-- Bottom Key Takeaway Strip -->
+  <rect x="24" y="646" width="1152" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="42" y="669" fill="#0F172A" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">KEY TAKEAWAY:</text>
+  <text x="148" y="669" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.6" font-weight="600">Polynomial Beal over k[X] and 67 unique Lean 4 theorems (86 machine-verified) are live; v2 opens Pillar 3, leaving 4 pillars &amp; Doors A–B to close ℤ.</text>
+BODY
+write_svg("fig_10_v2_five_pillars_and_three_doors_roadmap.svg", 1200, 700, "SVH v2 Five Pillars and Three Final Doors to Integer Beal Closure", fig10_body)
+
 # Print Deterministic Summary
 puts "=== SVH UNIFIED SYNTHESIS v2 — VERIFIED v1 -> v2 LEDGER ==="
 [:v1, :ext, :v2].each do |w|
@@ -970,4 +1085,4 @@ puts "=== SVH UNIFIED SYNTHESIS v2 — VERIFIED v1 -> v2 LEDGER ==="
          avg(w, :u_bal_geo), avg(w, :u_edu_geo), avg(w, :u_eng_geo), avg(w, :u_res_geo)
 end
 puts "CSVs Written: 4 (#{csv_path}, #{imp_csv}, #{stand_csv}, #{census_csv})"
-puts "SVGs Written: 10 typeset bold high-contrast files in #{FIG_DIR}"
+puts "SVGs Written: 11 typeset bold high-contrast files in #{FIG_DIR}"

@@ -29,6 +29,8 @@ $$
 
 ### Mathlib4 Upstream Integration Status (Closing Pillar 3 of the 5-Pillar Chasm)
 
+![SVH v2 Five Pillars and Three Final Doors to Integer Beal Closure](../figures/fig_10_v2_five_pillars_and_three_doors_roadmap.svg)
+
 | 5-Pillar Mathlib Chasm | v1 Status (`8,762` `.olean`s) | v2 Contribution & Community Alignment |
 | :--- | :--- | :--- |
 | 1. Tate's Algorithm | `0` files | Coordinated target with Imperial `FLT` local models |
