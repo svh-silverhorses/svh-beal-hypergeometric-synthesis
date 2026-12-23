@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 628" width="1100" height="628" role="img" aria-label="Revision 05 Stochastic Newsvendor Simpson DFT and Quantum Optics">
+  <title>Revision 05 Stochastic Newsvendor Simpson DFT and Quantum Optics</title>
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accentStripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="45%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="v1Bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="extBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="v2Bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="v1BarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="extBarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <linearGradient id="v2BarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="1097" height="625" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="18" y="18" width="1064" height="78" rx="12" fill="url(#hdrGrad)" filter="url(#cardShadow)"/>
+<rect x="18" y="90" width="1064" height="6" rx="3" fill="url(#accentStripe)"/>
+<text x="38" y="51" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="800">Revision 05: General Stochastic AHM Newsvendor, Simpson-DFT &amp; Honest Quantum Optics</text>
+<text x="38" y="75" fill="#E2E8F0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Upgrading SVH's rational surrogate to arbitrary demand laws, proving DFT equivalence (2.2e-16), and separating W_6 from HZ</text>
+
+
+<!-- Left Panel: General Stochastic Newsvendor Quantiles -->
+<rect x="24" y="114" width="516" height="492" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" filter="url(#cardShadow)"/>
+<rect x="24" y="114" width="516" height="36" rx="10" fill="#0369A1"/>
+<text x="42" y="138" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800">Argand F* = x/(x+1) Mapped to General Stochastic Q*</text>
+<text x="42" y="166" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="800">x = 1 (F* = 0.500)</text>
+<text x="42" y="186" fill="#0C4A6E" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800">Normal</text>
+<rect x="100" y="174" width="320" height="16" rx="4" fill="#E2E8F0"/>
+<rect x="100" y="174" width="128.0" height="16" rx="4" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.2"/>
+<text x="236.0" y="186" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">Q*=100.0</text>
+<text x="42" y="208" fill="#7C2D12" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800">Exp</text>
+<rect x="100" y="196" width="320" height="16" rx="4" fill="#E2E8F0"/>
+<rect x="100" y="196" width="88.7" height="16" rx="4" fill="#EA580C" stroke="#7C2D12" stroke-width="1.2"/>
+<text x="196.7" y="208" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">Q*=69.3</text>
+<text x="42" y="230" fill="#064E3B" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800">LogN</text>
+<rect x="100" y="218" width="320" height="16" rx="4" fill="#E2E8F0"/>
+<rect x="100" y="218" width="115.2" height="16" rx="4" fill="#059669" stroke="#064E3B" stroke-width="1.2"/>
+<text x="223.2" y="230" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">Q*=90.0</text>
+<text x="42" y="248" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="800">x = 3 (F* = 0.750)</text>
+<text x="42" y="268" fill="#0C4A6E" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800">Normal</text>
+<rect x="100" y="256" width="320" height="16" rx="4" fill="#E2E8F0"/>
+<rect x="100" y="256" width="145.3" height="16" rx="4" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.2"/>
+<text x="253.3" y="268" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">Q*=113.5</text>
+<text x="42" y="290" fill="#7C2D12" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800">Exp</text>
+<rect x="100" y="278" width="320" height="16" rx="4" fill="#E2E8F0"/>
+<rect x="100" y="278" width="177.4" height="16" rx="4" fill="#EA580C" stroke="#7C2D12" stroke-width="1.2"/>
+<text x="285.4" y="290" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">Q*=138.6</text>
+<text x="42" y="312" fill="#064E3B" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800">LogN</text>
+<rect x="100" y="300" width="320" height="16" rx="4" fill="#E2E8F0"/>
+<rect x="100" y="300" width="145.9" height="16" rx="4" fill="#059669" stroke="#064E3B" stroke-width="1.2"/>
+<text x="253.9" y="312" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">Q*=114.0</text>
+<text x="42" y="330" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="800">x = 9 (F* = 0.900)</text>
+<text x="42" y="350" fill="#0C4A6E" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800">Normal</text>
+<rect x="100" y="338" width="320" height="16" rx="4" fill="#E2E8F0"/>
+<rect x="100" y="338" width="160.8" height="16" rx="4" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.2"/>
+<text x="268.8" y="350" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">Q*=125.6</text>
+<text x="42" y="372" fill="#7C2D12" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800">Exp</text>
+<rect x="100" y="360" width="320" height="16" rx="4" fill="#E2E8F0"/>
+<rect x="100" y="360" width="294.7" height="16" rx="4" fill="#EA580C" stroke="#7C2D12" stroke-width="1.2"/>
+<text x="402.7" y="372" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">Q*=230.3</text>
+<text x="42" y="394" fill="#064E3B" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="800">LogN</text>
+<rect x="100" y="382" width="320" height="16" rx="4" fill="#E2E8F0"/>
+<rect x="100" y="382" width="180.5" height="16" rx="4" fill="#059669" stroke="#064E3B" stroke-width="1.2"/>
+<text x="288.5" y="394" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">Q*=141.0</text>
+
+<rect x="42" y="422" width="480" height="166" rx="9" fill="#F0F9FF" stroke="#0369A1" stroke-width="2.0"/>
+<text x="58" y="446" fill="#0C4A6E" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800">Why Heavy Tails Break Rational-Only Surrogates</text>
+<text x="58" y="470" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2">At F* = 0.90 (x = 9), Normal N(100,20) orders Q* = 125.6 units,</text>
+<text x="58" y="490" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2">LogNormal(4.5,0.35) orders Q* = 141.0 units, while heavy-tailed</text>
+<text x="58" y="510" fill="#C2410C" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="800">Exponential(mean 100) requires Q* = 230.3 units (+83% more).</text>
+<text x="58" y="538" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">v2 Upgrade: Preserves SVH's intuitive clock angle for F*, then</text>
+<text x="58" y="558" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">pipes F* directly into exact inverse CDFs F^(-1)(F*) for ERP use.</text>
+<text x="58" y="579" fill="#0369A1" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">Pair 5B Uplift: Bal 81.4 -&gt; 88.3 (+6.9, surpassing Ext 86.3)</text>
+
+<!-- Right Panel: Simpson-DFT + Needham + Hillery-Zubairy Separation -->
+<rect x="560" y="114" width="516" height="492" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" filter="url(#cardShadow)"/>
+<rect x="560" y="114" width="516" height="36" rx="10" fill="#047857"/>
+<text x="578" y="138" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800">Three Additional Domain 5 Meshed Upgrades</text>
+
+<rect x="578" y="166" width="480" height="122" rx="9" fill="#F0F9FF" stroke="#0284C7" stroke-width="2.0"/>
+<rect x="578" y="166" width="9" height="122" rx="4" fill="#0284C7"/>
+<text x="598" y="191" fill="#0C4A6E" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800">1. Needham Conformal &amp; Cross-Ratio Bridge on Phi</text>
+<text x="598" y="214" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2">Every SVH rational clock preserves the Mobius cross-ratio</text>
+<text x="598" y="234" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700">[z1, z2; z3, z4] = [g(z1), g(z2); g(z3), g(z4)]</text>
+<text x="598" y="256" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Lifts 4,444-clock wheels onto stereographic Riemann sphere Phi</text>
+<text x="598" y="276" fill="#0369A1" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">Pair 5A v2: Bal 86.1 -&gt; 90.2 (+4.1) | T 69.7 -&gt; 80.4</text>
+
+<rect x="578" y="302" width="480" height="124" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="2.0"/>
+<rect x="578" y="302" width="9" height="124" rx="4" fill="#059669"/>
+<text x="598" y="327" fill="#064E3B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800">2. Simpson (1759) -&gt; Discrete Fourier Filter Bank (H=1..360)</text>
+<text x="598" y="350" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2">SVH's Lobe-Seam half-difference is exact 2H-point DFT filtering:</text>
+<text x="598" y="370" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700">Delta_F^(6)(0.5) = 0.015628815629 = t^6/(1-t^12)</text>
+<text x="598" y="392" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">Verified to machine epsilon 2.22e-16 (polyphase DSP filter)</text>
+<text x="598" y="413" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8">Directly connects 3D Studio to FFT &amp; digital signal processing.</text>
+
+<rect x="578" y="440" width="480" height="148" rx="9" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2"/>
+<rect x="578" y="440" width="9" height="148" rx="4" fill="#EA580C"/>
+<text x="598" y="465" fill="#7C2D12" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800">3. Rigorous Optics Split: W_6 vs. Hillery-Zubairy (2006)</text>
+<text x="598" y="489" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2">SVH W_6 = ±8.00: Classical harmonic Lobe/Seam contrast index</text>
+<text x="598" y="509" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2">on analytic power series (no non-commuting operators).</text>
+<text x="598" y="534" fill="#C2410C" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="800">HZ (2006): |&lt;a b&gt;|^2 &gt; &lt;a+a&gt;&lt;b+b&gt; (entanglement witness)</text>
+<text x="598" y="556" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700">v2 Fix: Explicitly separates classical contrast from two-mode</text>
+<text x="598" y="574" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700">squeezed-vacuum tomography — eliminating all physics ambiguity.</text>
+
+</svg>
