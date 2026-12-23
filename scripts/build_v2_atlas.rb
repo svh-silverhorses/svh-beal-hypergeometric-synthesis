@@ -593,13 +593,13 @@ fig04_body = <<~BODY
   <rect x="42" y="264" width="480" height="86" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="2.0"/>
   <rect x="42" y="264" width="8" height="86" rx="3" fill="#059669"/>
   <text x="60" y="287" fill="#064E3B" font-family="#{FONT_SANS}" font-size="13" font-weight="800">2. Wilf–Zeilberger (WZ) 1-Line Proof Certificates</text>
-  <text x="60" y="310" fill="#0F172A" font-family="#{FONT_MONO}" font-size="10.8">Chu–Vandermonde: R = −(3n + 3 − 2k)k#{sup('2')} / [2(2n + 1)(n + 1 − k)#{sup('2')}]</text>
+  <text x="60" y="310" fill="#0F172A" font-family="#{FONT_MONO}" font-size="10.6">Chu–Vandermonde: R = −(3n+3−2k)k#{sup('2')} / [2(2n+1)(n+1−k)#{sup('2')}]</text>
   <text x="60" y="332" fill="#047857" font-family="#{FONT_SANS}" font-size="11.8" font-weight="700">PASS: Binomial, Chu–Vandermonde, Pfaff–Saalschütz &amp; H = 1 Filter</text>
 
   <rect x="42" y="362" width="480" height="92" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2.0"/>
   <rect x="42" y="362" width="8" height="92" rx="3" fill="#EA580C"/>
   <text x="60" y="385" fill="#7C2D12" font-family="#{FONT_SANS}" font-size="13" font-weight="800">3. Pfaff–Saalschütz Balanced #{f_pq(3, 2)}(1) WZ Cert (Ch. 7)</text>
-  <text x="60" y="408" fill="#0F172A" font-family="#{FONT_MONO}" font-size="10.4">R(n, k) = −k(c + k − 1)(c − a − b + n − k) / [(n + 1 − k)(c − a + n)(c − b + n)]</text>
+  <text x="60" y="408" fill="#0F172A" font-family="#{FONT_MONO}" font-size="10.2">R(n,k) = −k(c+k−1)(c−a−b+n−k) / [(n+1−k)(c−a+n)(c−b+n)]</text>
   <text x="60" y="431" fill="#047857" font-family="#{FONT_SANS}" font-size="11.8" font-weight="700">PASS: Verified pointwise in exact ℚ (a = 1/2, b = 1/3, c = 5/2)</text>
 
   <rect x="42" y="468" width="480" height="122" rx="9" fill="#0F172A"/>
