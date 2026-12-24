@@ -21,6 +21,12 @@ This repository is the **revised, executable unified synthesis** that takes **ev
 - [**`where-the-conjecture-stands/`**](where-the-conjecture-stands/README.md) — 2026 five-tier mathematical honesty dossier on Beal's Conjecture (proved $\mathbb{Z}$ signatures, $k[X]$ closure, GRH preprints, Gen-8 floors up to $10^{54}$ / $10^{109.24}$ landing strip, the four exact remaining walls, and [`beal_conjecture_status_ledger.csv`](where-the-conjecture-stands/beal_conjecture_status_ledger.csv)).
 - [**`GUIDE_Architecture_and_Upgrade_Traceability.md`**](GUIDE_Architecture_and_Upgrade_Traceability.md) — Complete traceability map from every comparative analysis conclusion to its implemented artifact.
 
+### Visual Blueprint: 67 Unique Lean 4 Theorems & 19 PWZ/DLMF Certs → 3 Final Doors to $`\mathbb{Z}`$
+
+![SVH Unified Synthesis Five Pillars and Three Final Doors to Integer Beal Closure](figures/fig_10_five_pillars_and_three_doors_roadmap.svg)
+
+### Six-Chapter Architecture Blueprint (All Implemented Upgrades)
+
 ![SVH Unified Hypergeometric & Mathlib4 Synthesis Architecture Blueprint](figures/fig_00_unified_synthesis_architecture_blueprint.svg)
 
 ### Verified Quantitative Uplift (Same Open Formulas, Zero Sycophancy)
