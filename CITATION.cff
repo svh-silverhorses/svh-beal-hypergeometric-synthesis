@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: "SVH Beal Conjecture Program: Unified Hypergeometric & Mathlib4 Synthesis"
+message: "If you use the Lean 4 Mathlib4 Pillar 3 proofs, exact-Q PWZ (A=B) / NIST DLMF Chapter 16 verification engine, or Proof-Collision ceilings in this repository, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Pyles
+    given-names: Jonathan
+    affiliation: "Independent Researcher, SVH — Silver Horses"
+version: "2026.12.23"
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis"
+url: "https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis"
+abstract: >-
+  Unified Hypergeometric & Mathlib4 Synthesis edition of the SVH Beal Conjecture program,
+  extending the Foundations Edition (Zenodo DOI 10.5281/zenodo.25140123) with a kernel-verified
+  Lean 4 + Mathlib4 Pillar 3 upstream PR module (infinite-family symplectic incompatibility
+  for every prime p = 11, 13 mod 24 and universal odd-p Window-2 mod-16 lock, zero sorry),
+  a joint non-GRH (3, 4, 13) pipeline coupling BDMTV (2019 Annals) with SVH A03 and Rank-3
+  Eisenstein motives, exact zero-O(.) Proof-Collision Modified Szpiro landing strips up to
+  C0 <= 10^109.24 mapped against Pasten (2024), and a zero-dependency exact-Rational engine
+  (19/19 live certificates) unifying Petkovsek-Wilf-Zeilberger (A=B) Gosper/WZ algorithms
+  with NIST DLMF Chapter 16 on SVH's Rank-3 hypergeometric factor 3F2(2/3, 11/12, 17/12; 1, 1; t).
+keywords:
+  - Beal Conjecture
+  - Generalized Fermat Equation
+  - Lean 4
+  - Mathlib4
+  - Petkovsek-Wilf-Zeilberger
+  - NIST DLMF Chapter 16
+  - Generalized Hypergeometric Functions
+  - Picard-Fuchs Equation
+  - Modified Szpiro Conjecture
+  - Symplectic Criteria
+references:
+  - type: software
+    title: "The SVH Beal Conjecture Program (Foundations Edition): Lean 4 Formalizations, Tier-4/Gen-8 256-Bit NEON CRT Engines, and Monograph Series I–XI"
+    authors:
+      - family-names: Pyles
+        given-names: Jonathan
+    doi: "10.5281/zenodo.25140123"
+    url: "https://github.com/svh-silverhorses/svh-beal-conjecture"
+    year: 2026

@@ -2,16 +2,16 @@
 # frozen_string_literal: true
 
 # ==============================================================================
-# SVH Unified Synthesis v2 — Quantitative v1 -> v2 Re-Scoring & Bold SVG Engine
+# SVH Unified Hypergeometric & Mathlib4 Synthesis — Quantitative Scoring & SVG Engine
 # Uses the EXACT same open-formula equations (P, R, T, U_lin, U_geo) established
 # in svh-theorem-comparison-parsability-practicality-atlas to measure genuine,
-# conservative v1 -> v2 uplift after implementing every continuous improvement
+# conservative Foundations -> Synthesis uplift after implementing every improvement
 # discovered in Analyses 01-06 + deep PWZ (A=B) & NIST DLMF Ch. 16 integration.
 #
-# Renders ALL 9 high-contrast editorial SVGs (fig_00 .. fig_08) using true
+# Renders ALL 11 high-contrast editorial SVGs (fig_00 .. fig_10) using true
 # mathematical Unicode glyphs (θ, Γ, Δ, Φ, δ, γ, η, ε, Σ, ∞, ℤ, ℚ, ≤, ≥, ≠,
 # ≡, ≈, →, ⇒, −, ·) and SVG <tspan baseline-shift="super|sub"> typography, plus
-# exports all 3 verified CSV ledgers (data/, what-improved/, where-the-conjecture-stands/).
+# exports all 4 verified CSV ledgers (data/, what-improved/, where-the-conjecture-stands/).
 # ==============================================================================
 
 require "csv"
@@ -149,16 +149,16 @@ def find_r(pid)
 end
 
 # ------------------------------------------------------------------------------
-# Export 1: Main V1 vs External vs V2 Ledger CSV
+# Export 1: Main Foundations vs External vs Synthesis Benchmark Ledger CSV
 # ------------------------------------------------------------------------------
-csv_path = File.join(DATA_DIR, "SVH_v1_vs_v2_Improvement_Ledger.csv")
+csv_path = File.join(DATA_DIR, "SVH_Foundations_vs_Synthesis_Benchmark_Ledger.csv")
 CSV.open(csv_path, "w") do |csv|
   csv << %w[
-    Pair Domain Revised_Module_Title Key_V2_Implementation
-    V1_P V1_R V1_T V1_U_Bal V1_U_Edu V1_U_Eng V1_U_Res
+    Pair Domain Synthesis_Module_Title Key_Synthesis_Implementation
+    Found_P Found_R Found_T Found_U_Bal Found_U_Edu Found_U_Eng Found_U_Res
     Ext_P Ext_R Ext_T Ext_U_Bal Ext_U_Edu Ext_U_Eng Ext_U_Res
-    V2_P V2_R V2_T V2_U_Bal V2_U_Edu V2_U_Eng V2_U_Res
-    Delta_V2_minus_V1_Bal Delta_V2_minus_Ext_Bal
+    Synth_P Synth_R Synth_T Synth_U_Bal Synth_U_Edu Synth_U_Eng Synth_U_Res
+    Delta_Synth_minus_Found_Bal Delta_Synth_minus_Ext_Bal
   ]
   RESULTS.each do |r|
     v1, ex, v2 = r[:v1], r[:ext], r[:v2]
@@ -177,40 +177,40 @@ CSV.open(csv_path, "w") do |csv|
 end
 
 # ------------------------------------------------------------------------------
-# Export 2: what-improved/v1_to_v2_improvement_summary.csv
+# Export 2: what-improved/Foundations_to_Synthesis_Upgrade_Summary.csv
 # ------------------------------------------------------------------------------
-imp_csv = File.join(IMP_DIR, "v1_to_v2_improvement_summary.csv")
+imp_csv = File.join(IMP_DIR, "Foundations_to_Synthesis_Upgrade_Summary.csv")
 CSV.open(imp_csv, "w") do |csv|
-  csv << %w[Revision Pairs What_Was_Limited_in_V1 Concrete_V2_Upgrade_Shipped Verification_Artifact V1_Mean_Bal V2_Mean_Bal Delta_Bal]
+  csv << %w[Chapter Pairs What_Was_Limited_in_Foundations Concrete_Synthesis_Upgrade_Shipped Verification_Artifact Foundations_Mean_Bal Synthesis_Mean_Bal Delta_Bal]
   [
-    ["Rev 01", "1A, 1B", "Single-prime ZMod 11/13 Lean checks; brief Buium contrast",
+    ["Ch. 01", "1A, 1B", "Single-prime ZMod 11/13 Lean checks; brief Buium contrast",
      "Kernel-verified Mathlib4 PR proving all primes p == 11,13 mod 24 + universal odd-p mod-16 lock + Dual Wronskian matrix",
      "lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean",
      (find_r("1A")[:v1][:u_bal_geo] + find_r("1B")[:v1][:u_bal_geo]) / 2.0,
      (find_r("1A")[:v2][:u_bal_geo] + find_r("1B")[:v2][:u_bal_geo]) / 2.0],
-    ["Rev 02", "2A, 2B", "Level-11 X_ns+(11) rank-1 wall & GRH-conditional class groups",
+    ["Ch. 02", "2A, 2B", "Level-11 X_ns+(11) rank-1 wall & GRH-conditional class groups",
      "Joint 3-layer non-GRH (3,4,13) pipeline coupling BDMTV 7-pt Cartan closure + Lean A03 kills + Rank-3 sparsity",
-     "revisions/02_Joint_3413_Frontier_BDMTV_plus_SVH_A03.md",
+     "chapters/02_Non_GRH_3_4_13_Pipeline_BDMTV_and_A03.md",
      (find_r("2A")[:v1][:u_bal_geo] + find_r("2B")[:v1][:u_bal_geo]) / 2.0,
      (find_r("2A")[:v2][:u_bal_geo] + find_r("2B")[:v2][:u_bal_geo]) / 2.0],
-    ["Rev 03", "3A, 3B", "Proof-Collision bounds disconnected from Pasten (2024) & 10^54 peak",
+    ["Ch. 03", "3A, 3B", "Proof-Collision bounds disconnected from Pasten (2024) & 10^54 peak",
      "Live Landing-Strip Target Calculator certifying C0_max from 10^21.15 up to 10^109.24 vs Pasten subexponential chasm",
      "scripts/svh_pwz_dlmf_engine.rb (COLL-3357..COLL-4523)",
      (find_r("3A")[:v1][:u_bal_geo] + find_r("3B")[:v1][:u_bal_geo]) / 2.0,
      (find_r("3A")[:v2][:u_bal_geo] + find_r("3B")[:v2][:u_bal_geo]) / 2.0],
-    ["Rev 04", "4A, 4B", "Ch03 lacked Gosper/WZ decision solver, Picard-Fuchs ODE & DLMF Ch.16 spine",
+    ["Ch. 04", "4A, 4B", "Ch03 lacked Gosper/WZ decision solver, Picard-Fuchs ODE & DLMF Ch.16 spine",
      "Exact-Q PWZ (A=B) Gosper + 4 WZ certs (Pfaff-Saalschutz 3F2) + DLMF 16.2 s=-1 residue K=0.789216 + 16.8 ODE + Clausen",
      "data/SVH_PWZ_DLMF_Verified_Certificates.csv (19/19 PASS)",
      (find_r("4A")[:v1][:u_bal_geo] + find_r("4B")[:v1][:u_bal_geo]) / 2.0,
      (find_r("4A")[:v2][:u_bal_geo] + find_r("4B")[:v2][:u_bal_geo]) / 2.0],
-    ["Rev 05", "5A, 5B", "Rational Newsvendor odds only; unlinked H-filter; W6 optics ambiguity",
+    ["Ch. 05", "5A, 5B", "Rational Newsvendor odds only; unlinked H-filter; W6 optics ambiguity",
      "General stochastic AHM Normal/Exp/LogN Q* + exact Simpson-DFT (2.22e-16) + Needham Phi cross-ratios + honest HZ split",
      "scripts/svh_pwz_dlmf_engine.rb (AHM-NV-01, SIMP-DFT-H6)",
      (find_r("5A")[:v1][:u_bal_geo] + find_r("5B")[:v1][:u_bal_geo]) / 2.0,
      (find_r("5A")[:v2][:u_bal_geo] + find_r("5B")[:v2][:u_bal_geo]) / 2.0],
-    ["Rev 06", "All 10", "Complementarity uplift only projected hypothetically; ASCII math in SVGs",
-     "Full open-formula re-scoring (79.37->85.03), 20-rule automated auditor & 9 typeset bold editorial SVGs",
-     "data/SVH_v1_vs_v2_Improvement_Ledger.csv + scripts/audit_repo.rb",
+    ["Ch. 06", "All 10", "Complementarity uplift only projected hypothetically; ASCII math in SVGs",
+     "Full open-formula re-scoring (79.37->85.03), 22-rule automated auditor & 11 typeset bold editorial SVGs",
+     "data/SVH_Foundations_vs_Synthesis_Benchmark_Ledger.csv + scripts/audit_repo.rb",
      avg(:v1, :u_bal_geo), avg(:v2, :u_bal_geo)]
   ].each do |rev, pairs, lim, upg, art, v1m, v2m|
     csv << [rev, pairs, lim, upg, art, format("%.2f", v1m), format("%.2f", v2m), format("%+.2f", v2m - v1m)]
@@ -230,7 +230,7 @@ CSV.open(stand_csv, "w") do |csv|
     ["Tier 1: Proved Over Z", "(2, 3, 7), (2, 3, 8), (2, 3, 9), (2, 4, 5)", "CLOSED_UNCONDITIONAL", "CLOSED_UNCONDITIONAL", "NO", "N/A (Closed)", "N/A", "Poonen-Schaefer-Stoll (2007), Bruin (2003, 2005) [catalan/hyperbolic benchmarks]"],
     ["Tier 1: Proved Over Z", "Fixed (x, y, z) with 1/x+1/y+1/z < 1", "FINITE_SOLUTIONS_PROVED", "CLOSED_UNCONDITIONAL", "NO", "N/A", "N/A", "Darmon-Granville (1995) Bull. LMS (finiteness, not effective zero-count)"],
     ["Tier 2: Kernel-Verified Partial", "All (x, y, z) over Polynomials k[X]", "OPEN_OVER_Z", "CLOSED_UNCONDITIONAL", "NO", "N/A", "N/A", "Mason-Stothers (1983/1981) & SVH Lean 4 ProofF.beal_polynomial_unconditional"],
-    ["Tier 2: Kernel-Verified Partial", "(3, 4, p) twist 864a1^(-3) [p==11,13 mod 24]", "TWIST_ELIMINATED_UNCONDITIONAL", "CLOSED_UNCONDITIONAL", "NO", "40.0+", "27.14+", "SVH v2 Lean 4 Mathlib4 PR infinite_family_symplectic_incompat_mod24"],
+    ["Tier 2: Kernel-Verified Partial", "(3, 4, p) twist 864a1^(-3) [p==11,13 mod 24]", "TWIST_ELIMINATED_UNCONDITIONAL", "CLOSED_UNCONDITIONAL", "NO", "40.0+", "27.14+", "SVH Unified Synthesis Lean 4 Mathlib4 PR infinite_family_symplectic_incompat_mod24"],
     ["Tier 2: Kernel-Verified Partial", "(3, 4, 13) Cartan curve X_ns+(13)", "CARTAN_CLOSED_UNCONDITIONAL (7 pts)", "CLOSED_UNCONDITIONAL", "NO", "40.0", "27.14", "Balakrishnan-Dogra-Muller-Tuitman-Vonk (BDMTV, 2019 Annals)"],
     ["Tier 3: GRH / Preprint Frontier", "(3, 4, 11)", "CONDITIONAL_ON_GRH", "CLOSED_UNCONDITIONAL", "YES (GRH)", "39.5+", "24.8+", "Freitas-Naskrecki-Stoll (2020) — rank-1 X_ns+(11) blocks elementary Chabauty"],
     ["Tier 3: GRH / Preprint Frontier", "(3, 4, 13) [#1 Open Unconditional Target]", "OPEN_UNCONDITIONAL (GRH preprints)", "CLOSED_UNCONDITIONAL", "YES (in preprints)", "40.0", "27.14", "3 open twists (864a1^(+2), 864b1^(-6), 864c1^(+2)); Jaswal 2025-2026 preprints pending peer review"],
@@ -255,8 +255,8 @@ CSV.open(census_csv, "w") do |csv|
     ["A. Lean 4 Formal Theorems", "Repo 1: svh-beal-conjecture", "ProofE_A03_EisensteinPicard.lean", 11, 11, "Lean 4 + Mathlib4 (0 sorry)", "A03 twist kills, Picard A2 cusp wall, H_357 node"],
     ["A. Lean 4 Formal Theorems", "Repo 1: svh-beal-conjecture", "ProofF_MathlibFLT_Hypergeometric.lean", 4, 4, "Lean 4 + Mathlib4 (0 sorry)", "Polynomial Beal over k[X], zero-wall monodromy, post-2026 Szpiro"],
     ["A. Lean 4 Formal Theorems", "Repo 1: svh-beal-conjecture", "SeriesI_Eisenstein.lean", 8, 8, "Lean 4 + Mathlib4 (0 sorry)", "7 theorem decls + 1 helper lemma (Eisenstein descent)"],
-    ["A. Lean 4 Formal Theorems", "Repo 4: unified-synthesis-v2", "A03_Halberstadt_Symplectic_PR.lean", 4, 2, "Lean 4 + Mathlib4 (0 sorry)", "2 strictly new infinite-family theorems (mod 24 & odd-p mod 16) + 2 upstream PR lifts"],
-    ["B. Exact-Q Symbolic Certs", "Repo 4: unified-synthesis-v2", "svh_pwz_dlmf_engine.rb", 19, 19, "Exact Ruby Rational (19/19 PASS)", "4 Gosper + 4 WZ 1-line + 5 DLMF Ch.16 + 4 Collision + 2 AHM/DFT"],
+    ["A. Lean 4 Formal Theorems", "Repo 4: svh-beal-hypergeometric-synthesis", "A03_Halberstadt_Symplectic_PR.lean", 4, 2, "Lean 4 + Mathlib4 (0 sorry)", "2 strictly new infinite-family theorems (mod 24 & odd-p mod 16) + 2 upstream PR lifts"],
+    ["B. Exact-Q Symbolic Certs", "Repo 4: svh-beal-hypergeometric-synthesis", "svh_pwz_dlmf_engine.rb", 19, 19, "Exact Ruby Rational (19/19 PASS)", "4 Gosper + 4 WZ 1-line + 5 DLMF Ch.16 + 4 Collision + 2 AHM/DFT"],
     ["C. Metamathematical & Law", "Repo 3: comparative-atlas", "GUIDE + Analysis 06 (M.1-M.2, S.1-S.3)", 5, 5, "Exact Algebraic Proof", "Parsability Gradient, AM-GM Penalty, 2D/3D Pareto, Complementarity Multiplier"],
     ["C. Metamathematical & Law", "Repo 2: textbook-unified", "Ch01 + Study Guide Structural Laws", 3, 3, "Exact Algebraic Derivation", "Asymptote Midpoint Tangent, Scale-Invariance, 6:1 Dual-Scale Clock + zeta(4)/aleph_0"],
     ["D. Verified Catalogs (Sep.)", "Repos 1 & 2", "4,444 Argand Clocks + 65 Gen-8 Floors", 4509, 4509, "Automated Audit / ARM64 NEON", "Strictly separated from formal theorems: 4,444 verified clocks & 65 Gen-8 floors (482T+ checks)"]
@@ -373,24 +373,24 @@ def gain_badge(pid)
   "#{pid}: #{format('%.1f', v1u)} → #{format('%.1f', v2u)} (+#{format('%.1f', v2u - v1u)})"
 end
 
-# === FIG 00: Master Architecture Blueprint (6 Continuous Improvements Implemented in v2) ===
+# === FIG 00: Master Architecture Blueprint (6 Continuous Improvements Implemented) ===
 cards_00 = [
-  ["Rev 01: Mathlib4 PR &amp; Dual Wronskian", "#0284C7", "#0C4A6E", "#F0F9FF",
+  ["Ch. 01: Mathlib4 PR &amp; Dual Wronskian", "#0284C7", "#0C4A6E", "#F0F9FF",
    "Infinite-family legendreSym (mod 24) &amp; odd-p (mod 16)",
    "Kernel-verified Lean 4 PR + Buium vs. Archimedean audit", gain_badge("1A")],
-  ["Rev 02: Joint (3, 4, 13) BDMTV + A03", "#0369A1", "#0C4A6E", "#F0F9FF",
+  ["Ch. 02: Joint (3, 4, 13) BDMTV + A03", "#0369A1", "#0C4A6E", "#F0F9FF",
    "Annals 7-point #{x_ns(13)} closure + Lean A03 twist kills",
    "Unconditional non-GRH 3-twist isolation architecture", gain_badge("2B")],
-  ["Rev 03: Landing Strip vs. Pasten abc", "#EA580C", "#7C2D12", "#FFF7ED",
+  ["Ch. 03: Landing Strip vs. Pasten abc", "#EA580C", "#7C2D12", "#FFF7ED",
    "Exact Proof-Collision ceilings up to #{pow10('109.24')}",
    "Quantitative Pasten (2024) subexponential chasm engine", gain_badge("3A")],
-  ["Rev 04: PWZ (A=B) &amp; NIST DLMF Ch. 16", "#059669", "#064E3B", "#ECFDF5",
+  ["Ch. 04: PWZ (A=B) &amp; NIST DLMF Ch. 16", "#059669", "#064E3B", "#ECFDF5",
    "Live exact-ℚ Gosper, WZ 1-line certs &amp; Clausen solver",
    "DLMF §16.2 excess s = −1 (K = 0.789216) &amp; §16.8 ODE", gain_badge("4B")],
-  ["Rev 05: Stochastic AHM, DFT &amp; Optics", "#D97706", "#78350F", "#FFFBEB",
+  ["Ch. 05: Stochastic AHM, DFT &amp; Optics", "#D97706", "#78350F", "#FFFBEB",
    "Normal / Exp / LogN Q#{sup('∗')} + Simpson–DFT (err 2.2 × #{pow10('−16')})",
    "Needham Φ cross-ratios + honest W#{sub('6')} vs. HZ split", gain_badge("5B")],
-  ["Rev 06: Quantitative v1 → v2 Proof", "#7C3AED", "#4C1D95", "#F5F3FF",
+  ["Ch. 06: Foundations → Synthesis Proof", "#7C3AED", "#4C1D95", "#F5F3FF",
    "10-Pair Bal Nash: #{format('%.1f', avg(:v1, :u_bal_geo))} → #{format('%.1f', avg(:v2, :u_bal_geo))} (+#{format('%.1f', avg(:v2, :u_bal_geo) - avg(:v1, :u_bal_geo))})",
    "Leads all 4 Nash personas (raw T: #{format('%.1f', avg(:v2, :T))} vs. #{format('%.1f', avg(:ext, :T))})", "19/19 Live Exact-ℚ Certs Passed"]
 ]
@@ -412,21 +412,21 @@ cards_00.each_with_index do |(t, col, dk, bg, l1, l2, badge), idx|
 end
 
 fig00_body = <<~BODY
-  #{header_band(1120, "SVH Unified Synthesis v2 — All 6 Continuous-Improvement Upgrades Implemented", "Meshing SVH Parsability &amp; Lean/SIMD Tooling Directly With PWZ (A=B), NIST DLMF Ch. 16, BDMTV, Pasten, Needham &amp; AHM")}
+  #{header_band(1120, "SVH Unified Hypergeometric &amp; Mathlib4 Synthesis — All 6 Upgrades", "Meshing SVH Parsability &amp; Lean/SIMD Tooling Directly With PWZ (A=B), NIST DLMF Ch. 16, BDMTV, Pasten, Needham &amp; AHM")}
   #{c00_svg}
   <rect x="24" y="570" width="1072" height="46" rx="10" fill="#0F172A"/>
-  <text x="560" y="598" text-anchor="middle" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="13.5" font-weight="800">SVH v2 Mean: P = #{format('%.1f', avg(:v2, :P))}  ·  R = #{format('%.1f', avg(:v2, :R))}  ·  T = #{format('%.1f', avg(:v2, :T))}  ·  Balanced Nash = #{format('%.1f', avg(:v2, :u_bal_geo))}  (+ #{format('%.1f', avg(:v2, :u_bal_geo) - avg(:v1, :u_bal_geo))} vs. v1)</text>
+  <text x="560" y="598" text-anchor="middle" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="13.2" font-weight="800">Unified Synthesis Mean: P = #{format('%.1f', avg(:v2, :P))}  ·  R = #{format('%.1f', avg(:v2, :R))}  ·  T = #{format('%.1f', avg(:v2, :T))}  ·  Balanced Nash = #{format('%.1f', avg(:v2, :u_bal_geo))}  (+ #{format('%.1f', avg(:v2, :u_bal_geo) - avg(:v1, :u_bal_geo))} vs. Foundations)</text>
 BODY
-write_svg("fig_00_v2_unified_synthesis_blueprint.svg", 1120, 636, "SVH Unified Synthesis v2 Architecture Blueprint", fig00_body)
+write_svg("fig_00_unified_synthesis_architecture_blueprint.svg", 1120, 636, "SVH Unified Hypergeometric and Mathlib4 Synthesis Architecture Blueprint", fig00_body)
 
-# === FIG 01: Rev 01 — Mathlib4 Upstream PR & Infinite-Family Generalization ===
+# === FIG 01: Ch. 01 — Mathlib4 Upstream PR & Infinite-Family Generalization ===
 fig01_body = <<~BODY
-  #{header_band(1100, "Revision 01: Mathlib4 Upstream PR — From Single Primes to Infinite Families", "Upgrading SVH ProofE &amp; ProofF into kernel-verified A03_Halberstadt_Symplectic_PR.lean targeting Pillar 3 of Mathlib4")}
+  #{header_band(1100, "Chapter 01: Mathlib4 Upstream PR — From Single Primes to Infinite Families", "Upgrading SVH ProofE &amp; ProofF into kernel-verified A03_Halberstadt_Symplectic_PR.lean targeting Pillar 3 of Mathlib4")}
 
-  <!-- Left: v1 Single-Prime Baseline -->
+  <!-- Left: Foundations Single-Prime Baseline -->
   <rect x="24" y="114" width="510" height="330" rx="12" fill="#F0F9FF" stroke="#0369A1" stroke-width="2.4" filter="url(#cardShadow)"/>
   <rect x="24" y="114" width="510" height="38" rx="10" fill="#0369A1"/>
-  <text x="44" y="139" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="15" font-weight="800">SVH v1 Baseline (ProofE &amp; ProofF — Verified)</text>
+  <text x="44" y="139" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="14.5" font-weight="800">Foundations Edition Baseline (ProofE &amp; ProofF)</text>
   <text x="44" y="176" fill="#0F172A" font-family="#{FONT_MONO}" font-size="12.2" font-weight="700">1. beal_3411_kill_864a1_m3: ZMod 11 decide</text>
   <text x="44" y="200" fill="#334155" font-family="#{FONT_SANS}" font-size="12.5">Checks (2/11) = −1, (3/11) = +1 for p = 11 only</text>
   <text x="44" y="232" fill="#0F172A" font-family="#{FONT_MONO}" font-size="12.2" font-weight="700">2. beal_3413_symplectic: ZMod 13 decide</text>
@@ -434,14 +434,14 @@ fig01_body = <<~BODY
   <text x="44" y="288" fill="#0F172A" font-family="#{FONT_MONO}" font-size="12.2" font-weight="700">3. window2_c_mod16: degree-11 &amp; degree-13 expansions</text>
   <text x="44" y="312" fill="#334155" font-family="#{FONT_SANS}" font-size="12.5">Expands (16q + r)#{sup('11')} and (16q + r)#{sup('13')} manually</text>
   <rect x="44" y="346" width="470" height="76" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
-  <text x="60" y="372" fill="#0369A1" font-family="#{FONT_SANS}" font-size="13" font-weight="800">v1 Strength &amp; Gap Identified in Analysis 01</text>
+  <text x="60" y="372" fill="#0369A1" font-family="#{FONT_SANS}" font-size="13" font-weight="800">Foundations Strength &amp; Gap Identified in Analysis 01</text>
   <text x="60" y="394" fill="#1E293B" font-family="#{FONT_SANS}" font-size="12">65/65 kernel-verified, yet proved one prime at a time instead of</text>
   <text x="60" y="411" fill="#1E293B" font-family="#{FONT_SANS}" font-size="12">importing Mathlib QuadraticReciprocity for ∀ p ≡ 11, 13 (mod 24).</text>
 
-  <!-- Right: v2 Infinite-Family Mathlib4 PR -->
+  <!-- Right: Unified Synthesis Infinite-Family Mathlib4 PR -->
   <rect x="566" y="114" width="510" height="330" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="2.4" filter="url(#cardShadow)"/>
   <rect x="566" y="114" width="510" height="38" rx="10" fill="#047857"/>
-  <text x="586" y="139" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="14.5" font-weight="800">SVH v2 Upgrade (Kernel-Verified Mathlib4 PR)</text>
+  <text x="586" y="139" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="14.2" font-weight="800">Unified Synthesis Upgrade (Kernel-Verified PR)</text>
   <text x="586" y="176" fill="#0F172A" font-family="#{FONT_MONO}" font-size="12.2" font-weight="700">1. infinite_family_symplectic_incompat_mod24</text>
   <text x="586" y="200" fill="#065F46" font-family="#{FONT_SANS}" font-size="12.5" font-weight="600">Proves (2/p) = −1 and (3/p) = +1 via Quadratic Reciprocity</text>
   <text x="586" y="218" fill="#065F46" font-family="#{FONT_SANS}" font-size="12.5" font-weight="600">for EVERY prime p ≡ 11 or 13 (mod 24) simultaneously</text>
@@ -449,7 +449,7 @@ fig01_body = <<~BODY
   <text x="586" y="274" fill="#065F46" font-family="#{FONT_SANS}" font-size="12.5" font-weight="600">Induction on r#{sup('4')} ≡ 1 (mod 16) ⇒ C ≡ 9 (mod 16)</text>
   <text x="586" y="292" fill="#065F46" font-family="#{FONT_SANS}" font-size="12.5" font-weight="600">across EVERY odd exponent p ≥ 1 (0 errors, 0 sorry)</text>
   <rect x="586" y="346" width="470" height="76" rx="8" fill="#064E3B"/>
-  <text x="602" y="372" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="13" font-weight="800">v2 Measured Uplift (Pair 1A &amp; Pair 2A)</text>
+  <text x="602" y="372" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="13" font-weight="800">Synthesis Measured Uplift (Pair 1A &amp; Pair 2A)</text>
   <text x="602" y="395" fill="#FFFFFF" font-family="#{FONT_MONO}" font-size="12" font-weight="700">Pair 1A: Bal #{format('%.1f', find_r('1A')[:v1][:u_bal_geo])} → #{format('%.1f', find_r('1A')[:v2][:u_bal_geo])} (+#{format('%.1f', find_r('1A')[:v2][:u_bal_geo] - find_r('1A')[:v1][:u_bal_geo])}) · T #{format('%.1f', find_r('1A')[:v1][:T])} → #{format('%.1f', find_r('1A')[:v2][:T])}</text>
   <text x="602" y="413" fill="#FFFFFF" font-family="#{FONT_MONO}" font-size="12" font-weight="700">Pair 2A: Bal #{format('%.1f', find_r('2A')[:v1][:u_bal_geo])} → #{format('%.1f', find_r('2A')[:v2][:u_bal_geo])} (+#{format('%.1f', find_r('2A')[:v2][:u_bal_geo] - find_r('2A')[:v1][:u_bal_geo])}) · T #{format('%.1f', find_r('2A')[:v1][:T])} → #{format('%.1f', find_r('2A')[:v2][:T])}</text>
 
@@ -471,11 +471,11 @@ fig01_body = <<~BODY
   <text x="744" y="551" fill="#D1FAE5" font-family="#{FONT_MONO}" font-size="11.2">Archimedean: FAILS (Reyssat #{pow10('155.5')})</text>
   <text x="744" y="571" fill="#D1FAE5" font-family="#{FONT_MONO}" font-size="11.2">p-Adic Jet Space: SUCCEEDS (Manin–Mumford)</text>
 BODY
-write_svg("fig_01_rev01_mathlib_pr_and_dual_wronskian.svg", 1100, 630, "Revision 01 Mathlib4 Upstream PR and Dual Wronskian Synthesis", fig01_body)
+write_svg("fig_01_mathlib4_pr_and_dual_wronskian.svg", 1100, 630, "Chapter 01 Mathlib4 Upstream PR and Dual Wronskian Synthesis", fig01_body)
 
-# === FIG 02: Rev 02 — Joint (3,4,13) Unconditional Frontier Architecture ===
+# === FIG 02: Ch. 02 — Joint (3,4,13) Unconditional Frontier Architecture ===
 fig02_body = <<~BODY
-  #{header_band(1100, "Revision 02: Joint Unconditional (3, 4, 13) Architecture — BDMTV + SVH A03 + Rank-3 HGM", "Eliminating GRH by composing Annals level-13 Cartan closure with SVH Lean twist kills and mod-13 motive sparsity")}
+  #{header_band(1100, "Chapter 02: Joint Unconditional (3, 4, 13) Architecture — BDMTV + A03 + Rank-3 HGM", "Eliminating GRH by composing Annals level-13 Cartan closure with SVH Lean twist kills and mod-13 motive sparsity")}
 
   <!-- Stage 1: BDMTV -->
   <rect x="24" y="122" width="322" height="350" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.5" filter="url(#cardShadow)"/>
@@ -534,14 +534,14 @@ fig02_body = <<~BODY
 
   <!-- Bottom Result Banner -->
   <rect x="24" y="492" width="1052" height="114" rx="12" fill="#0F172A" filter="url(#cardShadow)"/>
-  <text x="44" y="522" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="14.5" font-weight="800">Measured Pair 2B Upgrade: Balanced Nash Jumps From #{format('%.1f', find_r('2B')[:v1][:u_bal_geo])} (v1) to #{format('%.1f', find_r('2B')[:v2][:u_bal_geo])} (v2) — +#{format('%.1f', find_r('2B')[:v2][:u_bal_geo] - find_r('2B')[:v1][:u_bal_geo])} Points</text>
+  <text x="44" y="522" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="14.2" font-weight="800">Measured Pair 2B Upgrade: Balanced Nash Jumps From #{format('%.1f', find_r('2B')[:v1][:u_bal_geo])} (Foundations) to #{format('%.1f', find_r('2B')[:v2][:u_bal_geo])} (Synthesis) — +#{format('%.1f', find_r('2B')[:v2][:u_bal_geo] - find_r('2B')[:v1][:u_bal_geo])} Points</text>
   <text x="44" y="548" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12.8" font-weight="500">By pivoting from rank-1 #{x_ns(11)} to BDMTV-sealed #{x_ns(13)} and upgrading A03 to infinite-family Lean 4 proofs,</text>
-  <text x="44" y="570" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12.8" font-weight="500">v2 eliminates GRH on both the Cartan curve and half of the non-CM twists while raising Theoretical Depth from #{format('%.1f', find_r('2B')[:v1][:T])} to #{format('%.1f', find_r('2B')[:v2][:T])}.</text>
+  <text x="44" y="570" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12.5" font-weight="500">Unified Synthesis eliminates GRH on the Cartan curve &amp; half of the non-CM twists while raising Theoretical Depth #{format('%.1f', find_r('2B')[:v1][:T])} → #{format('%.1f', find_r('2B')[:v2][:T])}.</text>
   <text x="44" y="593" fill="#FDE68A" font-family="#{FONT_MONO}" font-size="11.5" font-weight="700">Honest Remaining Wall: Automorphy lifting for Rank-3 Eisenstein motive OR non-GRH closure of 3 remaining twists.</text>
 BODY
-write_svg("fig_02_rev02_joint_3413_frontier_architecture.svg", 1100, 628, "Revision 02 Joint Unconditional 3-4-13 Architecture", fig02_body)
+write_svg("fig_02_non_grh_3413_frontier_architecture.svg", 1100, 628, "Chapter 02 Joint Unconditional 3-4-13 Architecture", fig02_body)
 
-# === FIG 03: Rev 03 — Proof-Collision Landing Strip vs Pasten (2024) Subexponential Chasm ===
+# === FIG 03: Ch. 03 — Proof-Collision Landing Strip vs Pasten (2024) Subexponential Chasm ===
 c_bars = [
   ["Tier-3 (3, 5, 7) @ #{pow10('38.5')}",    21.15, "6 − 8S = 62/105 (0.590)",  "url(#v1BarH)", "#0C4A6E"],
   ["Frontier (3, 4, 13) @ #{pow10('40.0')}", 27.14, "6 − 8S = 28/39  (0.718)",  "url(#v1BarH)", "#0C4A6E"],
@@ -566,7 +566,7 @@ c_bars.each_with_index do |(lbl_xml, logc0, note, grad, dk), i|
 end
 
 fig03_body = <<~BODY
-  #{header_band(1100, "Revision 03: Certified Proof-Collision Landing Strip vs. Pasten (2024) Chasm", "Maximum Modified Szpiro constant C#{sub('0')} (at 6 + η = 8) triggering immediate signature closure across Gen-8 floors")}
+  #{header_band(1100, "Chapter 03: Certified Proof-Collision Landing Strip vs. Pasten (2024) Chasm", "Maximum Modified Szpiro constant C#{sub('0')} (at 6 + η = 8) triggering immediate signature closure across Gen-8 floors")}
 
   <text x="38" y="132" fill="#0F172A" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">BEAL SIGNATURE &amp; GEN-8 FLOOR</text>
   <text x="284" y="132" fill="#0F172A" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">CERTIFIED SZPIRO CEILING log#{sub('10')}(C#{sub('0')}#{sup('max')})  [SCALE 0 TO 120]</text>
@@ -587,19 +587,19 @@ fig03_body = <<~BODY
 
   <rect x="560" y="396" width="516" height="208" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" filter="url(#cardShadow)"/>
   <rect x="560" y="396" width="516" height="36" rx="10" fill="#047857"/>
-  <text x="578" y="420" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="14.5" font-weight="800">v2 Meshed Bridge: Exact Zero O(·) Target Engine</text>
+  <text x="578" y="420" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="14.2" font-weight="800">Unified Synthesis Bridge: Exact Zero O(·) Engine</text>
   <text x="578" y="456" fill="#0F172A" font-family="#{FONT_MONO}" font-size="11" font-weight="800">log#{sub('10')}(C#{sub('0')}) ≤ (6 − 8S) · log#{sub('10')}(M#{sub('floor')}) − log#{sub('10')}(1024/27)</text>
   <text x="578" y="482" fill="#1E293B" font-family="#{FONT_SANS}" font-size="12.5" font-weight="500">Every 10× lift in Gen-8 hardware floor widens the admissible</text>
   <text x="578" y="502" fill="#1E293B" font-family="#{FONT_SANS}" font-size="12.5" font-weight="500">analytic constant C#{sub('0')} by a factor of #{pow10('6 − 8S')} automatically.</text>
-  <text x="578" y="532" fill="#047857" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">v2 Continuous Improvement Delivered:</text>
+  <text x="578" y="532" fill="#047857" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">Synthesis Continuous Improvement Delivered:</text>
   <text x="578" y="554" fill="#064E3B" font-family="#{FONT_MONO}" font-size="11.5" font-weight="700">Live Ruby certifier &amp; CSV tracking #{pow10('21.15')} up to #{pow10('109.24')}</text>
   <text x="578" y="582" fill="#047857" font-family="#{FONT_MONO}" font-size="11.5" font-weight="800">Pair 3A Uplift: Bal #{format('%.1f', find_r('3A')[:v1][:u_bal_geo])} → #{format('%.1f', find_r('3A')[:v2][:u_bal_geo])} (+#{format('%.1f', find_r('3A')[:v2][:u_bal_geo] - find_r('3A')[:v1][:u_bal_geo])}) · Joint Target: 90.6</text>
 BODY
-write_svg("fig_03_rev03_landing_strip_vs_pasten_chasm.svg", 1100, 626, "Revision 03 Proof-Collision Landing Strip vs Pasten Chasm", fig03_body)
+write_svg("fig_03_landing_strip_vs_pasten_chasm.svg", 1100, 626, "Chapter 03 Proof-Collision Landing Strip vs Pasten Chasm", fig03_body)
 
-# === FIG 04: Rev 04 — Deep PWZ (A=B) + NIST DLMF Ch. 16 Integration Into SVH ===
+# === FIG 04: Ch. 04 — Deep PWZ (A=B) + NIST DLMF Ch. 16 Integration Into SVH ===
 fig04_body = <<~BODY
-  #{header_band(1100, "Revision 04: Deep Integration of PWZ (A=B) &amp; NIST DLMF Ch. 16 Inside SVH", "Left: Live exact-ℚ Gosper &amp; WZ 1-line certificates  ·  Right: DLMF §16.2–§16.12 unified with SVH Rank-3 #{f_pq(3, 2)}")}
+  #{header_band(1100, "Chapter 04: Deep Integration of PWZ (A=B) &amp; NIST DLMF Ch. 16 Inside SVH", "Left: Live exact-ℚ Gosper &amp; WZ 1-line certificates  ·  Right: DLMF §16.2–§16.12 unified with SVH Rank-3 #{f_pq(3, 2)}")}
 
   <!-- Left Panel: PWZ (A=B) Live Verified Stack -->
   <rect x="24" y="114" width="516" height="492" rx="12" fill="#F0F9FF" stroke="#0369A1" stroke-width="2.5" filter="url(#cardShadow)"/>
@@ -629,7 +629,7 @@ fig04_body = <<~BODY
   <text x="60" y="518" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12">Turns SVH Ch03 from a single-variable rational manual into</text>
   <text x="60" y="537" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12">an automated decision engine for indefinite sums, non-existence</text>
   <text x="60" y="556" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12">proofs, and 1-line rational proof certificates across all #{f_pq('p', 'q')}.</text>
-  <text x="60" y="579" fill="#6EE7B7" font-family="#{FONT_MONO}" font-size="11.5" font-weight="800">Pair 4B v2: P = #{format('%.1f', find_r('4B')[:v2][:P])} · R = #{format('%.1f', find_r('4B')[:v2][:R])} (#1) · Bal = #{format('%.1f', find_r('4B')[:v2][:u_bal_geo])} (beats 87.3)</text>
+  <text x="60" y="579" fill="#6EE7B7" font-family="#{FONT_MONO}" font-size="11.0" font-weight="800">Pair 4B Synth: P = #{format('%.1f', find_r('4B')[:v2][:P])} · R = #{format('%.1f', find_r('4B')[:v2][:R])} (#1) · Bal = #{format('%.1f', find_r('4B')[:v2][:u_bal_geo])} (beats 87.3)</text>
 
   <!-- Right Panel: NIST DLMF Ch. 16 Unification With SVH Rank-3 3F2 -->
   <rect x="560" y="114" width="516" height="492" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" filter="url(#cardShadow)"/>
@@ -659,11 +659,11 @@ fig04_body = <<~BODY
   <text x="596" y="518" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12">DLMF §16.2 parametric excess s = Σb#{sub('j')} − Σa#{sub('i')} IS the exact</text>
   <text x="596" y="537" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12">analytic mirror of SVH's zero-wall monodromy law γ ∈ ℤ,</text>
   <text x="596" y="556" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12">explaining BOTH Planck thermal scaling and MUM(0) geometry.</text>
-  <text x="596" y="579" fill="#FDE68A" font-family="#{FONT_MONO}" font-size="11.4" font-weight="800">Pair 4A v2: P #{format('%.1f', find_r('4A')[:v1][:P])}→#{format('%.1f', find_r('4A')[:v2][:P])} · T #{format('%.1f', find_r('4A')[:v1][:T])}→#{format('%.1f', find_r('4A')[:v2][:T])} · Bal #{format('%.1f', find_r('4A')[:v1][:u_bal_geo])}→#{format('%.1f', find_r('4A')[:v2][:u_bal_geo])} (+#{format('%.1f', find_r('4A')[:v2][:u_bal_geo] - find_r('4A')[:v1][:u_bal_geo])})</text>
+  <text x="596" y="579" fill="#FDE68A" font-family="#{FONT_MONO}" font-size="11.0" font-weight="800">Pair 4A Synth: P #{format('%.1f', find_r('4A')[:v1][:P])}→#{format('%.1f', find_r('4A')[:v2][:P])} · T #{format('%.1f', find_r('4A')[:v1][:T])}→#{format('%.1f', find_r('4A')[:v2][:T])} · Bal #{format('%.1f', find_r('4A')[:v1][:u_bal_geo])}→#{format('%.1f', find_r('4A')[:v2][:u_bal_geo])} (+#{format('%.1f', find_r('4A')[:v2][:u_bal_geo] - find_r('4A')[:v1][:u_bal_geo])})</text>
 BODY
-write_svg("fig_04_rev04_pwz_ab_and_dlmf_ch16_upgrade.svg", 1100, 628, "Revision 04 PWZ A=B and NIST DLMF Chapter 16 Upgrade for SVH", fig04_body)
+write_svg("fig_04_pwz_ab_and_dlmf_ch16_unification.svg", 1100, 628, "Chapter 04 PWZ A=B and NIST DLMF Chapter 16 Unification for SVH", fig04_body)
 
-# === FIG 05: Rev 05 — General Stochastic AHM Newsvendor, Simpson-DFT & Quantum Optics ===
+# === FIG 05: Ch. 05 — General Stochastic AHM Newsvendor, Simpson-DFT & Quantum Optics ===
 nv_rows = [
   ["x = 1  (F#{sup('∗')} = 0.500)", 100.00,  69.31,  90.02],
   ["x = 3  (F#{sup('∗')} = 0.750)", 113.48, 138.63, 113.97],
@@ -683,7 +683,7 @@ nv_rows.each_with_index do |(lbl_xml, qn, qe, ql), idx|
 end
 
 fig05_body = <<~BODY
-  #{header_band(1100, "Revision 05: Stochastic AHM Newsvendor, Simpson–DFT &amp; Honest Quantum Optics", "Upgrading SVH's rational surrogate to arbitrary demand laws, proving DFT equivalence (2.2 × #{pow10('−16')}), and separating W#{sub('6')} from HZ")}
+  #{header_band(1100, "Chapter 05: Stochastic AHM Newsvendor, Simpson–DFT &amp; Honest Quantum Optics", "Upgrading SVH's rational surrogate to arbitrary demand laws, proving DFT equivalence (2.2 × #{pow10('−16')}), and separating W#{sub('6')} from HZ")}
 
   <!-- Left Panel: General Stochastic Newsvendor Quantiles -->
   <rect x="24" y="114" width="516" height="492" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" filter="url(#cardShadow)"/>
@@ -695,8 +695,8 @@ fig05_body = <<~BODY
   <text x="58" y="470" fill="#1E293B" font-family="#{FONT_SANS}" font-size="12.2">At F#{sup('∗')} = 0.90 (x = 9), Normal N(100, 20) orders Q#{sup('∗')} = 125.6 units,</text>
   <text x="58" y="490" fill="#1E293B" font-family="#{FONT_SANS}" font-size="12.2">LogNormal(4.5, 0.35) orders Q#{sup('∗')} = 141.0 units, while heavy-tailed</text>
   <text x="58" y="510" fill="#C2410C" font-family="#{FONT_SANS}" font-size="12.2" font-weight="800">Exponential(mean 100) requires Q#{sup('∗')} = 230.3 units (+83% more).</text>
-  <text x="58" y="538" fill="#047857" font-family="#{FONT_SANS}" font-size="12.2" font-weight="700">v2 Upgrade: Preserves SVH's intuitive clock angle for F#{sup('∗')}, then</text>
-  <text x="58" y="558" fill="#047857" font-family="#{FONT_SANS}" font-size="12.2" font-weight="700">pipes F#{sup('∗')} directly into exact inverse CDFs F#{sub('D')}#{sup('−1')}(F#{sup('∗')}) for ERP use.</text>
+  <text x="58" y="538" fill="#047857" font-family="#{FONT_SANS}" font-size="12.0" font-weight="700">Synthesis Upgrade: Preserves SVH's intuitive clock angle for F#{sup('∗')}, then</text>
+  <text x="58" y="558" fill="#047857" font-family="#{FONT_SANS}" font-size="12.0" font-weight="700">pipes F#{sup('∗')} directly into exact inverse CDFs F#{sub('D')}#{sup('−1')}(F#{sup('∗')}) for ERP use.</text>
   <text x="58" y="579" fill="#0369A1" font-family="#{FONT_MONO}" font-size="11.2" font-weight="800">Pair 5B Uplift: Bal #{format('%.1f', find_r('5B')[:v1][:u_bal_geo])} → #{format('%.1f', find_r('5B')[:v2][:u_bal_geo])} (+#{format('%.1f', find_r('5B')[:v2][:u_bal_geo] - find_r('5B')[:v1][:u_bal_geo])}, beats Ext #{format('%.1f', find_r('5B')[:ext][:u_bal_geo])})</text>
 
   <!-- Right Panel: Simpson-DFT + Needham + Hillery-Zubairy Separation -->
@@ -710,7 +710,7 @@ fig05_body = <<~BODY
   <text x="598" y="214" fill="#1E293B" font-family="#{FONT_SANS}" font-size="12.2">Every SVH rational clock preserves the Möbius cross-ratio:</text>
   <text x="598" y="235" fill="#0F172A" font-family="#{FONT_MONO}" font-size="11.3" font-weight="700">[z#{sub('1')}, z#{sub('2')}; z#{sub('3')}, z#{sub('4')}] = [T(z#{sub('1')}), T(z#{sub('2')}); T(z#{sub('3')}), T(z#{sub('4')})]</text>
   <text x="598" y="256" fill="#334155" font-family="#{FONT_SANS}" font-size="12">Lifts 4,444-clock wheels onto the extended complex plane Φ</text>
-  <text x="598" y="276" fill="#0369A1" font-family="#{FONT_MONO}" font-size="11.2" font-weight="800">Pair 5A v2: Bal #{format('%.1f', find_r('5A')[:v1][:u_bal_geo])} → #{format('%.1f', find_r('5A')[:v2][:u_bal_geo])} (+#{format('%.1f', find_r('5A')[:v2][:u_bal_geo] - find_r('5A')[:v1][:u_bal_geo])}) · T #{format('%.1f', find_r('5A')[:v1][:T])} → #{format('%.1f', find_r('5A')[:v2][:T])}</text>
+  <text x="598" y="276" fill="#0369A1" font-family="#{FONT_MONO}" font-size="11.0" font-weight="800">Pair 5A Synth: Bal #{format('%.1f', find_r('5A')[:v1][:u_bal_geo])} → #{format('%.1f', find_r('5A')[:v2][:u_bal_geo])} (+#{format('%.1f', find_r('5A')[:v2][:u_bal_geo] - find_r('5A')[:v1][:u_bal_geo])}) · T #{format('%.1f', find_r('5A')[:v1][:T])} → #{format('%.1f', find_r('5A')[:v2][:T])}</text>
 
   <rect x="578" y="302" width="480" height="124" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="2.0"/>
   <rect x="578" y="302" width="9" height="124" rx="4" fill="#059669"/>
@@ -726,12 +726,12 @@ fig05_body = <<~BODY
   <text x="598" y="489" fill="#1E293B" font-family="#{FONT_SANS}" font-size="12.2">SVH W#{sub('6')} = ±8.00: Classical harmonic Lobe/Seam contrast index</text>
   <text x="598" y="509" fill="#1E293B" font-family="#{FONT_SANS}" font-size="12.2">on analytic power series (no non-commuting operators).</text>
   <text x="598" y="534" fill="#C2410C" font-family="#{FONT_MONO}" font-size="11.2" font-weight="800">HZ (2006): |⟨a · b⟩|#{sup('2')} &gt; ⟨a#{sup('†')}a⟩⟨b#{sup('†')}b⟩  (entanglement witness)</text>
-  <text x="598" y="556" fill="#047857" font-family="#{FONT_SANS}" font-size="12" font-weight="700">v2 Fix: Explicitly separates classical contrast from two-mode</text>
-  <text x="598" y="574" fill="#047857" font-family="#{FONT_SANS}" font-size="12" font-weight="700">squeezed-vacuum tomography — eliminating physics ambiguity.</text>
+  <text x="598" y="556" fill="#047857" font-family="#{FONT_SANS}" font-size="11.8" font-weight="700">Synthesis Fix: Explicitly separates classical contrast from two-mode</text>
+  <text x="598" y="574" fill="#047857" font-family="#{FONT_SANS}" font-size="11.8" font-weight="700">squeezed-vacuum tomography — eliminating physics ambiguity.</text>
 BODY
-write_svg("fig_05_rev05_stochastic_newsvendor_dft_and_optics.svg", 1100, 628, "Revision 05 Stochastic Newsvendor Simpson DFT and Quantum Optics", fig05_body)
+write_svg("fig_05_stochastic_newsvendor_dft_and_optics.svg", 1100, 628, "Chapter 05 Stochastic Newsvendor Simpson DFT and Quantum Optics", fig05_body)
 
-# === FIG 06: Rev 06 — Quantitative v1 vs External vs v2 Uplift Across All 4 Personas ===
+# === FIG 06: Ch. 06 — Quantitative Foundations vs External vs Synthesis Uplift Across All 4 Personas ===
 p_keys = %i[bal edu eng res]
 b6_svg = +""
 p_keys.each_with_index do |k, i|
@@ -754,19 +754,19 @@ p_keys.each_with_index do |k, i|
   b6_svg << %(<text x="#{gx + 83}" y="478" text-anchor="middle" fill="#475569" font-family="#{FONT_MONO}" font-size="11.5" font-weight="700">w = (#{wp}P / #{wr}R / #{wt}T)</text>\n)
   delta_v1 = v2_v - v1_v
   b6_svg << %(<rect x="#{gx + 3}" y="487" width="160" height="24" rx="6" fill="#047857"/>\n)
-  b6_svg << %(<text x="#{gx + 83}" y="503" text-anchor="middle" fill="#FFFFFF" font-family="#{FONT_MONO}" font-size="11.5" font-weight="800">v2 Gain: +#{format('%.1f', delta_v1)} vs. v1</text>\n)
+  b6_svg << %(<text x="#{gx + 83}" y="503" text-anchor="middle" fill="#FFFFFF" font-family="#{FONT_MONO}" font-size="11.2" font-weight="800">Gain: +#{format('%.1f', delta_v1)} vs. Found.</text>\n)
 end
 
 fig06_body = <<~BODY
-  #{header_band(1100, "Revision 06: Measured v1 → v2 Uplift Across All 10 Pairs &amp; 4 Reader Personas", "Electric Blue = SVH v1  ·  Fiery Vermilion = External Benchmarks  ·  Vivid Emerald = SVH v2 Revised Meshed Implementation")}
+  #{header_band(1100, "Chapter 06: Foundations → Synthesis Uplift Across All 10 Pairs &amp; 4 Personas", "Electric Blue = Foundations Edition  ·  Fiery Vermilion = External Benchmarks  ·  Vivid Emerald = Unified Synthesis")}
 
   <!-- High-Contrast Legend -->
-  <rect x="218" y="108" width="20" height="16" rx="4" fill="url(#v1Bar)" stroke="#0C4A6E" stroke-width="1.6"/>
-  <text x="246" y="121" fill="#0C4A6E" font-family="#{FONT_SANS}" font-size="13" font-weight="800">SVH v1 Baseline</text>
-  <rect x="424" y="108" width="20" height="16" rx="4" fill="url(#extBar)" stroke="#7C2D12" stroke-width="1.6"/>
-  <text x="452" y="121" fill="#7C2D12" font-family="#{FONT_SANS}" font-size="13" font-weight="800">External Benchmarks</text>
-  <rect x="660" y="108" width="20" height="16" rx="4" fill="url(#v2Bar)" stroke="#064E3B" stroke-width="1.6"/>
-  <text x="688" y="121" fill="#064E3B" font-family="#{FONT_SANS}" font-size="13" font-weight="800">SVH v2 Revised Implementation</text>
+  <rect x="196" y="108" width="20" height="16" rx="4" fill="url(#v1Bar)" stroke="#0C4A6E" stroke-width="1.6"/>
+  <text x="224" y="121" fill="#0C4A6E" font-family="#{FONT_SANS}" font-size="13" font-weight="800">Foundations Edition</text>
+  <rect x="420" y="108" width="20" height="16" rx="4" fill="url(#extBar)" stroke="#7C2D12" stroke-width="1.6"/>
+  <text x="448" y="121" fill="#7C2D12" font-family="#{FONT_SANS}" font-size="13" font-weight="800">External Benchmarks</text>
+  <rect x="652" y="108" width="20" height="16" rx="4" fill="url(#v2Bar)" stroke="#064E3B" stroke-width="1.6"/>
+  <text x="680" y="121" fill="#064E3B" font-family="#{FONT_SANS}" font-size="13" font-weight="800">Unified Synthesis Edition</text>
 
   #{[0, 20, 40, 60, 80, 100].map do |v|
       yy = 432.0 - (v / 100.0) * 272.0
@@ -778,13 +778,13 @@ fig06_body = <<~BODY
 
   <!-- Dark Synthesis Footer Banner -->
   <rect x="24" y="528" width="1052" height="80" rx="12" fill="#0F172A" filter="url(#cardShadow)"/>
-  <text x="44" y="555" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="14.5" font-weight="800">Verified v1 → v2 Continuous-Improvement Verdict (Same Open Formulas, Zero Sycophancy)</text>
-  <text x="44" y="578" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12.5" font-weight="500">SVH v2 raises Balanced Nash #{format('%.2f', avg(:v1, :u_bal_geo))} → #{format('%.2f', avg(:v2, :u_bal_geo))} (+#{format('%.2f', avg(:v2, :u_bal_geo) - avg(:v1, :u_bal_geo))}) and Researcher Nash #{format('%.2f', avg(:v1, :u_res_geo))} → #{format('%.2f', avg(:v2, :u_res_geo))} (raw T: #{format('%.1f', avg(:v2, :T))} vs. Ext #{format('%.1f', avg(:ext, :T))}).</text>
-  <text x="44" y="597" fill="#FDE68A" font-family="#{FONT_MONO}" font-size="11.8" font-weight="700">New #1 Overall Balanced Framework: SVH v2 Ch03 + PWZ/DLMF Engine (#{format('%.1f', find_r('4B')[:v2][:u_bal_geo])} vs. standalone PWZ/DLMF #{format('%.1f', find_r('4B')[:ext][:u_bal_geo])}).</text>
+  <text x="44" y="555" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="14.2" font-weight="800">Verified Foundations → Synthesis Continuous-Improvement Verdict (Same Open Formulas, Zero Sycophancy)</text>
+  <text x="44" y="578" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12.3" font-weight="500">Unified Synthesis raises Balanced Nash #{format('%.2f', avg(:v1, :u_bal_geo))} → #{format('%.2f', avg(:v2, :u_bal_geo))} (+#{format('%.2f', avg(:v2, :u_bal_geo) - avg(:v1, :u_bal_geo))}) and Researcher Nash #{format('%.2f', avg(:v1, :u_res_geo))} → #{format('%.2f', avg(:v2, :u_res_geo))} (raw T: #{format('%.1f', avg(:v2, :T))} vs. Ext #{format('%.1f', avg(:ext, :T))}).</text>
+  <text x="44" y="597" fill="#FDE68A" font-family="#{FONT_MONO}" font-size="11.5" font-weight="700">New #1 Overall Balanced Framework: Synthesis Ch03 + PWZ/DLMF Engine (#{format('%.1f', find_r('4B')[:v2][:u_bal_geo])} vs. standalone PWZ/DLMF #{format('%.1f', find_r('4B')[:ext][:u_bal_geo])}).</text>
 BODY
-write_svg("fig_06_rev06_v1_vs_v2_uplift_verdict.svg", 1100, 628, "Revision 06 Measured v1 to v2 Uplift Across All 4 Reader Personas", fig06_body)
+write_svg("fig_06_foundations_vs_synthesis_uplift_verdict.svg", 1100, 628, "Chapter 06 Measured Foundations to Synthesis Uplift Across All 4 Personas", fig06_body)
 
-# === FIG 07: what-improved/ — All 10 Head-to-Head Pairs V1 -> V2 Uplift Dumbbell Matrix ===
+# === FIG 07: what-improved/ — All 10 Head-to-Head Pairs Foundations -> Synthesis Uplift Matrix ===
 short_labels = {
   "1A" => "1A · Mathlib4 Infinite-Family PR",
   "1B" => "1B · Dual Archimedean / Buium Wall",
@@ -836,17 +836,17 @@ RESULTS.each_with_index do |r, i|
 end
 
 fig07_body = <<~BODY
-  #{header_band(1120, "What Improved (SVH v1 → v2): Balanced Nash Uplift Across All 10 Pairs", "Blue Dot = SVH v1  ·  Orange Diamond = External Peer  ·  Green Dot = SVH v2 Implemented  ·  Scale: 50 to 100")}
+  #{header_band(1120, "What Improved (Foundations → Synthesis): Balanced Nash Uplift Across All 10 Pairs", "Blue Dot = Foundations  ·  Orange Diamond = External Peer  ·  Green Dot = Unified Synthesis  ·  Scale: 50 to 100")}
 
   <!-- Legend Row -->
-  <circle cx="52" cy="116" r="7" fill="#0284C7" stroke="#0C4A6E" stroke-width="2"/>
-  <text x="68" y="121" fill="#0C4A6E" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">SVH v1 Baseline</text>
-  <polygon points="212,108 220,116 212,124 204,116" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
-  <text x="228" y="121" fill="#7C2D12" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">External Peer Benchmark</text>
-  <circle cx="424" cy="116" r="8" fill="#10B981" stroke="#064E3B" stroke-width="2"/>
-  <text x="440" y="121" fill="#064E3B" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">SVH v2 Revised Implementation</text>
-  <rect x="668" y="106" width="16" height="16" rx="4" fill="#047857"/>
-  <text x="692" y="121" fill="#047857" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">Green Pill = Flipped v1 Deficit Into v2 Lead (4B &amp; 5B)</text>
+  <circle cx="46" cy="116" r="7" fill="#0284C7" stroke="#0C4A6E" stroke-width="2"/>
+  <text x="60" y="121" fill="#0C4A6E" font-family="#{FONT_SANS}" font-size="12.2" font-weight="800">Foundations Edition</text>
+  <polygon points="216,108 224,116 216,124 208,116" fill="#EA580C" stroke="#7C2D12" stroke-width="1.6"/>
+  <text x="232" y="121" fill="#7C2D12" font-family="#{FONT_SANS}" font-size="12.2" font-weight="800">External Peer</text>
+  <circle cx="352" cy="116" r="8" fill="#10B981" stroke="#064E3B" stroke-width="2"/>
+  <text x="368" y="121" fill="#064E3B" font-family="#{FONT_SANS}" font-size="12.2" font-weight="800">Unified Synthesis</text>
+  <rect x="514" y="106" width="16" height="16" rx="4" fill="#047857"/>
+  <text x="538" y="121" fill="#047857" font-family="#{FONT_SANS}" font-size="12.2" font-weight="800">Green Pill = Flipped Foundations Deficit Into Synthesis Lead (4B &amp; 5B)</text>
 
   #{c7_svg}
 
@@ -854,7 +854,7 @@ fig07_body = <<~BODY
   <text x="44" y="619" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="14" font-weight="800">Every Single Pair Rose (+3.8 to +9.9 Points) — Zero Regressions Across All 10 Domains</text>
   <text x="44" y="643" fill="#FFFFFF" font-family="#{FONT_MONO}" font-size="11.8" font-weight="700">Biggest Jumps: 4A (+9.9) &amp; 2B (+8.8)  ·  Deficits Flipped: 4B (85.8 → 92.7 vs. 87.3) &amp; 5B (81.4 → 88.3 vs. 86.3)  ·  10/10 Sweep</text>
 BODY
-write_svg("fig_07_what_improved_v1_to_v2_matrix.svg", 1120, 680, "What Improved From SVH v1 to v2 Across All 10 Pairs", fig07_body)
+write_svg("fig_07_what_improved_ten_pair_matrix.svg", 1120, 680, "What Improved From Foundations Edition to Unified Synthesis Across All 10 Pairs", fig07_body)
 
 # === FIG 08: where-the-conjecture-stands/ — Five-Tier Beal Conjecture Honesty Status Map ===
 tiers_08 = [
@@ -863,7 +863,7 @@ tiers_08 = [
    "Darmon–Granville (1995): strictly finite coprime solutions for EVERY fixed (x, y, z) with 1/x + 1/y + 1/z &lt; 1."],
   ["TIER 2 · PROVED OVER k[X] &amp; KERNEL-VERIFIED PARTIAL ELIMINATIONS", "#0284C7", "#F0F9FF", "#0C4A6E",
    "Polynomial Beal A#{sup('x')} + B#{sup('y')} = C#{sup('z')} over k[X] CLOSED unconditionally (Mason–Stothers &amp; SVH Lean 4 ProofF)",
-   "BDMTV (2019 Annals): ##{x_ns(13)}(ℚ) = 7 exact · SVH v2 Lean 4 PR kills 864a1#{sup('−3')} for ∀ p ≡ 11, 13 (mod 24) &amp; locks C ≡ 9 (mod 16)."],
+   "BDMTV (2019 Annals): ##{x_ns(13)}(ℚ) = 7 exact · Synthesis Lean 4 PR kills 864a1#{sup('−3')} for ∀ p ≡ 11, 13 (mod 24) &amp; locks C ≡ 9 (mod 16)."],
   ["TIER 3 · GRH-CONDITIONAL &amp; RECENT PREPRINT FRONTIER", "#D97706", "#FFFBEB", "#78350F",
    "Freitas–Naskręcki–Stoll (2020): (3, 4, 11) conditional on GRH (rank-1 #{x_ns(11)} ≅ 121b1 blocks elementary Chabauty)",
    "Jaswal (2025–2026 preprints, pending peer review): (3, 4, 13) remains GRH-conditional — #1 open unconditional Beal signature."],
@@ -890,14 +890,14 @@ fig08_body = <<~BODY
   #{header_band(1120, "Where Beal's Conjecture (A#{sup('x')} + B#{sup('y')} = C#{sup('z')}, gcd = 1, x, y, z ≥ 3) Stands Today", "2026 Five-Tier Mathematical Honesty Map — Separating Proved ℤ Theorems, k[X] Closures, GRH Preprints, Gen-8 Floors &amp; Open Walls")}
   #{t8_svg}
   <rect x="24" y="636" width="1072" height="44" rx="10" fill="#0F172A"/>
-  <text x="560" y="663" text-anchor="middle" fill="#FDE68A" font-family="#{FONT_MONO}" font-size="12" font-weight="800">Bottom Line: Beal over ℤ remains OPEN ($1M AMS Prize) — SVH v2 seals k[X], halves (3, 4, 13) without GRH, &amp; arms a #{pow10('109.24')} landing strip.</text>
+  <text x="560" y="663" text-anchor="middle" fill="#FDE68A" font-family="#{FONT_MONO}" font-size="11.6" font-weight="800">Bottom Line: Beal over ℤ remains OPEN ($1M AMS Prize) — Synthesis seals k[X], halves (3, 4, 13) w/o GRH, &amp; arms a #{pow10('109.24')} strip.</text>
 BODY
 write_svg("fig_08_where_beal_conjecture_stands_map.svg", 1120, 696, "Where Beal Conjecture Stands Today Five-Tier Map", fig08_body)
 
 # === FIG 09: THEOREM_CENSUS.md — Audited SVH Ecosystem Theorem & Verified-Result Census ===
 census_bars = [
-  ["Repo 1 · Lean 4 v1 Formal Suite (7 files)",         67, "65 theorems + 2 helper lemmas (0 sorry)",            "url(#v1BarH)", "#0C4A6E"],
-  ["Repo 4 · Lean 4 v2 Mathlib4 PR (Net New)",           2, "4 gross (2 infinite-family new + 2 PR lifts)",       "url(#v2BarH)", "#064E3B"],
+  ["Repo 1 · Foundations Lean 4 Suite (7 files)",         67, "65 theorems + 2 helper lemmas (0 sorry)",            "url(#v1BarH)", "#0C4A6E"],
+  ["Repo 4 · Synthesis Mathlib4 PR (Net New)",           2, "4 gross (2 infinite-family new + 2 PR lifts)",       "url(#v2BarH)", "#064E3B"],
   ["Repo 4 · Exact-ℚ PWZ &amp; DLMF Ch. 16 Certs",      19, "4 Gosper · 4 WZ · 5 DLMF · 4 Coll · 2 AHM/DFT",      "url(#v2BarH)", "#064E3B"],
   ["Repo 3 · Comparative Atlas Named Theorems",          5, "M.1, M.2, S.1, S.2, S.3 (Pareto &amp; Multiplier)",  "url(#extBarH)","#7C2D12"],
   ["Repo 2 · Unified Textbook Structural Laws",          3, "Midpoint Tangent · Scale-Invariance · 6:1 Clock",    "url(#extBarH)","#7C2D12"]
@@ -920,7 +920,7 @@ census_bars.each_with_index do |(lbl_xml, cnt, note_xml, grad, dk), i|
 end
 
 fig09_body = <<~BODY
-  #{header_band(1120, "SVH Ecosystem Theorem Census (v1 + v2 Audited Totals — Zero Double-Counting)", "Strictly separating kernel-verified Lean 4 proofs, exact-ℚ symbolic certificates, prose theorems, and parametric catalogs")}
+  #{header_band(1120, "SVH Ecosystem Theorem Census (All 4 Repositories — Zero Double-Counting)", "Strictly separating kernel-verified Lean 4 proofs, exact-ℚ symbolic certificates, prose theorems, and parametric catalogs")}
 
   <!-- Top 4 KPI Stat Cards -->
   <rect x="24" y="112" width="254" height="106" rx="12" fill="#F0F9FF" stroke="#0369A1" stroke-width="2.4" filter="url(#cardShadow)"/>
@@ -962,11 +962,11 @@ fig09_body = <<~BODY
 BODY
 write_svg("fig_09_svh_ecosystem_theorem_census.svg", 1120, 632, "SVH Ecosystem Theorem Census Across All 4 Repositories", fig09_body)
 
-# === FIG 10: Upgraded SVH v2 Five-Pillars & Three-Doors Roadmap (Modeled on Original fig12) ===
+# === FIG 10: Upgraded Five-Pillars & Three-Doors Roadmap (Modeled on Original fig12) ===
 pillars_10 = [
   ["Pillar 1",               "#D97706", "#FFF7ED", "#D97706", "#0F172A", "Frey Curves &amp;",    "Tate's Algorithm",           "0 files upstream",     "#DC2626", 68],
   ["Pillar 2",               "#D97706", "#FFF7ED", "#D97706", "#0F172A", "Modular Forms &amp;",  "Ribet Lowering",             "Imperial FLT (2029)",  "#C2410C", 68],
-  ["Pillar 3 · v2 PR LIVE",  "#047857", "#ECFDF5", "#059669", "#064E3B", "Symplectic &amp;",     "Halberstadt III#{sup('∗')}", "1 PR Kernel-Verified", "#047857", 142],
+  ["Pillar 3 · PR LIVE",     "#047857", "#ECFDF5", "#059669", "#064E3B", "Symplectic &amp;",     "Halberstadt III#{sup('∗')}", "1 PR Kernel-Verified", "#047857", 136],
   ["Pillar 4",               "#D97706", "#FFF7ED", "#D97706", "#0F172A", "Quad. Chabauty &amp;", "#{x_ns(13)} Bridges",        "0 files upstream",     "#DC2626", 68],
   ["Pillar 5 · DLMF Bridge", "#0369A1", "#F0F9FF", "#0284C7", "#0C4A6E", "HGM Motives &amp;",    "Effective Szpiro",           "0 Lean · ODE + Strip", "#0369A1", 150]
 ]
@@ -1001,11 +1001,11 @@ fig10_body = <<~BODY
   <!-- Top Dark Navy Title Header -->
   <rect x="18" y="18" width="1164" height="98" rx="12" fill="url(#hdrGrad)" filter="url(#cardShadow)"/>
   <rect x="18" y="111" width="1164" height="5" rx="2.5" fill="url(#accentStripe)"/>
-  <rect x="36" y="28" width="290" height="22" rx="11" fill="#F59E0B"/>
-  <text x="181" y="43" text-anchor="middle" fill="#0F172A" font-family="#{FONT_SANS}" font-size="10.8" font-weight="800">SVH UNIFIED SYNTHESIS v2 · ROADMAP TO ℤ</text>
-  <text x="342" y="43" fill="#94A3B8" font-family="#{FONT_SANS}" font-size="11.5" font-weight="700">BEAL CONJECTURE &amp; PWZ / DLMF VISUAL ATLAS · 2026 EDITION</text>
+  <rect x="36" y="28" width="372" height="22" rx="11" fill="#F59E0B"/>
+  <text x="222" y="43" text-anchor="middle" fill="#0F172A" font-family="#{FONT_SANS}" font-size="10.8" font-weight="800">SVH HYPERGEOMETRIC &amp; MATHLIB4 · ROADMAP TO ℤ</text>
+  <text x="424" y="43" fill="#94A3B8" font-family="#{FONT_SANS}" font-size="11.5" font-weight="700">BEAL CONJECTURE &amp; PWZ / DLMF VISUAL ATLAS · 2026 EDITION</text>
   <text x="36" y="77" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="21.0" font-weight="800">From 67 Unique Lean 4 Theorems &amp; 19 PWZ/DLMF Certs to Full Integer Beal Closure</text>
-  <text x="36" y="100" fill="#CBD5E1" font-family="#{FONT_SANS}" font-size="12.5" font-weight="500">The complete honest v2 map: 86 machine-verified results today (94 unique total), updated 5-Pillar Mathlib4 status (Pillar 3 PR live), and the 3 doors to ℤ</text>
+  <text x="36" y="100" fill="#CBD5E1" font-family="#{FONT_SANS}" font-size="12.5" font-weight="500">The complete honest 2026 map: 86 machine-verified results today (94 unique total), updated 5-Pillar Mathlib4 status (Pillar 3 PR live), and the 3 doors to ℤ</text>
 
   <!-- TOP LAYER: Destination — 3 Final Doors Over Z -->
   <rect x="24" y="128" width="1152" height="148" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.3" filter="url(#cardShadow)"/>
@@ -1036,9 +1036,9 @@ fig10_body = <<~BODY
   <!-- Upward Amber Arrows (Pillars -> Doors) -->
   #{arrows_up_10.call(306, 279, "#D97706")}
 
-  <!-- MIDDLE LAYER: 5-Pillar Mathlib4 Chasm (Updated for v2) -->
+  <!-- MIDDLE LAYER: 5-Pillar Mathlib4 Chasm -->
   <rect x="24" y="308" width="1152" height="148" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2" stroke-dasharray="8 5"/>
-  <text x="600" y="330" text-anchor="middle" fill="#B45309" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">THE MATHLIB4 FORMALIZATION CHASM — 5 PILLARS (v2 UPDATE: PILLAR 3 PR VERIFIED · 4 UPSTREAM PILLARS REMAINING)</text>
+  <text x="600" y="330" text-anchor="middle" fill="#B45309" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">THE MATHLIB4 FORMALIZATION CHASM — 5 PILLARS (PILLAR 3 PR VERIFIED · 4 UPSTREAM PILLARS REMAINING)</text>
   #{p10_svg}
 
   <!-- Upward Emerald Arrows (Foundation -> Pillars) -->
@@ -1047,13 +1047,13 @@ fig10_body = <<~BODY
   <!-- BOTTOM LAYER: Already Formally Verified & Executable Today -->
   <rect x="24" y="488" width="1152" height="148" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="2.4" filter="url(#cardShadow)"/>
   <rect x="24" y="488" width="1152" height="30" rx="10" fill="#047857"/>
-  <text x="600" y="508" text-anchor="middle" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12.5" font-weight="800">✓ ALREADY FORMALLY VERIFIED &amp; EXECUTABLE TODAY (SVH v1 + v2 · 0 sorry · 20/20 AUDIT RULES GREEN)</text>
+  <text x="600" y="508" text-anchor="middle" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12.2" font-weight="800">✓ ALREADY FORMALLY VERIFIED &amp; EXECUTABLE TODAY (FOUNDATIONS + SYNTHESIS · 0 sorry · 22/22 AUDIT GREEN)</text>
 
   <!-- Foundation Card 1 -->
   <rect x="42" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
   <text x="223" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">67 Unique Lean 4 Theorems (69 Gross · 71 w/ Lem.)</text>
   <text x="56" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Polynomial Beal k[X] CLOSED (ProofF, 0 sorry)</text>
-  <text x="56" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• v2 PR: ∀ p ≡ 11, 13 (mod 24) &amp; odd-p mod-16 lock</text>
+  <text x="56" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Synthesis PR: ∀ p ≡ 11, 13 (mod 24) &amp; odd-p lock</text>
   <text x="56" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Exact AM–GM, 2#{sup('12')} parity, A03 (6 → 3) &amp; γ ∈ ℤ</text>
 
   <!-- Foundation Card 2 -->
@@ -1068,20 +1068,21 @@ fig10_body = <<~BODY
   <text x="977" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">94 Unique Verified Results · 4,444 Clocks · 4 Repos</text>
   <text x="810" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• 86 machine-verified + 8 Atlas/Textbook named laws</text>
   <text x="810" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Stochastic AHM Q#{sup('∗')} + Simpson–DFT (err 2.2 × #{pow10('−16')})</text>
-  <text x="810" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• v1 → v2 Balanced Nash: 79.37 → 85.03 (+5.66)</text>
+  <text x="810" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• Foundations → Synthesis Nash: 79.37 → 85.03 (+5.66)</text>
 
   <!-- Bottom Key Takeaway Strip -->
   <rect x="24" y="646" width="1152" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="42" y="669" fill="#0F172A" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">KEY TAKEAWAY:</text>
-  <text x="148" y="669" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.6" font-weight="600">Polynomial Beal over k[X] and 67 unique Lean 4 theorems (86 machine-verified) are live; v2 opens Pillar 3, leaving 4 pillars &amp; Doors A–B to close ℤ.</text>
+  <text x="148" y="669" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.4" font-weight="600">Polynomial Beal over k[X] and 67 unique Lean 4 theorems (86 machine-verified) are live; Synthesis opens Pillar 3, leaving 4 pillars &amp; Doors A–B for ℤ.</text>
 BODY
-write_svg("fig_10_v2_five_pillars_and_three_doors_roadmap.svg", 1200, 700, "SVH v2 Five Pillars and Three Final Doors to Integer Beal Closure", fig10_body)
+write_svg("fig_10_five_pillars_and_three_doors_roadmap.svg", 1200, 700, "SVH Five Pillars and Three Final Doors to Integer Beal Closure", fig10_body)
 
 # Print Deterministic Summary
-puts "=== SVH UNIFIED SYNTHESIS v2 — VERIFIED v1 -> v2 LEDGER ==="
+puts "=== SVH UNIFIED HYPERGEOMETRIC & MATHLIB4 SYNTHESIS — VERIFIED LEDGER ==="
 [:v1, :ext, :v2].each do |w|
+  lbl = { v1: "FOUND.", ext: "EXT.", v2: "SYNTH." }[w]
   printf "%-8s | P=%5.2f | R=%5.2f | T=%5.2f | Bal=%5.2f | Edu=%5.2f | Eng=%5.2f | Res=%5.2f\n",
-         w.to_s.upcase, avg(w, :P), avg(w, :R), avg(w, :T),
+         lbl, avg(w, :P), avg(w, :R), avg(w, :T),
          avg(w, :u_bal_geo), avg(w, :u_edu_geo), avg(w, :u_eng_geo), avg(w, :u_res_geo)
 end
 puts "CSVs Written: 4 (#{csv_path}, #{imp_csv}, #{stand_csv}, #{census_csv})"

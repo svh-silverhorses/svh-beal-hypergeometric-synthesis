@@ -1,0 +1,43 @@
+{
+  "title": "SVH Beal Conjecture Program: Unified Hypergeometric & Mathlib4 Synthesis (Hypergeometric & Mathlib4 Edition)",
+  "description": "Unified Hypergeometric & Mathlib4 Synthesis of the SVH Beal Conjecture program (Dec 23, 2026), building upon the Foundations Edition (DOI: 10.5281/zenodo.25140123). Ships a kernel-verified Lean 4 + Mathlib4 Pillar 3 upstream PR (infinite-family symplectic eliminations for all primes p = 11, 13 mod 24 and universal odd-p Window-2 mod-16 lock, 0 errors, 0 sorry), a joint non-GRH (3, 4, 13) BDMTV + A03 architecture, certified Modified Szpiro Proof-Collision landing strips up to 10^109.24 mapped against Pasten (2024), a zero-dependency exact-Rational Petkovsek-Wilf-Zeilberger (A=B) and NIST DLMF Chapter 16 engine (19/19 live certificates), an audited zero-double-counting ecosystem theorem census (67 unique Lean 4 theorems, 19 exact-Q certificates, 94 unique verified results), an AMS Mathematics of Computation submission dossier, and 11 high-contrast typeset SVG figures.",
+  "upload_type": "software",
+  "license": "MIT",
+  "version": "2026.12.23",
+  "publication_date": "2026-12-23",
+  "creators": [
+    {
+      "name": "Pyles, Jonathan",
+      "affiliation": "Independent Researcher, SVH — Silver Horses"
+    }
+  ],
+  "keywords": [
+    "Beal Conjecture",
+    "Generalized Fermat Equation",
+    "Lean 4",
+    "Mathlib4",
+    "Petkovsek-Wilf-Zeilberger",
+    "Wilf-Zeilberger certificates",
+    "NIST DLMF Chapter 16",
+    "Hypergeometric functions",
+    "Picard-Fuchs ODE",
+    "Modified Szpiro Conjecture",
+    "Symplectic method",
+    "Diophantine equations"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25140123",
+      "relation": "continues",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/svh-silverhorses/svh-beal-conjecture",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "access_right": "open"
+}

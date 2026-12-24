@@ -1,10 +1,10 @@
-# Revision 04 — Petkovšek–Wilf–Zeilberger (*A=B*) & NIST DLMF Chapter 16 Deep Upgrade for SVH
+# Chapter 04 — Petkovšek–Wilf–Zeilberger (*A=B*) & NIST DLMF Chapter 16 Deep Upgrade for SVH
 
-> **Navigation:** [← Rev 03](03_Proof_Collision_Landing_Strip_vs_Pasten_Subexponential_Chasm.md) &nbsp;|&nbsp; [Repository Home](../README.md) &nbsp;|&nbsp; [Architecture Guide](../GUIDE_Architecture_and_V1_to_V2_Improvements.md) &nbsp;|&nbsp; **Rev 04 PWZ/DLMF** &nbsp;|&nbsp; [Rev 05 Applied →](05_Unified_Visual_CA_Stochastic_Newsvendor_DFT_and_Quantum_Optics.md)
+> **Navigation:** [← Ch. 03](03_Proof_Collision_Landing_Strip_vs_Pasten_ABC.md) &nbsp;|&nbsp; [Repository Home](../README.md) &nbsp;|&nbsp; [Architecture Guide](../GUIDE_Architecture_and_Upgrade_Traceability.md) &nbsp;|&nbsp; **Ch. 04 PWZ/DLMF** &nbsp;|&nbsp; [Ch. 05 Applied →](05_Needham_Stochastic_Newsvendor_DFT_and_Optics.md)
 
-**Implementing Analysis 04 Conclusions (`Pair 4A` & `Pair 4B` — Centerpiece Upgrade):** In our comparative audit, **Pair 4B** (SVH Chapter 03 Generalized Hypergeometric Staircase vs. **Petkovšek–Wilf–Zeilberger *A=B*** + **NIST DLMF Chapter 16**) was the #1 benchmark where an external peer outscored SVH v1 on Balanced Nash Usefulness (`87.3` vs. `85.8`). While SVH v1 already achieved top-tier pedagogy (`92.8` Parsability) via its 4-stage $`{}_pF_q`$ staircase and sharp Planck corridor on $`G(t) = {}_3F_2\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\thinspace 1, 1;\thinspace t\right)`$, it lacked general algorithmic summation, non-existence proofs, 1-line rational proof certificates, the exact 3rd-order Picard–Fuchs ODE, and DLMF §16.2 / §16.5 / §16.12 analytic machinery. Revision 04 implements **all of these directly inside SVH** via a zero-dependency, exact-`Rational` Ruby symbolic engine ([`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb)) passing **`19/19` machine-verified certificates**, catapulting **Pair 4B v2 to `92.7`** (the #1 overall balanced framework across the entire 30-entry comparative landscape) and lifting **Pair 4A by `+9.9`** (`70.3 → 80.2`).
+**Implementing Analysis 04 Conclusions (`Pair 4A` & `Pair 4B` — Centerpiece Upgrade):** In our comparative audit, **Pair 4B** (SVH Chapter 03 Generalized Hypergeometric Staircase vs. **Petkovšek–Wilf–Zeilberger *A=B*** + **NIST DLMF Chapter 16**) was the #1 benchmark where an external peer outscored Foundations Edition on Balanced Nash Usefulness (`87.3` vs. `85.8`). While Foundations Edition already achieved top-tier pedagogy (`92.8` Parsability) via its 4-stage $`{}_pF_q`$ staircase and sharp Planck corridor on $`G(t) = {}_3F_2\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\thinspace 1, 1;\thinspace t\right)`$, it lacked general algorithmic summation, non-existence proofs, 1-line rational proof certificates, the exact 3rd-order Picard–Fuchs ODE, and DLMF §16.2 / §16.5 / §16.12 analytic machinery. Chapter 04 implements **all of these directly inside SVH** via a zero-dependency, exact-`Rational` Ruby symbolic engine ([`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb)) passing **`19/19` machine-verified certificates**, catapulting **Pair 4B Synthesis to `92.7`** (the #1 overall balanced framework across the entire 30-entry comparative landscape) and lifting **Pair 4A by `+9.9`** (`70.3 → 80.2`).
 
-![Revision 04 PWZ A=B and NIST DLMF Ch 16 Upgrade](../figures/fig_04_rev04_pwz_ab_and_dlmf_ch16_upgrade.svg)
+![Chapter 04 PWZ A=B and NIST DLMF Ch 16 Upgrade](../figures/fig_04_pwz_ab_and_dlmf_ch16_unification.svg)
 
 ---
 
@@ -86,7 +86,7 @@ G(t) \sim \frac{\Gamma(1)\thinspace\Gamma(1)\thinspace\Gamma(-s)}{\Gamma\left(\f
 K = \frac{1}{\Gamma\left(\frac{2}{3}\right)\Gamma\left(\frac{11}{12}\right)\Gamma\left(\frac{17}{12}\right)} = \mathbf{0.7892164650\dots}
 $$
 
-- **Why This Is Huge for SVH:** In SVH v1 Chapter 03, the constant `0.7892164650` appeared via an infinite product over the cubic index ratio. DLMF §16.2 proves in **three lines** that `0.7892164650` is the exact pole residue $K$ dictated by parametric excess $s = -1$, AND simultaneously explains why SVH's zero-wall monodromy law $`\gamma = \sum \beta_j - \sum \alpha_j \in \mathbb{Z}`$ controls cusp behavior on the Rank-3 Eisenstein motive.
+- **Why This Is Huge for SVH:** In Foundations Edition Chapter 03, the constant `0.7892164650` appeared via an infinite product over the cubic index ratio. DLMF §16.2 proves in **three lines** that `0.7892164650` is the exact pole residue $K$ dictated by parametric excess $s = -1$, AND simultaneously explains why SVH's zero-wall monodromy law $`\gamma = \sum \beta_j - \sum \alpha_j \in \mathbb{Z}`$ controls cusp behavior on the Rank-3 Eisenstein motive.
 
 ### Theorem 4.2 — DLMF §16.8 Exact 3rd-Order Picard–Fuchs ODE & §16.3.1 Exact `Bezel-Barrier Tangent` Slope (`DLMF-16.8`, `DLMF-16.3`)
 By **NIST DLMF §16.8.3**, using the Euler log-derivative operator $\vartheta = t \frac{d}{dt}$, SVH's $G(t)$ is the unique holomorphic solution normalized by $G(0) = 1$ of the **exact 3rd-order Picard–Fuchs Fuchsian ODE**:
@@ -150,9 +150,9 @@ This establishes an explicit algebraic bridge between SVH's `2F1` rational-clock
 
 ## 4. Verified Quantitative Uplift (Domain 4)
 
-| Pair | Metric | SVH v1 | External Peer | **SVH v2** | v1 → v2 Delta |
+| Pair | Metric | Foundations Edition | External Peer | **Unified Synthesis** | Foundations → Synthesis Delta |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | **4A** | Parsability / Practicality / Depth ($\mathcal{P} / \mathcal{R} / \mathcal{T}$) | `65.9 / 79.5 / 65.5` | `49.9 / 74.5 / 91.4` | **`76.2 / 87.0 / 77.4`** | **`+10.2 / +7.5 / +11.9`** |
-| **4A** | **Balanced Nash Usefulness ($`\mathcal{U}_{\text{geo}}`$)** | `70.3` | `68.8` | **`80.2`** | **`+9.9`** *(largest single-pair uplift in v2)* |
+| **4A** | **Balanced Nash Usefulness ($`\mathcal{U}_{\text{geo}}`$)** | `70.3` | `68.8` | **`80.2`** | **`+9.9`** *(largest single-pair uplift in Synthesis)* |
 | **4B** | Parsability / Practicality / Depth ($\mathcal{P} / \mathcal{R} / \mathcal{T}$) | `92.8 / 92.5 / 71.8` | `72.5 / 95.5 / 97.7` | **`93.8 / 96.8 / 86.9`** | `+1.0 / +4.3 / +15.1` |
-| **4B** | **Balanced Nash Usefulness ($`\mathcal{U}_{\text{geo}}`$)** | `85.8` | `87.3` | **`92.7`** | **`+6.8`** *(flips External `87.3`; #1 overall in v2)* |
+| **4B** | **Balanced Nash Usefulness ($`\mathcal{U}_{\text{geo}}`$)** | `85.8` | `87.3` | **`92.7`** | **`+6.8`** *(flips External `87.3`; #1 overall in Synthesis)* |

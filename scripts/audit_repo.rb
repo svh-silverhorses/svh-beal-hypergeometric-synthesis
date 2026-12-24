@@ -1,4 +1,5 @@
 #!/usr/bin/env ruby
+# encoding: utf-8
 # frozen_string_literal: true
 
 require 'rexml/document'
@@ -11,11 +12,11 @@ issues = []
 # 1. Verify all 6 required CSV files and exact row counts
 csv_expectations = [
   ['data/SVH_PWZ_DLMF_Verified_Certificates.csv', 19],
-  ['data/SVH_v1_vs_v2_Improvement_Ledger.csv', 10],
+  ['data/SVH_Foundations_vs_Synthesis_Benchmark_Ledger.csv', 10],
   ['data/SVH_Ecosystem_Theorem_Census.csv', 12],
-  ['what-improved/v1_to_v2_improvement_summary.csv', 6],
+  ['what-improved/Foundations_to_Synthesis_Upgrade_Summary.csv', 6],
   ['where-the-conjecture-stands/beal_conjecture_status_ledger.csv', 14],
-  ['consolidated-v2-dossier/MANIFEST_All_V2_Artifacts.csv', 12]
+  ['ams-submission-dossier/MANIFEST_All_Synthesis_Artifacts.csv', 12]
 ]
 csv_expectations.each do |rel_csv, expected_rows|
   full = File.join(ROOT, rel_csv)
@@ -27,7 +28,12 @@ csv_expectations.each do |rel_csv, expected_rows|
   end
 end
 
-# 2. Live execution check of the exact-Rational PWZ/DLMF Ruby engine
+# 2. Verify Zenodo & GitHub citation metadata files exist
+['CITATION.cff', '.zenodo.json'].each do |meta|
+  issues << "Missing root archival file #{meta}" unless File.exist?(File.join(ROOT, meta))
+end
+
+# 3. Live execution check of the exact-Rational PWZ/DLMF Ruby engine
 engine_path = File.join(ROOT, 'scripts', 'svh_pwz_dlmf_engine.rb')
 if File.exist?(engine_path)
   out, err, status = Open3.capture3('/usr/bin/ruby', '-EUTF-8', engine_path)
@@ -38,7 +44,7 @@ else
   issues << 'Missing scripts/svh_pwz_dlmf_engine.rb'
 end
 
-# 3. Validate all 11 SVG figures (REXML well-formedness + zero '!' + Rule 20: zero raw ASCII math leaks)
+# 4. Validate all 11 SVG figures (REXML well-formedness + zero '!' + Rule 20 ASCII math + Rule 22 stale v1/v2)
 svg_files = Dir.glob(File.join(ROOT, 'figures', '*.svg')).sort
 issues << "Expected 11 SVG files, got #{svg_files.length}" unless svg_files.length == 11
 
@@ -62,6 +68,18 @@ ASCII_MATH_BANNED = [
   /\s->\s|\s=>\s|\s<=\s|\s>=\s/
 ].freeze
 
+STALE_NAMING_PATTERNS = [
+  /svh-unified-synthesis-pwz-dlmf-beal-argand-v2/,
+  /consolidated-v2-dossier/,
+  /\brevisions\//,
+  /build_v2_atlas/,
+  /SVH_v1_vs_v2/,
+  /v1_to_v2/,
+  /main_v2\.tex/,
+  /main_consolidated_v2\.tex/,
+  /(?<![A-Za-z0-9_])[Vv][12](?![A-Za-z0-9_])/
+].freeze
+
 svg_files.each do |svg|
   raw = File.read(svg, encoding: 'UTF-8')
   begin
@@ -76,19 +94,24 @@ svg_files.each do |svg|
           issues << "#{File.basename(svg)}: raw ASCII math (#{pat.source}) in text: #{full_txt}"
         end
       end
+      STALE_NAMING_PATTERNS.each do |pat|
+        if full_txt.match?(pat)
+          issues << "#{File.basename(svg)}: stale v1/v2 or old-path label (#{pat.source}): #{full_txt}"
+        end
+      end
     end
   rescue => e
     issues << "#{File.basename(svg)}: XML parse error: #{e.message}"
   end
 end
 
-# 4. Audit all 19 Markdown files across 20 strict GitHub MathJax + SVH style rules
+# 5. Audit all 19 Markdown files across 22 strict GitHub MathJax + SVH style + naming rules
 md_files = (
   Dir.glob(File.join(ROOT, '*.md')) +
-  Dir.glob(File.join(ROOT, 'revisions', '*.md')) +
+  Dir.glob(File.join(ROOT, 'chapters', '*.md')) +
   Dir.glob(File.join(ROOT, 'what-improved', '*.md')) +
   Dir.glob(File.join(ROOT, 'where-the-conjecture-stands', '*.md')) +
-  Dir.glob(File.join(ROOT, 'consolidated-v2-dossier', '*.md'))
+  Dir.glob(File.join(ROOT, 'ams-submission-dossier', '*.md'))
 ).sort
 issues << "Expected 19 Markdown files, got #{md_files.length}" unless md_files.length == 19
 
@@ -117,6 +140,13 @@ md_files.each do |path|
     end
     next if in_code
 
+    # Rule 22: Zero stale v1/v2 edition tags or old folder/file paths
+    STALE_NAMING_PATTERNS.each do |pat|
+      if line.match?(pat)
+        issues << "#{rel}:#{ln}: stale v1/v2 or old-path reference (#{pat.source}): #{stripped[0, 120]}"
+      end
+    end
+
     # Rule 5: Padded column-0 $$ blocks
     if stripped == '$$'
       issues << "#{rel}:#{ln}: display $$ must be at column 0" unless line.start_with?('$$')
@@ -137,7 +167,7 @@ md_files.each do |path|
       issues << "#{rel}:#{ln}: use ^{\\ast} instead of ^* in display math" if line.include?('^*')
       issues << "#{rel}:#{ln}: raw < or > inside display math (use \\lt or \\gt)" if line.match?(/(?<![\\a-zA-Z])[<>](?!=)/)
       if line.match?(/\\[!,;:\{\}]/)
-        issues << "#{rel}:#{ln}: disallowed CommonMark-stripped escape (\\!, \\,, \\;, \\:, \\{, \\}) in display math (use \\thinspace, \\enspace, \\lbrace, \\rbrace)"
+        issues << "#{rel}:#{ln}: disallowed CommonMark-stripped escape (\\!, \\,, \\;, \\:, \\{, \\}) in display math"
       end
       next
     end
@@ -175,7 +205,7 @@ md_files.each do |path|
       issues << "#{rel}:#{ln}: use ^{\\ast} instead of ^* in inline math: #{expr}" if expr.include?('^*')
       issues << "#{rel}:#{ln}: raw < or > inside inline math: #{expr}" if expr.match?(/(?<![\\a-zA-Z])[<>](?!=)/)
       if expr.match?(/\\[!,;:\{\}]/)
-        issues << "#{rel}:#{ln}: disallowed punctuation escape in inline math (use \\thinspace, \\enspace, \\lbrace, \\rbrace): #{expr}"
+        issues << "#{rel}:#{ln}: disallowed punctuation escape in inline math: #{expr}"
       end
     end
     line_no_code.scan(/(?<!\$)\$([^$\n]+?)\$(?!\$)/) do |m|
@@ -183,7 +213,7 @@ md_files.each do |path|
       issues << "#{rel}:#{ln}: use ^{\\ast} instead of ^* in inline math: #{expr}" if expr.include?('^*')
       issues << "#{rel}:#{ln}: raw < or > inside inline math: #{expr}" if expr.match?(/(?<![\\a-zA-Z])[<>](?!=)/)
       if expr.match?(/\\[!,;:\{\}]/)
-        issues << "#{rel}:#{ln}: disallowed CommonMark-stripped escape in inline math (use \\thinspace, \\enspace, \\lbrace, \\rbrace): #{expr}"
+        issues << "#{rel}:#{ln}: disallowed CommonMark-stripped escape in inline math: #{expr}"
       end
     end
 
@@ -229,8 +259,21 @@ md_files.each do |path|
   end
 end
 
+# 6. Rule 22 check on all 6 CSVs + TeX file
+(csv_expectations.map(&:first) + ['ams-submission-dossier/Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex']).each do |rel|
+  full = File.join(ROOT, rel)
+  next unless File.file?(full)
+  File.read(full, encoding: 'UTF-8').lines.each_with_index do |line, idx|
+    STALE_NAMING_PATTERNS.each do |pat|
+      if line.match?(pat)
+        issues << "#{rel}:#{idx + 1}: stale v1/v2 or old-path reference (#{pat.source}): #{line.strip[0, 120]}"
+      end
+    end
+  end
+end
+
 if issues.empty?
-  puts "AUDIT PASSED (21/21 RULES): 0 issues across #{md_files.length} Markdown files, #{svg_files.length} typeset bold SVGs, #{csv_expectations.length} CSVs, and 19/19 live PWZ/DLMF certificates."
+  puts "AUDIT PASSED (22/22 RULES): 0 issues across #{md_files.length} Markdown files, #{svg_files.length} typeset bold SVGs, #{csv_expectations.length} CSVs, CITATION.cff/.zenodo.json, and 19/19 live PWZ/DLMF certificates."
   exit 0
 else
   warn "AUDIT FAILED (#{issues.length} issues):"

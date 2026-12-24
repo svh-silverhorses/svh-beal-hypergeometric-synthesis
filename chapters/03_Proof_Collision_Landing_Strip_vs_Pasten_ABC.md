@@ -1,10 +1,10 @@
-# Revision 03 — Proof-Collision Landing Strip vs. Pasten (2024) Subexponential Chasm
+# Chapter 03 — Proof-Collision Landing Strip vs. Pasten (2024) Subexponential Chasm
 
-> **Navigation:** [← Rev 02](02_Joint_3413_Frontier_BDMTV_plus_SVH_A03.md) &nbsp;|&nbsp; [Repository Home](../README.md) &nbsp;|&nbsp; [Architecture Guide](../GUIDE_Architecture_and_V1_to_V2_Improvements.md) &nbsp;|&nbsp; **Rev 03** &nbsp;|&nbsp; [Rev 04 PWZ/DLMF →](04_PWZ_AB_and_NIST_DLMF_Ch16_Upgrade_for_SVH.md)
+> **Navigation:** [← Ch. 02](02_Non_GRH_3_4_13_Pipeline_BDMTV_and_A03.md) &nbsp;|&nbsp; [Repository Home](../README.md) &nbsp;|&nbsp; [Architecture Guide](../GUIDE_Architecture_and_Upgrade_Traceability.md) &nbsp;|&nbsp; **Ch. 03** &nbsp;|&nbsp; [Ch. 04 PWZ/DLMF →](04_PWZ_AB_and_NIST_DLMF_Ch16_Unification.md)
 
-**Implementing Analysis 03 Conclusions (`Pair 3A` & `Pair 3B`):** Analysis 03 exposed the cleanest division of labor in modern Diophantine research. On the computational/inversion side, SVH's **Proof-Collision Inversion Engine** + **Gen-8 ARM64 NEON Mesh** already delivers a ready-made, Lean-certified "landing strip" with zero hidden $O(\cdot)$ constants: the moment analytic number theory proves a single effective polynomial Modified Szpiro bound $`c_4^3 \le C_0 N^{6 + \eta}`$ with $`C_0`$ below the live landing-strip ceiling, SVH's engine triggers immediate closure across the entire verified frontier simultaneously. On the pure analytic side, **Hector Pasten (*Inventiones Mathematicae*, 2024)** proved the deepest unconditional progress toward that landing strip by breaking Stewart–Yu's 23-year barrier on the $abc$ conjecture for $a + b = c$ with small $\max(a, b)$ or smooth terms — yet remains separated from polynomial $N^8$ by the **exponential-to-polynomial chasm**. Revision 03 builds an executable Landing-Strip Target Calculator (`COLL-3357` through `COLL-4523`) inside [`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) that maps every Gen-8 computational floor directly onto exact $`\log_{10} C_0^{\max}`$ ceilings up to **$10^{109.24}$** on `(4, 5, 23)`.
+**Implementing Analysis 03 Conclusions (`Pair 3A` & `Pair 3B`):** Analysis 03 exposed the cleanest division of labor in modern Diophantine research. On the computational/inversion side, SVH's **Proof-Collision Inversion Engine** + **Gen-8 ARM64 NEON Mesh** already delivers a ready-made, Lean-certified "landing strip" with zero hidden $O(\cdot)$ constants: the moment analytic number theory proves a single effective polynomial Modified Szpiro bound $`c_4^3 \le C_0 N^{6 + \eta}`$ with $`C_0`$ below the live landing-strip ceiling, SVH's engine triggers immediate closure across the entire verified frontier simultaneously. On the pure analytic side, **Hector Pasten (*Inventiones Mathematicae*, 2024)** proved the deepest unconditional progress toward that landing strip by breaking Stewart–Yu's 23-year barrier on the $abc$ conjecture for $a + b = c$ with small $\max(a, b)$ or smooth terms — yet remains separated from polynomial $N^8$ by the **exponential-to-polynomial chasm**. Chapter 03 builds an executable Landing-Strip Target Calculator (`COLL-3357` through `COLL-4523`) inside [`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) that maps every Gen-8 computational floor directly onto exact $`\log_{10} C_0^{\max}`$ ceilings up to **$10^{109.24}$** on `(4, 5, 23)`.
 
-![Revision 03 Proof-Collision Landing Strip vs Pasten Subexponential Chasm](../figures/fig_03_rev03_landing_strip_vs_pasten_chasm.svg)
+![Chapter 03 Proof-Collision Landing Strip vs Pasten Subexponential Chasm](../figures/fig_03_landing_strip_vs_pasten_chasm.svg)
 
 ---
 
@@ -64,16 +64,16 @@ Why has the landing strip not yet fired? Comparing the asymptotic growth of unco
 | **Pasten (*Inventiones*, 2024)** | For $a + b = c$ with $a \lt b$ ($a$ small/bounded or Shimura-curve controlled): $`\log c \ll_{\varepsilon} \left(\mathrm{rad}(abc)\right)^{\varepsilon}`$ / breaks $R^{1/3}$ on structured subfamilies via modular Shimura curves & Hilbert's 10th tools | **Deepest unconditional progress** (subexponential exponent lowered) | **Still super-polynomial in $R$:** requires $`\log c \le \frac{K}{6}\log R + \frac{1}{6}\log C_0`$ |
 | **Effective Polynomial Szpiro ($K = 8$)** | $`\log c \le \frac{4}{3}\log R + \frac{1}{6}\log C_0`$ with $`C_0 \le 10^{21.15}`$ (or $10^{109.24}$) | **Logarithmic in $\log c$ (Polynomial in $R$)** | **Triggers immediate SVH Proof-Collision closure** |
 
-### Why Both Halves Need Each Other (v2 Operational Interface)
+### Why Both Halves Need Each Other (Synthesis Operational Interface)
 1. **Without SVH's Landing Strip:** Even if analytic number theory tomorrow proves an effective polynomial bound $c_4^3 \le 10^{25} N^8$, pure theory alone leaves an astronomical finite box $M \le 10^{37}$ unverified — impossible for naive single-threaded loops.
 2. **Without Pasten's Analytic Direction:** SVH's Gen-8 NEON Mesh (`482T+` checks across 65 signatures, reaching $M \gt 10^{54}$ on `(4, 5, 23)`) can widen $`\log_{10} C_0^{\max}`$ linearly with $`\log_{10} M_{\text{floor}}`$, yet finite verification alone can never convert a super-polynomial bound $\exp(c R^{\varepsilon})$ into a finite $M$-cap.
-3. **V2 Automated Pipeline:** In v2, [`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) directly ingests verified Gen-8 floors and exports machine-readable `COLL-*` CSV certificates so every future hardware run or analytic exponent drop immediately recomputes the exact collision threshold across the entire frontier.
+3. **Synthesis Automated Pipeline:** In Synthesis, [`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) directly ingests verified Gen-8 floors and exports machine-readable `COLL-*` CSV certificates so every future hardware run or analytic exponent drop immediately recomputes the exact collision threshold across the entire frontier.
 
 ---
 
 ## 4. Verified Quantitative Uplift (Domain 3)
 
-| Pair | Metric | SVH v1 | External Peer | **SVH v2** | v1 → v2 Delta |
+| Pair | Metric | Foundations Edition | External Peer | **Unified Synthesis** | Foundations → Synthesis Delta |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | **3A** | Parsability / Practicality / Depth ($\mathcal{P} / \mathcal{R} / \mathcal{T}$) | `88.5 / 92.0 / 65.5` | `44.2 / 45.3 / 95.9` | **`88.4 / 95.0 / 73.7`** | `-0.1 / +3.0 / +8.2` |
 | **3A** | **Balanced Nash Usefulness ($`\mathcal{U}_{\text{geo}}`$)** | `82.0` | `56.2` | **`85.8`** | **`+3.9`** |
