@@ -32,7 +32,7 @@ In v2, [`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) cou
 
 - **Normal Demand** $D \sim \mathcal{N}(\mu = 100,\, \sigma = 20)$: $`Q^{\ast}_{\text{Norm}} = \mu + \sigma\,\Phi_{\text{norm}}^{-1}(F^{\ast})`$.
 - **Exponential Demand** $D \sim \mathrm{Exp}(\lambda = 1/100)$: $Q^{\ast}_{\text{Exp}} = -\frac{1}{\lambda}\ln(1 - F^{\ast}) = 100 \ln(x + 1)$.
-- **Log-Normal Demand** $`\ln D \sim \mathcal{N}(\mu_{\ln} = 4.5,\, \sigma_{\ln} = 0.35)`$: $`Q^{\ast}_{\text{LogN}} = \exp\!\bigl(\mu_{\ln} + \sigma_{\ln}\,\Phi_{\text{norm}}^{-1}(F^{\ast})\bigr)`$.
+- **Log-Normal Demand** $`\ln D \sim \mathcal{N}(\mu_{\ln} = 4.5,\, \sigma_{\ln} = 0.35)`$: $`Q^{\ast}_{\text{LogN}} = \exp\bigl(\mu_{\ln} + \sigma_{\ln}\,\Phi_{\text{norm}}^{-1}(F^{\ast})\bigr)`$.
 
 | Cost Odds $`x = c_u / c_o`$ | SVH Argand Fractile $F^{\ast} = \frac{x}{x+1}$ | Normal $`z^{\ast} = \Phi_{\text{norm}}^{-1}(F^{\ast})`$ | Normal $`Q^{\ast}_{\text{Norm}}`$ | Exponential $`Q^{\ast}_{\text{Exp}}`$ | Log-Normal $`Q^{\ast}_{\text{LogN}}`$ |
 | :---: | :---: | :---: | :---: | :---: | :---: |

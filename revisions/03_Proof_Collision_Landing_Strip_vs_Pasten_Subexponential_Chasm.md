@@ -25,7 +25,7 @@ $$
 Whenever the **collision margin** $6 - K \cdot S(x, y, z) \gt 0$ (equivalently $K \lt 6 / S(x, y, z)$, the critical exponent), inverting the inequality yields the **exact zero $O(\cdot)$ landing-strip ceiling**:
 
 $$
-\log_{10}\!\left(C_0^{\max}\right) = \bigl(6 - (6 + \eta)\, S(x, y, z)\bigr) \cdot \log_{10}\!\left(M_{\text{floor}}\right).
+\log_{10}\left(C_0^{\max}\right) = \bigl(6 - (6 + \eta)\, S(x, y, z)\bigr) \cdot \log_{10}\left(M_{\text{floor}}\right).
 $$
 
 **The Trigger Theorem:** If analytic number theory supplies ANY effective bound $`c_4^3 \le C_0 N^{6 + \eta}`$ with $`C_0 \lt C_0^{\max}`$, then $`M \lt M_{\text{floor}}`$ is forced automatically — colliding head-on with the verified Gen-8 ARM64 NEON floor $`M \gt M_{\text{floor}}`$ and eliminating the signature $(x, y, z)$ completely over $\mathbb{Z}$ with **zero additional computation**.
@@ -43,7 +43,7 @@ Running [`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) co
 | `COLL-3423` | **`(3, 4, 23)`** | $173/276 \approx 0.62681$ | $9.5723$ | `0.98551` | $10^{43.5}$ | **$10^{41.29}$** *(conductor-normalized)* | High exponent Gate-2 |
 | `COLL-4523` | **`(4, 5, 23)`** | $227/460 \approx 0.49348$ | $12.1586$ | `2.05217` | $10^{54.0}$ | **$10^{109.24}$** *(conductor-normalized)* | Peak Gen-8 `482T+` Mesh |
 
-> **Exact Normalization Audit Note:** In [`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb), every landing-strip ceiling subtracts the exact Frey conductor constant $`\log_{10}\!\left(\frac{64}{27} \cdot 16\right) = \log_{10}\!\left(\frac{1024}{27}\right) \approx 1.5789`$ (matching `svh-beal-conjecture`'s Lean-verified `ProofA`/`ProofD` convention):
+> **Exact Normalization Audit Note:** In [`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb), every landing-strip ceiling subtracts the exact Frey conductor constant $`\log_{10}\left(\frac{64}{27} \cdot 16\right) = \log_{10}\left(\frac{1024}{27}\right) \approx 1.5789`$ (matching `svh-beal-conjecture`'s Lean-verified `ProofA`/`ProofD` convention):
 > - `(3, 5, 7)`: $(6 - 8 \cdot 71/105) \times 38.5 - 1.5789 = 22.7333 - 1.5789 = \mathbf{21.15}$.
 > - `(3, 4, 13)`: $(6 - 8 \cdot 103/156) \times 40.0 - 1.5789 = 28.7179 - 1.5789 = \mathbf{27.14}$.
 > - `(3, 4, 23)`: $(6 - 8 \cdot 173/276) \times 43.5 - 1.5789 = 42.8696 - 1.5789 = \mathbf{41.29}$.

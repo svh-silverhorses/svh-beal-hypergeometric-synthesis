@@ -37,11 +37,11 @@ $$
 
 ### Upgrade 2 — Exact Lower Planck Wall From Parametric Excess (`DLMF-16.2`)
 - **SVH v1 (Before):** The lower Planck corridor constant `0.7892164650` was computed via a truncated numerical infinite product.
-- **SVH v2 (After NIST DLMF §16.2 & §16.11):** For SVH's Rank-3 factor $`G(t) = {}_3F_2\!\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\, 1, 1;\, t\right)`$, the parametric excess is $s = (1 + 1) - \left(\frac{2}{3} + \frac{11}{12} + \frac{17}{12}\right) = -1$, proving analytically in one line:
+- **SVH v2 (After NIST DLMF §16.2 & §16.11):** For SVH's Rank-3 factor $`G(t) = {}_3F_2\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\, 1, 1;\, t\right)`$, the parametric excess is $s = (1 + 1) - \left(\frac{2}{3} + \frac{11}{12} + \frac{17}{12}\right) = -1$, proving analytically in one line:
 
 $$
 G(t) \sim \frac{K}{1 - t} \quad (t \to 1^{-}), \qquad
-K = \frac{1}{\Gamma\!\left(\frac{2}{3}\right)\Gamma\!\left(\frac{11}{12}\right)\Gamma\!\left(\frac{17}{12}\right)} = 0.7892164650\dots
+K = \frac{1}{\Gamma\left(\frac{2}{3}\right)\Gamma\left(\frac{11}{12}\right)\Gamma\left(\frac{17}{12}\right)} = 0.7892164650\dots
 $$
 
 ### Upgrade 3 — Exact 3rd-Order Picard–Fuchs Differential Equation (`DLMF-16.8`)
@@ -70,5 +70,5 @@ $$
 - **SVH v2 (After DLMF §16.12.2 + PWZ Ch. 7):** Ships an exact $\mathbb{Q}$ verified Clausen identity lifting $(a, b) = (\frac{1}{3}, \frac{1}{4})$ straight from $`{}_2F_1`$ to $`{}_3F_2`$, paired with a live pointwise WZ rational certificate for the balanced Pfaff–Saalschütz $`{}_3F_2(1)`$ summation theorem:
 
 $$
-\left[{}_2F_1\!\left(\frac{1}{3}, \frac{1}{4};\; \frac{13}{12};\; z\right)\right]^2 = {}_3F_2\!\left(\frac{2}{3}, \frac{1}{2}, \frac{7}{12};\; \frac{13}{12}, \frac{7}{6};\; z\right) \qquad (\text{verified } n = 0 \dots 14).
+\left[{}_2F_1\left(\frac{1}{3}, \frac{1}{4};\; \frac{13}{12};\; z\right)\right]^2 = {}_3F_2\left(\frac{2}{3}, \frac{1}{2}, \frac{7}{12};\; \frac{13}{12}, \frac{7}{6};\; z\right) \qquad (\text{verified } n = 0 \dots 14).
 $$

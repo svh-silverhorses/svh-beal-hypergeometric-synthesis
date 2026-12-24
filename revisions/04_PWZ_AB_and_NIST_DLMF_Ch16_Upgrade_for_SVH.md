@@ -2,7 +2,7 @@
 
 > **Navigation:** [← Rev 03](03_Proof_Collision_Landing_Strip_vs_Pasten_Subexponential_Chasm.md) &nbsp;|&nbsp; [Repository Home](../README.md) &nbsp;|&nbsp; [Architecture Guide](../GUIDE_Architecture_and_V1_to_V2_Improvements.md) &nbsp;|&nbsp; **Rev 04 PWZ/DLMF** &nbsp;|&nbsp; [Rev 05 Applied →](05_Unified_Visual_CA_Stochastic_Newsvendor_DFT_and_Quantum_Optics.md)
 
-**Implementing Analysis 04 Conclusions (`Pair 4A` & `Pair 4B` — Centerpiece Upgrade):** In our comparative audit, **Pair 4B** (SVH Chapter 03 Generalized Hypergeometric Staircase vs. **Petkovšek–Wilf–Zeilberger *A=B*** + **NIST DLMF Chapter 16**) was the #1 benchmark where an external peer outscored SVH v1 on Balanced Nash Usefulness (`87.3` vs. `85.8`). While SVH v1 already achieved top-tier pedagogy (`92.8` Parsability) via its 4-stage $`{}_pF_q`$ staircase and sharp Planck corridor on $`G(t) = {}_3F_2\!\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\, 1, 1;\, t\right)`$, it lacked general algorithmic summation, non-existence proofs, 1-line rational proof certificates, the exact 3rd-order Picard–Fuchs ODE, and DLMF §16.2 / §16.5 / §16.12 analytic machinery. Revision 04 implements **all of these directly inside SVH** via a zero-dependency, exact-`Rational` Ruby symbolic engine ([`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb)) passing **`19/19` machine-verified certificates**, catapulting **Pair 4B v2 to `92.7`** (the #1 overall balanced framework across the entire 30-entry comparative landscape) and lifting **Pair 4A by `+9.9`** (`70.3 → 80.2`).
+**Implementing Analysis 04 Conclusions (`Pair 4A` & `Pair 4B` — Centerpiece Upgrade):** In our comparative audit, **Pair 4B** (SVH Chapter 03 Generalized Hypergeometric Staircase vs. **Petkovšek–Wilf–Zeilberger *A=B*** + **NIST DLMF Chapter 16**) was the #1 benchmark where an external peer outscored SVH v1 on Balanced Nash Usefulness (`87.3` vs. `85.8`). While SVH v1 already achieved top-tier pedagogy (`92.8` Parsability) via its 4-stage $`{}_pF_q`$ staircase and sharp Planck corridor on $`G(t) = {}_3F_2\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\, 1, 1;\, t\right)`$, it lacked general algorithmic summation, non-existence proofs, 1-line rational proof certificates, the exact 3rd-order Picard–Fuchs ODE, and DLMF §16.2 / §16.5 / §16.12 analytic machinery. Revision 04 implements **all of these directly inside SVH** via a zero-dependency, exact-`Rational` Ruby symbolic engine ([`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb)) passing **`19/19` machine-verified certificates**, catapulting **Pair 4B v2 to `92.7`** (the #1 overall balanced framework across the entire 30-entry comparative landscape) and lifting **Pair 4A by `+9.9`** (`70.3 → 80.2`).
 
 ![Revision 04 PWZ A=B and NIST DLMF Ch 16 Upgrade](../figures/fig_04_rev04_pwz_ab_and_dlmf_ch16_upgrade.svg)
 
@@ -59,7 +59,7 @@ Summing over all $k \in \mathbb{Z}$ telescopes the right-hand side to $0$, provi
 The single highest-leverage discovery of this research is that **NIST DLMF Chapter 16** (Generalized Hypergeometric Functions $`{}_pF_q`$) provides the **exact analytic spine** behind SVH's Rank-3 analytic factor:
 
 $$
-G(t) = {}_3F_2\!\left(\frac{2}{3},\, \frac{11}{12},\, \frac{17}{12};\; 1,\, 1;\; t\right) = \sum_{m=0}^{\infty} b_m t^m, \qquad
+G(t) = {}_3F_2\left(\frac{2}{3},\, \frac{11}{12},\, \frac{17}{12};\; 1,\, 1;\; t\right) = \sum_{m=0}^{\infty} b_m t^m, \qquad
 \frac{b_m}{b_{m-1}} = 1 - \frac{7}{48 m^2} + \frac{5}{432 m^3}.
 $$
 
@@ -81,9 +81,9 @@ $$
 - **Analytic Consequence (DLMF §16.2 & §16.11):** Because $s = -1 \lt 0$, $G(t)$ diverges at the unit-circle singularity $t = 1$ with an **exact simple pole** of order $-s = 1$, obeying the exact Nørlund / Gamma asymptotic law as $t \to 1^{-}$:
 
 $$
-G(t) \sim \frac{\Gamma(1)\,\Gamma(1)\,\Gamma(-s)}{\Gamma\!\left(\frac{2}{3}\right)\Gamma\!\left(\frac{11}{12}\right)\Gamma\!\left(\frac{17}{12}\right)} \cdot (1 - t)^{s}
+G(t) \sim \frac{\Gamma(1)\,\Gamma(1)\,\Gamma(-s)}{\Gamma\left(\frac{2}{3}\right)\Gamma\left(\frac{11}{12}\right)\Gamma\left(\frac{17}{12}\right)} \cdot (1 - t)^{s}
 = \frac{K}{1 - t}, \qquad
-K = \frac{1}{\Gamma\!\left(\frac{2}{3}\right)\Gamma\!\left(\frac{11}{12}\right)\Gamma\!\left(\frac{17}{12}\right)} = \mathbf{0.7892164650\dots}
+K = \frac{1}{\Gamma\left(\frac{2}{3}\right)\Gamma\left(\frac{11}{12}\right)\Gamma\left(\frac{17}{12}\right)} = \mathbf{0.7892164650\dots}
 $$
 
 - **Why This Is Huge for SVH:** In SVH v1 Chapter 03, the constant `0.7892164650` appeared via an infinite product over the cubic index ratio. DLMF §16.2 proves in **three lines** that `0.7892164650` is the exact pole residue $K$ dictated by parametric excess $s = -1$, AND simultaneously explains why SVH's zero-wall monodromy law $`\gamma = \sum \beta_j - \sum \alpha_j \in \mathbb{Z}`$ controls cusp behavior on the Rank-3 Eisenstein motive.
@@ -118,7 +118,7 @@ Notice the symmetry: **DLMF §16.3.1** produces the exact **upper Planck corrido
 By **NIST DLMF §16.5.2**, $`{}_3F_2`$ admits an iterated Beta integral representation over $[0, 1]^2$, proving that $\frac{G(t) - 1}{\mu(t)}$ (where $\mu(t) = \frac{t}{1-t}$ is the Bose–Einstein thermal photon occupancy) is a strictly monotone positive Beta-weighted average trapped inside the exact corridor:
 
 $$
-\frac{1}{\Gamma\!\left(\frac{2}{3}\right)\Gamma\!\left(\frac{11}{12}\right)\Gamma\!\left(\frac{17}{12}\right)} = 0.7892164650 \lt \frac{G(t) - 1}{\mu(t)} \lt \frac{187}{216} = 0.8657407407 \qquad \forall\, t \in (0, 1).
+\frac{1}{\Gamma\left(\frac{2}{3}\right)\Gamma\left(\frac{11}{12}\right)\Gamma\left(\frac{17}{12}\right)} = 0.7892164650 \lt \frac{G(t) - 1}{\mu(t)} \lt \frac{187}{216} = 0.8657407407 \qquad \forall\, t \in (0, 1).
 $$
 
 Verified numerically across `600` series terms on $t \in \{0.01, 0.25, 0.50, 0.75, 0.90, 0.95\}$ (`DLMF-PLANCK`).
@@ -127,13 +127,13 @@ Verified numerically across `600` series terms on $t \in \{0.01, 0.25, 0.50, 0.7
 **NIST DLMF §16.12.2 (Clausen's Identity)** lifts squares of Gauss $`{}_2F_1`$ hypergeometric amplitudes directly into $`{}_3F_2`$:
 
 $$
-\left[{}_2F_1\!\left(a, b;\; a + b + \frac{1}{2};\; z\right)\right]^2 = {}_3F_2\!\left(2a,\, 2b,\, a + b;\; a + b + \frac{1}{2},\, 2a + 2b;\; z\right).
+\left[{}_2F_1\left(a, b;\; a + b + \frac{1}{2};\; z\right)\right]^2 = {}_3F_2\left(2a,\, 2b,\, a + b;\; a + b + \frac{1}{2},\, 2a + 2b;\; z\right).
 $$
 
 Instantiated at $(a, b) = \left(\frac{1}{3}, \frac{1}{4}\right)$ — matching the exact $3$-adic and $4$-adic denominator structure of Gate 2's $(3, 4, p)$ Frey curves — our engine verifies identically in exact $\mathbb{Q}$ arithmetic across $n = 0 \dots 14$ (`DLMF-16.12`):
 
 $$
-\left[{}_2F_1\!\left(\frac{1}{3}, \frac{1}{4};\; \frac{13}{12};\; z\right)\right]^2 = {}_3F_2\!\left(\frac{2}{3}, \frac{1}{2}, \frac{7}{12};\; \frac{13}{12}, \frac{7}{6};\; z\right).
+\left[{}_2F_1\left(\frac{1}{3}, \frac{1}{4};\; \frac{13}{12};\; z\right)\right]^2 = {}_3F_2\left(\frac{2}{3}, \frac{1}{2}, \frac{7}{12};\; \frac{13}{12}, \frac{7}{6};\; z\right).
 $$
 
 This establishes an explicit algebraic bridge between SVH's `2F1` rational-clock / elliptic-period layer and its Rank-3 `3F2` hypergeometric-motive layer.

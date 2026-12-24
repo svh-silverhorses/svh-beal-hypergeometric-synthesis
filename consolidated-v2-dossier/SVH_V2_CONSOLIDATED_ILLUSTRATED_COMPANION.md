@@ -53,7 +53,7 @@ Because $`X_{\mathrm{ns}}^+(11) \cong 121\mathrm{b}1`$ has Mordell–Weil rank `
 On the global analytic front, SVH's zero $O(\cdot)$ **Proof-Collision Inversion Law** maps every verified Gen-8 ARM64 NEON lower bound $M \gt M_{\text{floor}}$ onto an exact Modified Szpiro ceiling at $K = 6 + \eta = 8$:
 
 $$
-\log_{10}\!\left(C_0^{\max}\right) = \bigl(6 - 8 S(x, y, z)\bigr)\log_{10}\!\left(M_{\text{floor}}\right) - \log_{10}\!\left(\frac{1024}{27}\right),
+\log_{10}\left(C_0^{\max}\right) = \bigl(6 - 8 S(x, y, z)\bigr)\log_{10}\left(M_{\text{floor}}\right) - \log_{10}\left(\frac{1024}{27}\right),
 $$
 
 certifying $`C_0^{\max} = 10^{21.15}`$ on `(3, 5, 7)`, $`10^{27.14}`$ on `(3, 4, 13)`, $`10^{41.29}`$ on `(3, 4, 23)`, and **$10^{109.24}$** on `(4, 5, 23)` — ready to fire the moment analytic number theory bridges Pasten's (2024) subexponential advances down to polynomial $`C_0 N^8`$.
@@ -64,7 +64,7 @@ certifying $`C_0^{\max} = 10^{21.15}`$ on `(3, 5, 7)`, $`10^{27.14}`$ on `(3, 4,
 
 ## Part IV — Deep PWZ (*A=B*) & NIST DLMF Chapter 16 Unification (`Rev 04`)
 
-Headlining SVH v2, [`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) integrates **Petkovšek–Wilf–Zeilberger (*A=B*)** exact decision procedures with **NIST DLMF Chapter 16** directly onto SVH's rational Argand clocks and Rank-3 hypergeometric factor $`G(t) = {}_3F_2\!\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\, 1, 1;\, t\right)`$:
+Headlining SVH v2, [`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) integrates **Petkovšek–Wilf–Zeilberger (*A=B*)** exact decision procedures with **NIST DLMF Chapter 16** directly onto SVH's rational Argand clocks and Rank-3 hypergeometric factor $`G(t) = {}_3F_2\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\, 1, 1;\, t\right)`$:
 
 1. **Gosper Indefinite Summation (`GOSP-01`–`GOSP-04`):** Automatically proves the Stage-4 Double-Pole Clock partial sum $`\sum_{n=0}^{N-1} \frac{2n+1}{2^n} = 6 - \frac{4N+6}{2^N}`$ and proves harmonic numbers $`H_N`$ admit **no** hypergeometric closed form.
 2. **WZ 1-Line Rational Certificates (`WZ-01`–`WZ-04`):** Verifies pointwise in exact $\mathbb{Q}$ the Binomial, Chu–Vandermonde, **Pfaff–Saalschütz balanced $`{}_3F_2(1)`$**, and SVH $H=1$ alternating Lobe–Seam identities.

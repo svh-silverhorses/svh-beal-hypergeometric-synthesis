@@ -136,6 +136,7 @@ md_files.each do |path|
       issues << "#{rel}:#{ln}: disallowed \\operatorname in display math" if line.include?('\operatorname')
       issues << "#{rel}:#{ln}: use ^{\\ast} instead of ^* in display math" if line.include?('^*')
       issues << "#{rel}:#{ln}: raw < or > inside display math (use \\lt or \\gt)" if line.match?(/(?<![\\a-zA-Z])[<>](?!=)/)
+      issues << "#{rel}:#{ln}: disallowed \\! in display math (GitHub CommonMark strips \\ to literal !)" if line.include?('\!')
       next
     end
 
@@ -167,15 +168,17 @@ md_files.each do |path|
     issues << "#{rel}:#{ln}: disallowed \\operatorname" if line_no_code.include?('\operatorname') || bt_math_spans.any? { |s| s.include?('\operatorname') }
     issues << "#{rel}:#{ln}: deprecated phrase 'rim tan'" if prose_only.match?(/\brim tan\b/i)
 
-    # Rules 8-12: Inline math hygiene checks
+    # Rules 8-12 & 21: Inline math hygiene checks
     bt_math_spans.each do |expr|
       issues << "#{rel}:#{ln}: use ^{\\ast} instead of ^* in inline math: #{expr}" if expr.include?('^*')
       issues << "#{rel}:#{ln}: raw < or > inside inline math: #{expr}" if expr.match?(/(?<![\\a-zA-Z])[<>](?!=)/)
+      issues << "#{rel}:#{ln}: disallowed \\! in inline math (use plain spacing without \\!)" if expr.include?('\!')
     end
     line_no_code.scan(/(?<!\$)\$([^$\n]+?)\$(?!\$)/) do |m|
       expr = m[0]
       issues << "#{rel}:#{ln}: use ^{\\ast} instead of ^* in inline math: #{expr}" if expr.include?('^*')
       issues << "#{rel}:#{ln}: raw < or > inside inline math: #{expr}" if expr.match?(/(?<![\\a-zA-Z])[<>](?!=)/)
+      issues << "#{rel}:#{ln}: disallowed \\! in inline math (GitHub CommonMark strips \\ to literal !)" if expr.include?('\!')
     end
 
     # Rule 13: No )$ ) / $–$ / word-$ glitches
@@ -221,7 +224,7 @@ md_files.each do |path|
 end
 
 if issues.empty?
-  puts "AUDIT PASSED (20/20 RULES): 0 issues across #{md_files.length} Markdown files, #{svg_files.length} typeset bold SVGs, 5 CSVs, and 19/19 live PWZ/DLMF certificates."
+  puts "AUDIT PASSED (21/21 RULES): 0 issues across #{md_files.length} Markdown files, #{svg_files.length} typeset bold SVGs, #{csv_expectations.length} CSVs, and 19/19 live PWZ/DLMF certificates."
   exit 0
 else
   warn "AUDIT FAILED (#{issues.length} issues):"
