@@ -13,19 +13,19 @@
 Every score below is generated from the identical 12 atomic sub-metrics ($`p_1 \dots p_4, r_1 \dots r_4, t_1 \dots t_4`$) and Nash geometric aggregation used in the comparative atlas:
 
 $$
-\mathcal{P} = 100\bigl(0.30\,p_1 + 0.20\,p_2 + 0.25\,p_3 + 0.25\,p_4\bigr), \qquad
-\mathcal{R} = 100\bigl(0.25\,r_1 + 0.25\,r_2 + 0.25\,r_3 + 0.25\,r_4\bigr),
+\mathcal{P} = 100\bigl(0.30\thinspace p_1 + 0.20\thinspace p_2 + 0.25\thinspace p_3 + 0.25\thinspace p_4\bigr), \qquad
+\mathcal{R} = 100\bigl(0.25\thinspace r_1 + 0.25\thinspace r_2 + 0.25\thinspace r_3 + 0.25\thinspace r_4\bigr),
 $$
 
 $$
-\mathcal{T} = 100\bigl(0.30\,t_1 + 0.25\,t_2 + 0.20\,t_3 + 0.25\,t_4\bigr), \qquad
+\mathcal{T} = 100\bigl(0.30\thinspace t_1 + 0.25\thinspace t_2 + 0.20\thinspace t_3 + 0.25\thinspace t_4\bigr), \qquad
 \mathcal{U}_{\text{geo}}(w_P, w_R, w_T) = \mathcal{P}^{w_P} \cdot \mathcal{R}^{w_R} \cdot \mathcal{T}^{w_T}.
 $$
 
-- **Balanced General Persona:** $`(w_P, w_R, w_T) = (0.35,\; 0.35,\; 0.30)`$
-- **Educator / Student Persona:** $`(w_P, w_R, w_T) = (0.55,\; 0.30,\; 0.15)`$
-- **Applied Engineer Persona:** $`(w_P, w_R, w_T) = (0.25,\; 0.55,\; 0.20)`$
-- **Frontier Researcher Persona:** $`(w_P, w_R, w_T) = (0.15,\; 0.25,\; 0.60)`$
+- **Balanced General Persona:** $`(w_P, w_R, w_T) = (0.35,\enspace 0.35,\enspace 0.30)`$
+- **Educator / Student Persona:** $`(w_P, w_R, w_T) = (0.55,\enspace 0.30,\enspace 0.15)`$
+- **Applied Engineer Persona:** $`(w_P, w_R, w_T) = (0.25,\enspace 0.55,\enspace 0.20)`$
+- **Frontier Researcher Persona:** $`(w_P, w_R, w_T) = (0.15,\enspace 0.25,\enspace 0.60)`$
 
 **Strict Anti-Bias Guardrail:** Because SVH v2 still does **not** prove Beal's Conjecture unconditionally over $\mathbb{Z}$ and has not yet completed formal peer review in *Annals of Mathematics* or *Inventiones*, every v2 module's unconditional-closure sub-metric ($t_3$) remains conservatively capped below external peer-reviewed landmarks. Every point of uplift reported below reflects a **concrete, runnable, or Lean-verified artifact shipped inside this repository**.
 

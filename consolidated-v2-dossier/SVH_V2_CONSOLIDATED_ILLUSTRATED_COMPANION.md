@@ -29,11 +29,11 @@ Across all four SVH GitHub repositories, enforcing strict anti-double-counting (
 In [`lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean`](../lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean) (kernel-verified via `lake env lean` against Mathlib4 with `0` errors, `0` warnings, and `0` `sorry`), v2 generalizes v1's single-prime `ZMod 11` and `ZMod 13` checks into **infinite-family theorems**:
 
 $$
-\left(\frac{2}{p}\right) = -1 \quad \text{and} \quad \left(\frac{3}{p}\right) = +1 \qquad \forall\;\text{prime } p \equiv 11, 13 \pmod{24},
+\left(\frac{2}{p}\right) = -1 \quad \text{and} \quad \left(\frac{3}{p}\right) = +1 \qquad \forall\enspace\text{prime } p \equiv 11, 13 \pmod{24},
 $$
 
 $$
-(4n + 2)^3 + (2m + 1)^4 = C^p \implies C \equiv 9 \pmod{16} \qquad \forall\;\text{odd } p \ge 1.
+(4n + 2)^3 + (2m + 1)^4 = C^p \implies C \equiv 9 \pmod{16} \qquad \forall\enspace\text{odd } p \ge 1.
 $$
 
 Together with `div4A_good_reduction_at_two` and `kill_864b1_p2_halberstadt_mod8`, this delivers the first kernel-verified upstream PR blueprint targeting **Pillar 3 (Symplectic Criteria & Halberstadt $\mathrm{III}^{\ast}$)** of the 5-Pillar Mathlib4 Chasm, while framing SVH's Archimedean Wronskian explosion ($\lvert W_{2,3} \rvert \approx 10^{155.5}$ on Reyssat's triple) alongside Buium's positive $p$-adic jet-space breakthroughs.
@@ -64,7 +64,7 @@ certifying $`C_0^{\max} = 10^{21.15}`$ on `(3, 5, 7)`, $`10^{27.14}`$ on `(3, 4,
 
 ## Part IV — Deep PWZ (*A=B*) & NIST DLMF Chapter 16 Unification (`Rev 04`)
 
-Headlining SVH v2, [`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) integrates **Petkovšek–Wilf–Zeilberger (*A=B*)** exact decision procedures with **NIST DLMF Chapter 16** directly onto SVH's rational Argand clocks and Rank-3 hypergeometric factor $`G(t) = {}_3F_2\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\, 1, 1;\, t\right)`$:
+Headlining SVH v2, [`scripts/svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) integrates **Petkovšek–Wilf–Zeilberger (*A=B*)** exact decision procedures with **NIST DLMF Chapter 16** directly onto SVH's rational Argand clocks and Rank-3 hypergeometric factor $`G(t) = {}_3F_2\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\thinspace 1, 1;\thinspace t\right)`$:
 
 1. **Gosper Indefinite Summation (`GOSP-01`–`GOSP-04`):** Automatically proves the Stage-4 Double-Pole Clock partial sum $`\sum_{n=0}^{N-1} \frac{2n+1}{2^n} = 6 - \frac{4N+6}{2^N}`$ and proves harmonic numbers $`H_N`$ admit **no** hypergeometric closed form.
 2. **WZ 1-Line Rational Certificates (`WZ-01`–`WZ-04`):** Verifies pointwise in exact $\mathbb{Q}$ the Binomial, Chu–Vandermonde, **Pfaff–Saalschütz balanced $`{}_3F_2(1)`$**, and SVH $H=1$ alternating Lobe–Seam identities.
@@ -76,7 +76,7 @@ $$
 \left[\vartheta^3 - t\left(\vartheta + \frac{2}{3}\right)\left(\vartheta + \frac{11}{12}\right)\left(\vartheta + \frac{17}{12}\right)\right] G(t) = 0,
 $$
 
-   yielding exponents $`\lbrace 0, 0, 0 \rbrace`$ (`MUM(0)`), $`\lbrace 0, 1, -1 \rbrace`$ at $t = 1$, and $`\left\lbrace \frac{2}{3}, \frac{11}{12}, \frac{17}{12} \right\rbrace`$ at $t = \infty$ (three non-logarithmic outer branches), alongside exact `Bezel-Barrier Tangent` slope $G'(0) = \frac{187}{216}$ (SVH's upper Planck wall), curvature $G''(0) = \frac{623645}{373248}$, and the exact Clausen square lift $`[{}_2F_1(\frac{1}{3}, \frac{1}{4};\, \frac{13}{12};\, z)]^2 = {}_3F_2(\frac{2}{3}, \frac{1}{2}, \frac{7}{12};\, \frac{13}{12}, \frac{7}{6};\, z)`$.
+   yielding exponents $`\lbrace 0, 0, 0 \rbrace`$ (`MUM(0)`), $`\lbrace 0, 1, -1 \rbrace`$ at $t = 1$, and $`\left\lbrace \frac{2}{3}, \frac{11}{12}, \frac{17}{12} \right\rbrace`$ at $t = \infty$ (three non-logarithmic outer branches), alongside exact `Bezel-Barrier Tangent` slope $G'(0) = \frac{187}{216}$ (SVH's upper Planck wall), curvature $G''(0) = \frac{623645}{373248}$, and the exact Clausen square lift $`[{}_2F_1(\frac{1}{3}, \frac{1}{4};\thinspace \frac{13}{12};\thinspace z)]^2 = {}_3F_2(\frac{2}{3}, \frac{1}{2}, \frac{7}{12};\thinspace \frac{13}{12}, \frac{7}{6};\thinspace z)`$.
 
 ![Revision 04 PWZ A=B and NIST DLMF Ch 16 Upgrade](../figures/fig_04_rev04_pwz_ab_and_dlmf_ch16_upgrade.svg)
 
@@ -84,7 +84,7 @@ $$
 
 ## Part V — Needham $\Phi$ Conformal Bridge, Stochastic AHM Newsvendor, Simpson–DFT & Optics (`Rev 05`)
 
-Domain 5 lifts SVH's `4,444` rational Argand clocks (rotation vectors anchored at the origin with orthogonal **`Bezel-Barrier Tangents`**) onto the extended complex plane $\Phi = \mathbb{C} \cup \{\infty\}$ via Möbius cross-ratio invariance, upgrades the rational odds fractile $F^{\ast} = \frac{x}{x+1}$ to general stochastic **Arrow–Harris–Marschak (AHM)** quantiles across Normal ($`\Phi_{\text{norm}}`$), Exponential, and Log-Normal demand distributions (`AHM-NV-01`), verifies **Simpson (1759) → $2H$-point polyphase DFT equivalence** at $H = 6$ to `2.22e-16` (`SIMP-DFT-H6`), and establishes an explicit boundary separating classical harmonic contrast $W_6 = \pm 8.00$ from Hillery–Zubairy (2006) operator-valued entanglement witnesses.
+Domain 5 lifts SVH's `4,444` rational Argand clocks (rotation vectors anchored at the origin with orthogonal **`Bezel-Barrier Tangents`**) onto the extended complex plane $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$ via Möbius cross-ratio invariance, upgrades the rational odds fractile $F^{\ast} = \frac{x}{x+1}$ to general stochastic **Arrow–Harris–Marschak (AHM)** quantiles across Normal ($`\Phi_{\text{norm}}`$), Exponential, and Log-Normal demand distributions (`AHM-NV-01`), verifies **Simpson (1759) → $2H$-point polyphase DFT equivalence** at $H = 6$ to `2.22e-16` (`SIMP-DFT-H6`), and establishes an explicit boundary separating classical harmonic contrast $W_6 = \pm 8.00$ from Hillery–Zubairy (2006) operator-valued entanglement witnesses.
 
 ![Revision 05 Stochastic Newsvendor Simpson DFT and Quantum Optics](../figures/fig_05_rev05_stochastic_newsvendor_dft_and_optics.svg)
 

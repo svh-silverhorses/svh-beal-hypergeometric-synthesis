@@ -16,7 +16,7 @@ In [`lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean`](../lean4/SvhUnified/A
 2. **`infinite_family_symplectic_incompat_mod24 (p : ℕ) [Fact p.Prime]` (NEW IN V2):** Replaces `decide` on `ZMod 11` and `ZMod 13` with a **general theorem valid for every prime $p \equiv 11$ or $13 \pmod{24}$ simultaneously**. Using Mathlib's `legendreSym.at_two`, `legendreSym.quadratic_reciprocity_one_mod_four`, and `legendreSym.quadratic_reciprocity_three_mod_four`, it proves:
 
 $$
-\left(\frac{2}{p}\right) = -1 \quad \text{and} \quad \left(\frac{3}{p}\right) = +1 \qquad \forall\;\text{prime } p \equiv 11, 13 \pmod{24}.
+\left(\frac{2}{p}\right) = -1 \quad \text{and} \quad \left(\frac{3}{p}\right) = +1 \qquad \forall\enspace\text{prime } p \equiv 11, 13 \pmod{24}.
 $$
 
 Consequently, the 2-adic $`Q_8`$ normalizer induces an anti-symplectic mod $p$ isomorphism ($`\sigma_2 = -1`$) while the 3-adic $`\mathrm{Dic}_{12}`$ normalizer induces a symplectic isomorphism ($`\sigma_3 = +1`$), unconditionally eliminating twist `864a1^(-3)` across an **infinite Dirichlet progression of primes** ($p = 11, 13, 37, 59, 61, 83, 107, 109, \dots$) in a single theorem.
@@ -24,7 +24,7 @@ Consequently, the 2-adic $`Q_8`$ normalizer induces an anti-symplectic mod $p$ i
 4. **`universal_window2_mod16_lock (n m C : ℤ) (p : ℕ) (hp : p % 2 = 1)` (NEW IN V2):** Replaces v1's manual degree-11 and degree-13 binomial expansions with an exact multiplicative-order induction proving $r^4 \equiv 1 \pmod{16}$ for all odd $r$, establishing:
 
 $$
-(4n + 2)^3 + (2m + 1)^4 = C^p \implies C \equiv 9 \pmod{16} \qquad \forall\;\text{odd } p \ge 1.
+(4n + 2)^3 + (2m + 1)^4 = C^p \implies C \equiv 9 \pmod{16} \qquad \forall\enspace\text{odd } p \ge 1.
 $$
 
 ### Mathlib4 Upstream Integration Status (Closing Pillar 3 of the 5-Pillar Chasm)

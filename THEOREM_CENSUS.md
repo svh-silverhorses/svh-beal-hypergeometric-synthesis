@@ -37,7 +37,7 @@ To prevent count inflation, this census enforces **strict anti-double-counting r
 | Repo 1 (v1) | `ProofE_A03_EisensteinPicard.lean` | `11` | `0` | `+11` | `0 sorry` | `A03` twist kills, Picard $`A_2`$ cusp wall, $`H_{3,5,7}`$ node |
 | Repo 1 (v1) | `ProofF_MathlibFLT_Hypergeometric.lean` | `4` | `0` | `+4` | `0 sorry` | Unconditional polynomial Beal over $k[X]$, zero-wall monodromy, post-2026 Szpiro |
 | Repo 1 (v1) | `SeriesI_Eisenstein.lean` | `7` | `1` | `+7` (+1 lem) | `0 sorry` | Eisenstein norm & cubic-slice descent |
-| **Repo 4 (v2)** | [`A03_Halberstadt_Symplectic_PR.lean`](lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean) | **`4`** | **`0`** | **`+2` strictly new** *(+2 PR lifts)* | **`0` err, `0` warn, `0 sorry`** | **NEW:** `infinite_family_symplectic_incompat_mod24` ($\forall\, p \equiv 11, 13 \pmod{24}$) & `universal_window2_mod16_lock` ($\forall\text{ odd } p \ge 1$) |
+| **Repo 4 (v2)** | [`A03_Halberstadt_Symplectic_PR.lean`](lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean) | **`4`** | **`0`** | **`+2` strictly new** *(+2 PR lifts)* | **`0` err, `0` warn, `0 sorry`** | **NEW:** `infinite_family_symplectic_incompat_mod24` ($\forall\thinspace p \equiv 11, 13 \pmod{24}$) & `universal_window2_mod16_lock` ($\forall\text{ odd } p \ge 1$) |
 | **TOTAL** | **`8` Lean 4 Proof Modules** | **`69` gross** | **`2`** | **`67` unique theorems** (`69` w/ lemmas) | **100% Verified** | — |
 
 ---

@@ -25,7 +25,7 @@ $$
 Whenever the **collision margin** $6 - K \cdot S(x, y, z) \gt 0$ (equivalently $K \lt 6 / S(x, y, z)$, the critical exponent), inverting the inequality yields the **exact zero $O(\cdot)$ landing-strip ceiling**:
 
 $$
-\log_{10}\left(C_0^{\max}\right) = \bigl(6 - (6 + \eta)\, S(x, y, z)\bigr) \cdot \log_{10}\left(M_{\text{floor}}\right).
+\log_{10}\left(C_0^{\max}\right) = \bigl(6 - (6 + \eta)\thinspace S(x, y, z)\bigr) \cdot \log_{10}\left(M_{\text{floor}}\right).
 $$
 
 **The Trigger Theorem:** If analytic number theory supplies ANY effective bound $`c_4^3 \le C_0 N^{6 + \eta}`$ with $`C_0 \lt C_0^{\max}`$, then $`M \lt M_{\text{floor}}`$ is forced automatically — colliding head-on with the verified Gen-8 ARM64 NEON floor $`M \gt M_{\text{floor}}`$ and eliminating the signature $(x, y, z)$ completely over $\mathbb{Z}$ with **zero additional computation**.

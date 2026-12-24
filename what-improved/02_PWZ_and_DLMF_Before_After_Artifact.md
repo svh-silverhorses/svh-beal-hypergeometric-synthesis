@@ -19,14 +19,14 @@ Before comparing Before vs. After, here is what each core symbol in Revision 04 
    - Subtract the sum of the upper parameters from the sum of the lower parameters in $`{}_{q+1}F_q`$.
    - When $s \gt 0$, the series converges cleanly right at $t = 1$. When $s = 0$, it diverges logarithmically like $\ln(1 - t)$. When $s = -1$, it has a **clean simple pole** $\sim \frac{K}{1 - t}$ — matching the exact Planck photon occupancy $\mu(t) = \frac{t}{1 - t}$.
 3. **WZ 1-Line Certificate $R(n, k)$ (*A=B*, Ch. 7):**
-   - Instead of writing a long proof by induction to verify a sum $\sum_k F(n, k) = 1$, you supply ONE rational fraction $R(n, k)$. Setting $G(n, k) = R(n, k)\,F(n, k)$ makes the vertical step $F(n+1, k) - F(n, k)$ equal to the horizontal telescope $G(n, k+1) - G(n, k)$, whose sum over all $k$ collapses to $0$ instantly.
+   - Instead of writing a long proof by induction to verify a sum $\sum_k F(n, k) = 1$, you supply ONE rational fraction $R(n, k)$. Setting $G(n, k) = R(n, k)\thinspace F(n, k)$ makes the vertical step $F(n+1, k) - F(n, k)$ equal to the horizontal telescope $G(n, k+1) - G(n, k)$, whose sum over all $k$ collapses to $0$ instantly.
 
 ---
 
 ## 2. Five Concrete "Before vs. After" Mathematical Upgrades
 
 ### Upgrade 1 — SVH Stage-4 Double-Pole Clock Partial Sums (`GOSP-01`)
-- **SVH v1 (Before):** Known only as an infinite series $`{}_2F_1(1, \frac{3}{2};\, \frac{1}{2};\, u) = \frac{1 + u}{(1 - u)^2} = \sum_{n=0}^{\infty} (2n + 1) u^n`$, without a general finite-sum decision engine.
+- **SVH v1 (Before):** Known only as an infinite series $`{}_2F_1(1, \frac{3}{2};\thinspace \frac{1}{2};\thinspace u) = \frac{1 + u}{(1 - u)^2} = \sum_{n=0}^{\infty} (2n + 1) u^n`$, without a general finite-sum decision engine.
 - **SVH v2 (After PWZ Gosper):** Given $t(n) = \frac{2n+1}{2^n}$, our exact $\mathbb{Q}$ Gosper solver computes the rational multiplier $M(n) = \frac{-2n - 3}{n + 1/2}$ automatically and proves the exact finite partial sum:
 
 $$
@@ -37,7 +37,7 @@ $$
 
 ### Upgrade 2 — Exact Lower Planck Wall From Parametric Excess (`DLMF-16.2`)
 - **SVH v1 (Before):** The lower Planck corridor constant `0.7892164650` was computed via a truncated numerical infinite product.
-- **SVH v2 (After NIST DLMF §16.2 & §16.11):** For SVH's Rank-3 factor $`G(t) = {}_3F_2\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\, 1, 1;\, t\right)`$, the parametric excess is $s = (1 + 1) - \left(\frac{2}{3} + \frac{11}{12} + \frac{17}{12}\right) = -1$, proving analytically in one line:
+- **SVH v2 (After NIST DLMF §16.2 & §16.11):** For SVH's Rank-3 factor $`G(t) = {}_3F_2\left(\frac{2}{3}, \frac{11}{12}, \frac{17}{12};\thinspace 1, 1;\thinspace t\right)`$, the parametric excess is $s = (1 + 1) - \left(\frac{2}{3} + \frac{11}{12} + \frac{17}{12}\right) = -1$, proving analytically in one line:
 
 $$
 G(t) \sim \frac{K}{1 - t} \quad (t \to 1^{-}), \qquad
@@ -46,7 +46,7 @@ $$
 
 ### Upgrade 3 — Exact 3rd-Order Picard–Fuchs Differential Equation (`DLMF-16.8`)
 - **SVH v1 (Before):** Described only via the series recurrence ratio $`\frac{b_m}{b_{m-1}} = 1 - \frac{7}{48 m^2} + \frac{5}{432 m^3}`$.
-- **SVH v2 (After NIST DLMF §16.8):** Promoted directly to its exact Fuchsian differential equation on the extended complex plane $\Phi = \mathbb{C} \cup \{\infty\}$ (where $\vartheta = t \frac{d}{dt}$):
+- **SVH v2 (After NIST DLMF §16.8):** Promoted directly to its exact Fuchsian differential equation on the extended complex plane $\Phi = \mathbb{C} \cup \lbrace\infty\rbrace$ (where $\vartheta = t \frac{d}{dt}$):
 
 $$
 \left[\vartheta^3 - t\left(\vartheta + \frac{2}{3}\right)\left(\vartheta + \frac{11}{12}\right)\left(\vartheta + \frac{17}{12}\right)\right] G(t) = 0.
@@ -70,5 +70,5 @@ $$
 - **SVH v2 (After DLMF §16.12.2 + PWZ Ch. 7):** Ships an exact $\mathbb{Q}$ verified Clausen identity lifting $(a, b) = (\frac{1}{3}, \frac{1}{4})$ straight from $`{}_2F_1`$ to $`{}_3F_2`$, paired with a live pointwise WZ rational certificate for the balanced Pfaff–Saalschütz $`{}_3F_2(1)`$ summation theorem:
 
 $$
-\left[{}_2F_1\left(\frac{1}{3}, \frac{1}{4};\; \frac{13}{12};\; z\right)\right]^2 = {}_3F_2\left(\frac{2}{3}, \frac{1}{2}, \frac{7}{12};\; \frac{13}{12}, \frac{7}{6};\; z\right) \qquad (\text{verified } n = 0 \dots 14).
+\left[{}_2F_1\left(\frac{1}{3}, \frac{1}{4};\enspace \frac{13}{12};\enspace z\right)\right]^2 = {}_3F_2\left(\frac{2}{3}, \frac{1}{2}, \frac{7}{12};\enspace \frac{13}{12}, \frac{7}{6};\enspace z\right) \qquad (\text{verified } n = 0 \dots 14).
 $$

@@ -136,7 +136,9 @@ md_files.each do |path|
       issues << "#{rel}:#{ln}: disallowed \\operatorname in display math" if line.include?('\operatorname')
       issues << "#{rel}:#{ln}: use ^{\\ast} instead of ^* in display math" if line.include?('^*')
       issues << "#{rel}:#{ln}: raw < or > inside display math (use \\lt or \\gt)" if line.match?(/(?<![\\a-zA-Z])[<>](?!=)/)
-      issues << "#{rel}:#{ln}: disallowed \\! in display math (GitHub CommonMark strips \\ to literal !)" if line.include?('\!')
+      if line.match?(/\\[!,;:\{\}]/)
+        issues << "#{rel}:#{ln}: disallowed CommonMark-stripped escape (\\!, \\,, \\;, \\:, \\{, \\}) in display math (use \\thinspace, \\enspace, \\lbrace, \\rbrace)"
+      end
       next
     end
 
@@ -172,13 +174,17 @@ md_files.each do |path|
     bt_math_spans.each do |expr|
       issues << "#{rel}:#{ln}: use ^{\\ast} instead of ^* in inline math: #{expr}" if expr.include?('^*')
       issues << "#{rel}:#{ln}: raw < or > inside inline math: #{expr}" if expr.match?(/(?<![\\a-zA-Z])[<>](?!=)/)
-      issues << "#{rel}:#{ln}: disallowed \\! in inline math (use plain spacing without \\!)" if expr.include?('\!')
+      if expr.match?(/\\[!,;:\{\}]/)
+        issues << "#{rel}:#{ln}: disallowed punctuation escape in inline math (use \\thinspace, \\enspace, \\lbrace, \\rbrace): #{expr}"
+      end
     end
     line_no_code.scan(/(?<!\$)\$([^$\n]+?)\$(?!\$)/) do |m|
       expr = m[0]
       issues << "#{rel}:#{ln}: use ^{\\ast} instead of ^* in inline math: #{expr}" if expr.include?('^*')
       issues << "#{rel}:#{ln}: raw < or > inside inline math: #{expr}" if expr.match?(/(?<![\\a-zA-Z])[<>](?!=)/)
-      issues << "#{rel}:#{ln}: disallowed \\! in inline math (GitHub CommonMark strips \\ to literal !)" if expr.include?('\!')
+      if expr.match?(/\\[!,;:\{\}]/)
+        issues << "#{rel}:#{ln}: disallowed CommonMark-stripped escape in inline math (use \\thinspace, \\enspace, \\lbrace, \\rbrace): #{expr}"
+      end
     end
 
     # Rule 13: No )$ ) / $–$ / word-$ glitches

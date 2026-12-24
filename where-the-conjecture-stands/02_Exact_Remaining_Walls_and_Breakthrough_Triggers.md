@@ -29,7 +29,7 @@ To move Beal's Conjecture from its 2026 frontier to an unconditional proof over 
   3. `864c1^(+2)` ($A \equiv 18 \pmod{24}$, $2, 3 \nmid B$, $C \equiv 9 \pmod{16}$).
 - **Two Concrete Breakthrough Paths:**
   - **Path A (Direct Non-GRH Descent / Quadratic Chabauty):** Remove the GRH class-group assumption used in 2025–2026 preprints on the three remaining twists directly.
-  - **Path B (Rank-3 Eisenstein Motive Automorphy Lifting + Large Image):** SVH's zero-wall Rank-3 motive $`H(0, \frac{1}{4}, \frac{3}{4};\, \frac{1}{3}, \frac{1}{3}, \frac{1}{3} \mid -A^3/B^4)`$ (now equipped in v2 with its exact DLMF §16.8 3rd-order Picard–Fuchs ODE and MUM(0) exponents) ALREADY exhibits dramatic non-saturation (`20.7%` at $q = 37$, `56.8%` at $q = 157$). Proving potential automorphy / modularity lifting + large mod-13 image for this Rank-3 motive turns SVH's trace sparsity directly into an unconditional `(3, 4, 13)` closure.
+  - **Path B (Rank-3 Eisenstein Motive Automorphy Lifting + Large Image):** SVH's zero-wall Rank-3 motive $`H(0, \frac{1}{4}, \frac{3}{4};\thinspace \frac{1}{3}, \frac{1}{3}, \frac{1}{3} \mid -A^3/B^4)`$ (now equipped in v2 with its exact DLMF §16.8 3rd-order Picard–Fuchs ODE and MUM(0) exponents) ALREADY exhibits dramatic non-saturation (`20.7%` at $q = 37$, `56.8%` at $q = 157$). Proving potential automorphy / modularity lifting + large mod-13 image for this Rank-3 motive turns SVH's trace sparsity directly into an unconditional `(3, 4, 13)` closure.
 
 ---
 
