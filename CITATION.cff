@@ -6,22 +6,21 @@ authors:
   - family-names: Pyles
     given-names: Jonathan
     affiliation: "Independent Researcher, SVH — Silver Horses"
-version: "2026.12.23"
+version: "2026.12.23.1"
 doi: "10.5281/zenodo.25586220"
 date-released: "2026-12-23"
 license: MIT
 repository-code: "https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis"
 url: "https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis"
 abstract: >-
-  Unified Hypergeometric & Mathlib4 Synthesis edition of the SVH Beal Conjecture program,
-  extending the Foundations Edition (Zenodo DOI 10.5281/zenodo.25140123) with a kernel-verified
-  Lean 4 + Mathlib4 Pillar 3 upstream PR module (infinite-family symplectic incompatibility
-  for every prime p = 11, 13 mod 24 and universal odd-p Window-2 mod-16 lock, zero sorry),
-  a joint non-GRH (3, 4, 13) pipeline coupling BDMTV (2019 Annals) with SVH A03 and Rank-3
-  Eisenstein motives, exact zero-O(.) Proof-Collision Modified Szpiro landing strips up to
-  C0 <= 10^109.24 mapped against Pasten (2024), and a zero-dependency exact-Rational engine
-  (19/19 live certificates) unifying Petkovsek-Wilf-Zeilberger (A=B) Gosper/WZ algorithms
-  with NIST DLMF Chapter 16 on SVH's Rank-3 hypergeometric factor 3F2(2/3, 11/12, 17/12; 1, 1; t).
+  Unified Hypergeometric & Mathlib4 Synthesis edition (v2026.12.23.1) of the SVH Beal Conjecture
+  program, extending the Foundations Edition (Zenodo DOI 10.5281/zenodo.25140123) with two
+  kernel-verified Lean 4 + Mathlib4 modules (0 errors, 0 warnings, 0 sorryAx): A03_Halberstadt_Symplectic_PR.lean
+  (Pillar 3 upstream PR proving infinite-family symplectic incompatibility for every prime p = 11, 13 mod 24
+  and universal odd-p Window-2 mod-16 lock) and AtlasAndTextbookLaws.lean (formalizing all 5 Comparative
+  Atlas theorems M.1-S.3 and all 3 Unified Textbook structural laws, lifting the audited ecosystem to
+  A1: 67 Beal/NT Lean 4 + A2: 8 Atlas/Textbook Lean 4 = 75 unique Lean 4 theorems + B: 19 exact-Q PWZ/DLMF
+  certificates = 94/94 100% machine-verified, keeping 4,444 Argand clocks and 65 Gen-8 floors separate).
 keywords:
   - Beal Conjecture
   - Generalized Fermat Equation

@@ -21,8 +21,8 @@
 \newcommand{\Fpq}[2]{{}_{#1}F_{#2}}
 \newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
 
-\title[SVH Unified Hypergeometric & Mathlib4 Synthesis: PWZ, DLMF Ch.~16, Lean~4 PR \& Beal Frontier]{%
-  SVH Unified Hypergeometric & Mathlib4 Synthesis: Petkov\v{s}ek--Wilf--Zeilberger ($A=B$),\\
+\title[SVH Unified Hypergeometric \& Mathlib4 Synthesis: PWZ, DLMF Ch.~16, Lean~4 PR \& Beal Frontier]{%
+  SVH Unified Hypergeometric \& Mathlib4 Synthesis: Petkov\v{s}ek--Wilf--Zeilberger ($A=B$),\\
   NIST DLMF Chapter~16, Kernel-Verified Mathlib4 Symplectic PR,\\
   and the 2026 Beal Conjecture Frontier}
 
@@ -33,7 +33,7 @@
 \begin{document}
 
 \begin{abstract}
-We present the consolidated technical synthesis of \textbf{SVH Unified Hypergeometric & Mathlib4 Synthesis},
+We present the consolidated technical synthesis of \textbf{SVH Unified Hypergeometric \& Mathlib4 Synthesis},
 implementing every continuous-improvement recommendation identified in our comparative
 audit across formal verification, Diophantine geometry, hypergeometric algorithms, and
 applied complex analysis. First, we contribute a kernel-verified \textsc{Lean~4} +
@@ -54,10 +54,14 @@ DLMF Chapter~16 on SVH's Rank-3 factor $G(t) = \Fpq{3}{2}(\frac{2}{3}, \frac{11}
 exact lower Planck residue $K = 0.7892164650\ldots$, \S16.8 yields its exact third-order
 Picard--Fuchs ODE with $\mathrm{MUM}(0)$ exponents and three non-logarithmic outer
 branches, and \S16.3.1 delivers the exact Bezel-Barrier Tangent slope $G'(0) = 187/216$.
-Finally, we report the strict anti-double-counting ecosystem census ($67$ unique
-kernel-verified \textsc{Lean~4} theorems, $19$ live exact-$\Q$ symbolic certificates, $94$
-unique verified results) and preserve an honest five-tier boundary confirming that Beal's
-Conjecture over $\Z$ remains open.
+Finally, we report a strict anti-double-counting ecosystem census separating number-theory
+and structural formalizations ($A1$: $67$ unique Beal/number-theory \textsc{Lean~4}
+theorems; $A2$: $8$ newly kernel-verified Comparative Atlas and Unified Textbook laws in
+\texttt{AtlasAndTextbookLaws.lean}, \texttt{\#print axioms} audited with zero
+\texttt{sorryAx} and standard axioms only; totaling $75$ unique \textsc{Lean~4} theorems
+plus $B$: $19$ live exact-$\Q$ symbolic certificates $= 94/94$, $100\%$ machine-verified,
+with $4{,}444$ Argand clocks and $65$ Gen-8 floors kept separate) and preserve an honest
+five-tier boundary confirming that Beal's Conjecture over $\Z$ remains open.
 \end{abstract}
 
 \maketitle
@@ -68,18 +72,30 @@ integers $\gcd(A,B,C) = 1$ with exponents $x, y, z \ge 3$. While the polynomial 
 over characteristic-$0$ function fields $k[X]$ is unconditionally closed via the
 Mason--Stothers theorem (and kernel-verified in \textsc{Lean~4} as
 \texttt{ProofF.beal\_polynomial\_unconditional}), the integer conjecture over $\Z$ remains
-open. Across the four public SVH repositories, strict deduplicated accounting yields:
+open. Across the four public SVH repositories, strict deduplicated accounting with explicit
+domain separation yields:
 \begin{itemize}
-  \item \textbf{67 unique kernel-verified \textsc{Lean~4} theorems} ($69$ gross theorem
-        declarations plus $2$ helper lemmas $= 71$ declarations; $0$ \texttt{sorry});
-  \item \textbf{19 live exact-$\Q$ symbolic and analytic certificates} verified from
-        scratch in \texttt{scripts/svh\_pwz\_dlmf\_engine.rb} ($86$ unique machine-verified
-        results combined);
-  \item \textbf{8 named metamathematical and textbook structural laws} ($94$ unique
-        verified results total; $96$ including the two Lean helper lemmas);
-  \item \textbf{4,444 verified rational Argand clocks and 65 Gen-8 ARM64 NEON signature
-        floors} ($482\text{T}+$ coprime checks, $0$ hits), maintained strictly separately
-        from distinct theorems.
+  \item \textbf{Category~A1 --- Beal / Number Theory \textsc{Lean~4} theorems:} $67$ unique
+        kernel-verified theorems ($69$ gross theorem declarations plus $2$ helper lemmas
+        $= 71$ declarations; $0$ errors, $0$ warnings, $0$ \texttt{sorryAx});
+  \item \textbf{Category~A2 --- Comparative Atlas ($5$) \& Unified Textbook ($3$)
+        \textsc{Lean~4} laws:} $8$ unique kernel-verified theorems in
+        \texttt{lean4/SvhUnified/AtlasAndTextbookLaws.lean} ($M.1$--$S.3$ plus the
+        Asymptote Midpoint Tangent, Newsvendor Mirror/Scale, and Dual-Scale
+        Clock/$\aleph_0$ laws; \texttt{\#print axioms} logged in
+        \texttt{AXIOM\_AUDIT\_LOG.txt} confirming zero \texttt{sorryAx}, standard axioms
+        only, and zero axioms on $S.1$ and $S.2$);
+  \item \textbf{Subtotal~A ($A1 + A2$):} $75$ unique kernel-verified \textsc{Lean~4}
+        theorems ($77$ gross; $77$ unique / $79$ gross including $2$ helper lemmas);
+  \item \textbf{Category~B --- Exact-$\Q$ symbolic and analytic certificates:} $19$ live
+        certificates verified from scratch in \texttt{scripts/svh\_pwz\_dlmf\_engine.rb}
+        ($19/19$ PASS in $< 0.2\text{ s}$);
+  \item \textbf{Grand Total Machine-Verified ($A + B$):} \textbf{$94/94$ ($100\%$
+        machine-verified)} ($96$ including the two Lean helper lemmas; zero prose-only
+        laws remaining);
+  \item \textbf{Category~D --- Computational catalogs (strictly separate):} $4{,}444$
+        verified rational Argand clocks and $65$ Gen-8 ARM64 NEON signature floors
+        ($482\text{T}+$ coprime checks, $0$ hits), never counted as distinct theorems.
 \end{itemize}
 
 \section{Kernel-Verified Mathlib4 Pillar~3 PR (Infinite-Family Symplectic \& Odd-$p$ Lock)}

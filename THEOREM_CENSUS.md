@@ -2,47 +2,67 @@
 
 > **Navigation:** [Repository Home](README.md) &nbsp;|&nbsp; [Architecture Guide](GUIDE_Architecture_and_Upgrade_Traceability.md) &nbsp;|&nbsp; [What Improved](what-improved/README.md) &nbsp;|&nbsp; [Where the Conjecture Stands](where-the-conjecture-stands/README.md) &nbsp;|&nbsp; **Theorem Census**
 
-This page reports the **exact, machine-audited theorem count** across all four SVH GitHub repositories ([`svh-beal-conjecture`](https://github.com/svh-silverhorses/svh-beal-conjecture), [`svh-fractions-to-complexplane-step-by-step-unified-textbook`](https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook), [`svh-theorem-comparison-parsability-practicality-atlas`](https://github.com/svh-silverhorses/svh-theorem-comparison-parsability-practicality-atlas), and **SVH Unified Hypergeometric & Mathlib4 Synthesis**), backed by [`data/SVH_Ecosystem_Theorem_Census.csv`](data/SVH_Ecosystem_Theorem_Census.csv).
+This page reports the **exact, machine-audited theorem count** across all four SVH GitHub repositories ([`svh-beal-conjecture`](https://github.com/svh-silverhorses/svh-beal-conjecture), [`svh-fractions-to-complexplane-step-by-step-unified-textbook`](https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook), [`svh-theorem-comparison-parsability-practicality-atlas`](https://github.com/svh-silverhorses/svh-theorem-comparison-parsability-practicality-atlas), and **SVH Unified Hypergeometric & Mathlib4 Synthesis**), backed by [`data/SVH_Ecosystem_Theorem_Census.csv`](data/SVH_Ecosystem_Theorem_Census.csv) and [`lean4/SvhUnified/AXIOM_AUDIT_LOG.txt`](lean4/SvhUnified/AXIOM_AUDIT_LOG.txt).
 
-To prevent count inflation, this census enforces **strict anti-double-counting rules**:
-1. **Lean 4 Upstream PR Lifts Are Deduplicated:** Two of the four Lean 4 theorems in Unified Synthesis's Mathlib4 PR (`div4A_good_reduction_at_two`, `kill_864b1_p2_halberstadt_mod8`) cleanly repackage Foundations `ProofE` theorems; only the **two strictly new infinite-family theorems** (`infinite_family_symplectic_incompat_mod24`, `universal_window2_mod16_lock`) are added to the unique Lean 4 count.
-2. **LaTeX Paper Theorems That Mirror Lean 4 Proofs Are Not Double-Counted:** The `31` `\begin{theorem}` blocks (`41` total with lemmas/propositions/corollaries) across Repo 1's Papers `01`–`11` overlap the `65` Lean 4 proofs and are tracked separately for transparency.
-3. **Parametric Catalog Instances Stay Strictly Separate:** Verified rational Argand clocks (`4,444`) and Gen-8 hardware floor certificates (`65` signatures, `482T+` checks) are computational instances, never counted as distinct mathematical theorems.
+To prevent count inflation and preserve domain clarity, this census enforces **strict anti-double-counting and separation rules**:
+1. **Explicit Domain Split Between A1 (Beal / Number Theory) and A2 (Atlas / Textbook):** The `67` unique Beal / Number Theory Lean 4 theorems (`A1`) and the `8` newly Lean-verified Comparative Atlas (`5`) + Unified Textbook (`3`) structural laws (`A2`, promoted from former prose Category C in [`AtlasAndTextbookLaws.lean`](lean4/SvhUnified/AtlasAndTextbookLaws.lean)) are reported both separately and as their combined `75`-theorem Lean 4 total.
+2. **Lean 4 Upstream PR Lifts Are Deduplicated:** Two of the four Lean 4 theorems in Unified Synthesis's Mathlib4 PR (`div4A_good_reduction_at_two`, `kill_864b1_p2_halberstadt_mod8`) cleanly repackage Foundations `ProofE` theorems; only the **two strictly new infinite-family theorems** (`infinite_family_symplectic_incompat_mod24`, `universal_window2_mod16_lock`) are added to the unique `A1` Lean 4 count.
+3. **LaTeX Paper Theorems That Mirror Lean 4 Proofs Are Not Double-Counted:** The `31` `\begin{theorem}` blocks (`41` total with lemmas/propositions/corollaries) across Repo 1's Papers `01`–`11` overlap the `65` Foundations Lean 4 proofs and are tracked separately for transparency.
+4. **Parametric Catalog Instances Stay Strictly Separate:** Verified rational Argand clocks (`4,444`) and Gen-8 hardware floor certificates (`65` signatures, `482T+` checks) are computational instances (`Category D`), never counted as distinct mathematical theorems.
 
 ![SVH Ecosystem Theorem Census Across All 4 Repositories](figures/fig_09_svh_ecosystem_theorem_census.svg)
 
 ---
 
-## 1. Headline Audited Totals (As of SVH Unified Hypergeometric & Mathlib4 Synthesis)
+## 1. Headline Audited Totals (Release `2026.12.23.1` — `94 / 94` Machine-Verified)
 
 | Verification Class | Exact Unique Deduplicated Count | Gross Count (Before Deduplication) | Verification Standard |
 | :--- | :---: | :---: | :--- |
-| **A. Kernel-Verified Lean 4 Formal Theorems** | **`67` unique theorems** (`69` incl. `2` helper lemmas) | `69` theorems (`71` incl. `2` lemmas) | Lean 4 + Mathlib4 kernel (`0` errors, `0` warnings, `0` `sorry`) |
-| **B. Exact $\mathbb{Q}$ Symbolic & Analytic Certificates (NEW in Synthesis)** | **`19` live certificates** | `19` certificates | Exact `Rational` Ruby engine ([`svh_pwz_dlmf_engine.rb`](scripts/svh_pwz_dlmf_engine.rb), `19/19` PASS) |
-| **Subtotal — Machine-Verified Formal & Symbolic Results (A + B)** | **`86` unique** (**`88`** incl. `2` Lean helper lemmas) | **`88`** (`90` incl. `2` lemmas) | 100% automated machine check |
-| **C. Named Metamathematical & Structural Laws (Repos 2 & 3)** | **`8` unique named laws/theorems** (`5` Atlas + `3` Textbook) | `8` named theorems/laws | Explicit algebraic derivations (`M.1`–`M.2`, `S.1`–`S.3`, Midpoint/Scale/Clock laws) |
-| **Grand Total — Unique Distinct Verified Theorems, Certificates & Laws (A + B + C)** | **`94` unique** (**`96`** incl. `2` Lean helper lemmas) | **`96`** (`98` incl. `2` lemmas) | Zero overlap across all 4 repositories |
+| **A1. Beal / Number Theory Lean 4 Formal Theorems** | **`67` unique theorems** (`69` incl. `2` helper lemmas) | `69` theorems (`71` incl. `2` lemmas) | Lean 4 + Mathlib4 kernel (`0` errors, `0` warnings, `0 sorryAx`) |
+| **A2. Comparative Atlas (`5`) & Unified Textbook (`3`) Lean 4 Laws** | **`8` unique theorems** (`5` Atlas + `3` Textbook) | `8` theorems | Lean 4 + Mathlib4 kernel ([`AtlasAndTextbookLaws.lean`](lean4/SvhUnified/AtlasAndTextbookLaws.lean), `#print axioms` verified) |
+| **Subtotal A — All Kernel-Verified Lean 4 Formal Theorems (A1 + A2)** | **`75` unique theorems** (**`77`** incl. `2` helper lemmas) | **`77`** (`79` incl. `2` lemmas) | `100%` Lean 4 + Mathlib4 kernel (`0 sorryAx`, standard axioms only) |
+| **B. Exact $\mathbb{Q}$ Symbolic & Analytic Certificates (Synthesis)** | **`19` live certificates** | `19` certificates | Exact `Rational` Ruby engine ([`svh_pwz_dlmf_engine.rb`](scripts/svh_pwz_dlmf_engine.rb), `19/19` PASS) |
+| **Grand Total — Machine-Verified Distinct Results (A + B)** | **`94 / 94` (`100%` machine-verified)** (**`96`** incl. `2` Lean lemmas) | **`96`** (`98` incl. `2` lemmas) | Zero prose-only laws remaining; zero overlap across all 4 repos |
 | **D. Verified Computational & Catalog Instances (Strictly Separate)** | **`4,444` Argand Clocks + `65` Gen-8 Floors** | `4,509` verified instances | Automated 11-volume catalog + ARM64 NEON (`482T+` checks) |
 
 ---
 
-## 2. Exact File-by-File Lean 4 Kernel-Verified Breakdown (`67` Unique / `69` Gross Theorems)
+## 2. Exact File-by-File Lean 4 Kernel-Verified Breakdown (`75` Unique / `77` Gross Theorems)
+
+### A1. Beal Conjecture & Number Theory Lean 4 Modules (`67` Unique / `69` Gross Theorems)
 
 | Repository | Lean 4 File | `theorem` Decls | `lemma` Decls | Unique Net Added | Kernel Status | Core Mathematical Content |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| Repo 1 (Foundations) | `ProofA_Valleys.lean` | `7` | `0` | `+7` | `0 sorry` | Exact rational & valuation valley identities |
-| Repo 1 (Foundations) | `ProofB_Z0_11.lean` | `14` | `1` | `+14` (+1 lem) | `0 sorry` | Modular curve $Z_0(11)$ & level-11 obstructions |
-| Repo 1 (Foundations) | `ProofC_DarmonC5.lean` | `14` | `0` | `+14` | `0 sorry` | Darmon $C_5$ / Frey–Hellegouarch descent laws |
-| Repo 1 (Foundations) | `ProofD_Collision.lean` | `8` | `0` | `+8` | `0 sorry` | Exact zero $O(\cdot)$ Proof-Collision Inversion |
-| Repo 1 (Foundations) | `ProofE_A03_EisensteinPicard.lean` | `11` | `0` | `+11` | `0 sorry` | `A03` twist kills, Picard $`A_2`$ cusp wall, $`H_{3,5,7}`$ node |
-| Repo 1 (Foundations) | `ProofF_MathlibFLT_Hypergeometric.lean` | `4` | `0` | `+4` | `0 sorry` | Unconditional polynomial Beal over $k[X]$, zero-wall monodromy, post-2026 Szpiro |
-| Repo 1 (Foundations) | `SeriesI_Eisenstein.lean` | `7` | `1` | `+7` (+1 lem) | `0 sorry` | Eisenstein norm & cubic-slice descent |
-| **Repo 4 (Synthesis)** | [`A03_Halberstadt_Symplectic_PR.lean`](lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean) | **`4`** | **`0`** | **`+2` strictly new** *(+2 PR lifts)* | **`0` err, `0` warn, `0 sorry`** | **NEW:** `infinite_family_symplectic_incompat_mod24` ($\forall\thinspace p \equiv 11, 13 \pmod{24}$) & `universal_window2_mod16_lock` ($\forall\text{ odd } p \ge 1$) |
-| **TOTAL** | **`8` Lean 4 Proof Modules** | **`69` gross** | **`2`** | **`67` unique theorems** (`69` w/ lemmas) | **100% Verified** | — |
+| Repo 1 (Foundations) | `ProofA_Valleys.lean` | `7` | `0` | `+7` | `0 sorryAx` | Exact rational & valuation valley identities |
+| Repo 1 (Foundations) | `ProofB_Z0_11.lean` | `14` | `1` | `+14` (+1 lem) | `0 sorryAx` | Modular curve $Z_0(11)$ & level-11 obstructions |
+| Repo 1 (Foundations) | `ProofC_DarmonC5.lean` | `14` | `0` | `+14` | `0 sorryAx` | Darmon $C_5$ / Frey–Hellegouarch descent laws |
+| Repo 1 (Foundations) | `ProofD_Collision.lean` | `8` | `0` | `+8` | `0 sorryAx` | Exact zero $O(\cdot)$ Proof-Collision Inversion |
+| Repo 1 (Foundations) | `ProofE_A03_EisensteinPicard.lean` | `11` | `0` | `+11` | `0 sorryAx` | `A03` twist kills, Picard $`A_2`$ cusp wall, $`H_{3,5,7}`$ node |
+| Repo 1 (Foundations) | `ProofF_MathlibFLT_Hypergeometric.lean` | `4` | `0` | `+4` | `0 sorryAx` | Unconditional polynomial Beal over $k[X]$, zero-wall monodromy, post-2026 Szpiro |
+| Repo 1 (Foundations) | `SeriesI_Eisenstein.lean` | `7` | `1` | `+7` (+1 lem) | `0 sorryAx` | Eisenstein norm & cubic-slice descent |
+| **Repo 4 (Synthesis)** | [`A03_Halberstadt_Symplectic_PR.lean`](lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean) | **`4`** | **`0`** | **`+2` strictly new** *(+2 PR lifts)* | **`0` err, `0` warn, `0 sorryAx`** | **NEW:** `infinite_family_symplectic_incompat_mod24` ($\forall\thinspace p \equiv 11, 13 \pmod{24}$) & `universal_window2_mod16_lock` ($\forall\text{ odd } p \ge 1$) |
+| **A1 SUBTOTAL** | **`8` Beal / Number Theory Modules** | **`69` gross** | **`2`** | **`67` unique theorems** (`69` w/ lemmas) | **100% Verified** | — |
+
+### A2. Comparative Atlas (`5`) & Unified Textbook (`3`) Lean 4 Module (`8` Unique / `8` Gross Theorems)
+
+All eight former prose-only named laws from Repositories 2 and 3 have been formally proved in [`lean4/SvhUnified/AtlasAndTextbookLaws.lean`](lean4/SvhUnified/AtlasAndTextbookLaws.lean) (`lake env lean` on `v4.37.0-rc2`: `0` errors, `0` warnings, `0 sorryAx`):
+
+| Source Repo | Lean 4 Theorem Identifier | Law Formalized | `#print axioms` Result | Core Mathematical Result Certified |
+| :--- | :--- | :--- | :--- | :--- |
+| Repo 3 (Atlas) | `atlas_M1_parsability_gradient` | **Theorem M.1** (Parsability Gradient Law) | `[propext, Classical.choice, Quot.sound]` | Exact partial derivatives $\partial \mathcal{P}/\partial D = -6$ and $\partial \mathcal{P}/\partial L = -13 / [(L + 25)(1 + 0.65 \ln(1 + L/25))^2] \lt 0$ |
+| Repo 3 (Atlas) | `atlas_M2_weighted_am_gm_balance_penalty` | **Theorem M.2** (Weighted AM–GM Penalty) | `[propext, Classical.choice, Quot.sound]` | $`\mathcal{U}_{\text{geo}} \le \mathcal{U}_{\text{lin}}`$ with exact `↔` equality iff $\mathcal{P} = \mathcal{R} = \mathcal{T}$ |
+| Repo 3 (Atlas) | `atlas_S1_2d_pareto_frontier` | **Theorem S.1** (2D $(\mathcal{P}, \mathcal{R})$ Pareto Frontier) | **Zero axioms (`∅`)** | Decidable proof across all `20` scored frameworks isolating `{4B External, 5A SVH}` |
+| Repo 3 (Atlas) | `atlas_S2_3d_pareto_frontier` | **Theorem S.2** (3D $(\mathcal{P}, \mathcal{R}, \mathcal{T})$ Frontier) | **Zero axioms (`∅`)** | Decidable proof across all `20` scored frameworks isolating `5` non-dominated frameworks (`3` SVH + `2` External) |
+| Repo 3 (Atlas) | `atlas_S3_complementarity_multiplier` | **Theorem S.3** (Complementarity Multiplier) | `[propext, Classical.choice, Quot.sound]` | Strict lift $`\mathcal{U}_{\text{geo}}(\mathbf{v}^{\ast}) \gt \max(\mathcal{U}_{\text{geo}}(\mathbf{u}), \mathcal{U}_{\text{geo}}(\mathbf{w}))`$ when complementary coordinate dominance holds |
+| Repo 2 (Textbook) | `textbook_asymptote_midpoint_tangent_law` | **Law 6** (Asymptote Midpoint Tangent) | `[propext, Classical.choice, Quot.sound]` | Exact derivative $`g'(x_0) = K / (x_0 - p)^2`$ and midpoint chord-tangent identity at $`x_{\text{mid}} = (x_1 + x_2)/2`$ |
+| Repo 2 (Textbook) | `textbook_newsvendor_scale_unification_and_reciprocal_mirror` | **Law 7** (Newsvendor Mirror & Scale Law) | `[propext, Classical.choice, Quot.sound]` | Exact reciprocity $F^{\ast}(x) + F^{\ast}(1/x) = 1$, derivative $F^{\ast\prime}(x) = 1/(x+1)^2$, and rational scale invariance |
+| Repo 2 (Textbook) | `textbook_dual_scale_clock_and_countability_law` | **Law 8** (Dual-Scale Clock & $\aleph_0$ Bound) | `[propext, Classical.choice, Quot.sound]` | Exact $k:1$ dual-scale integer-tick closure, scale-invariant slope law, and formal `Countable (Polynomial ℚ × Polynomial ℚ)` |
+| **A2 SUBTOTAL** | [`AtlasAndTextbookLaws.lean`](lean4/SvhUnified/AtlasAndTextbookLaws.lean) | **`8` Structural Laws** | **`0 sorryAx`, Std Axioms Only** | **`+8` unique Lean 4 theorems (promoted from former prose Category C)** |
+| **COMBINED A (A1 + A2)** | **`9` Lean 4 Proof Modules** | **`77` gross** (`+2` lem) | **`75` unique theorems** (`77` w/ lem) | **`100%` Kernel-Verified (`#print axioms` log: [`AXIOM_AUDIT_LOG.txt`](lean4/SvhUnified/AXIOM_AUDIT_LOG.txt))** |
 
 ---
 
-## 3. Exact Breakdown of Unified Synthesis's `19` Machine-Verified Symbolic & Analytic Certificates
+## 3. Exact Breakdown of Unified Synthesis's `19` Machine-Verified Symbolic & Analytic Certificates (Category B)
 
 Every certificate below executes from scratch in under `0.2 s` via `/usr/bin/ruby -EUTF-8 scripts/svh_pwz_dlmf_engine.rb` (full CSV: [`data/SVH_PWZ_DLMF_Verified_Certificates.csv`](data/SVH_PWZ_DLMF_Verified_Certificates.csv)):
 
@@ -59,5 +79,5 @@ Every certificate below executes from scratch in under `0.2 s` via `/usr/bin/rub
 ## 4. Paper & Monograph Reference Cross-Check (Not Double-Counted)
 
 For completeness, across the four repositories' prose manuscripts:
-- **Repo 1 LaTeX Monographs (`Papers 01–11`):** `31` `\begin{theorem}`, `5` `\begin{lemma}`, `4` `\begin{proposition}`, `1` `\begin{corollary}` (`41` statement blocks; distilled into `6` consolidated headline theorems `2.1, 3.1, 3.2, 4.1, 5.1, 5.2` in Paper 12's AMS submission). Because these formalize the same mathematical core as the `65` Lean 4 theorems, they are **excluded** from the deduplicated `94`/`96` total above.
+- **Repo 1 LaTeX Monographs (`Papers 01–11`):** `31` `\begin{theorem}`, `5` `\begin{lemma}`, `4` `\begin{proposition}`, `1` `\begin{corollary}` (`41` statement blocks; distilled into `6` consolidated headline theorems `2.1, 3.1, 3.2, 4.1, 5.1, 5.2` in Paper 12's AMS submission). Because these formalize the same mathematical core as the `65` Foundations Lean 4 theorems, they are **excluded** from the deduplicated `94`/`96` total above.
 - **Repo 4 Synthesis Prose Theorems (`Ch. 03` & `Ch. 04`):** `4` named NIST DLMF unification theorems (`Theorem 4.1`–`Theorem 4.4`) plus the `Trigger Theorem` (`Ch. 03`) are directly backed by the `19` machine-verified certificates in Category B and therefore are **not** counted a second time.

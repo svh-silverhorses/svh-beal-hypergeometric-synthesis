@@ -248,17 +248,17 @@ census_csv = File.join(DATA_DIR, "SVH_Ecosystem_Theorem_Census.csv")
 CSV.open(census_csv, "w") do |csv|
   csv << %w[Category Repository Module_or_Source Gross_Count Unique_Net_Count Verification_Tier Notes]
   [
-    ["A. Lean 4 Formal Theorems", "Repo 1: svh-beal-conjecture", "ProofA_Valleys.lean", 7, 7, "Lean 4 + Mathlib4 (0 sorry)", "Exact rational/valuation valley identities"],
-    ["A. Lean 4 Formal Theorems", "Repo 1: svh-beal-conjecture", "ProofB_Z0_11.lean", 15, 15, "Lean 4 + Mathlib4 (0 sorry)", "14 theorem decls + 1 helper lemma"],
-    ["A. Lean 4 Formal Theorems", "Repo 1: svh-beal-conjecture", "ProofC_DarmonC5.lean", 14, 14, "Lean 4 + Mathlib4 (0 sorry)", "Darmon C5 / Frey-Hellegouarch descent identities"],
-    ["A. Lean 4 Formal Theorems", "Repo 1: svh-beal-conjecture", "ProofD_Collision.lean", 8, 8, "Lean 4 + Mathlib4 (0 sorry)", "Exact zero-O(.) Proof-Collision Inversion"],
-    ["A. Lean 4 Formal Theorems", "Repo 1: svh-beal-conjecture", "ProofE_A03_EisensteinPicard.lean", 11, 11, "Lean 4 + Mathlib4 (0 sorry)", "A03 twist kills, Picard A2 cusp wall, H_357 node"],
-    ["A. Lean 4 Formal Theorems", "Repo 1: svh-beal-conjecture", "ProofF_MathlibFLT_Hypergeometric.lean", 4, 4, "Lean 4 + Mathlib4 (0 sorry)", "Polynomial Beal over k[X], zero-wall monodromy, post-2026 Szpiro"],
-    ["A. Lean 4 Formal Theorems", "Repo 1: svh-beal-conjecture", "SeriesI_Eisenstein.lean", 8, 8, "Lean 4 + Mathlib4 (0 sorry)", "7 theorem decls + 1 helper lemma (Eisenstein descent)"],
-    ["A. Lean 4 Formal Theorems", "Repo 4: svh-beal-hypergeometric-synthesis", "A03_Halberstadt_Symplectic_PR.lean", 4, 2, "Lean 4 + Mathlib4 (0 sorry)", "2 strictly new infinite-family theorems (mod 24 & odd-p mod 16) + 2 upstream PR lifts"],
+    ["A1. Beal / Number Theory Lean 4", "Repo 1: svh-beal-conjecture", "ProofA_Valleys.lean", 7, 7, "Lean 4 + Mathlib4 (0 sorryAx)", "Exact rational/valuation valley identities"],
+    ["A1. Beal / Number Theory Lean 4", "Repo 1: svh-beal-conjecture", "ProofB_Z0_11.lean", 15, 15, "Lean 4 + Mathlib4 (0 sorryAx)", "14 theorem decls + 1 helper lemma"],
+    ["A1. Beal / Number Theory Lean 4", "Repo 1: svh-beal-conjecture", "ProofC_DarmonC5.lean", 14, 14, "Lean 4 + Mathlib4 (0 sorryAx)", "Darmon C5 / Frey-Hellegouarch descent identities"],
+    ["A1. Beal / Number Theory Lean 4", "Repo 1: svh-beal-conjecture", "ProofD_Collision.lean", 8, 8, "Lean 4 + Mathlib4 (0 sorryAx)", "Exact zero-O(.) Proof-Collision Inversion"],
+    ["A1. Beal / Number Theory Lean 4", "Repo 1: svh-beal-conjecture", "ProofE_A03_EisensteinPicard.lean", 11, 11, "Lean 4 + Mathlib4 (0 sorryAx)", "A03 twist kills, Picard A2 cusp wall, H_357 node"],
+    ["A1. Beal / Number Theory Lean 4", "Repo 1: svh-beal-conjecture", "ProofF_MathlibFLT_Hypergeometric.lean", 4, 4, "Lean 4 + Mathlib4 (0 sorryAx)", "Polynomial Beal over k[X], zero-wall monodromy, post-2026 Szpiro"],
+    ["A1. Beal / Number Theory Lean 4", "Repo 1: svh-beal-conjecture", "SeriesI_Eisenstein.lean", 8, 8, "Lean 4 + Mathlib4 (0 sorryAx)", "7 theorem decls + 1 helper lemma (Eisenstein descent)"],
+    ["A1. Beal / Number Theory Lean 4", "Repo 4: svh-beal-hypergeometric-synthesis", "A03_Halberstadt_Symplectic_PR.lean", 4, 2, "Lean 4 + Mathlib4 (0 sorryAx)", "2 strictly new infinite-family theorems (mod 24 & odd-p mod 16) + 2 upstream PR lifts"],
+    ["A2. Comparative Atlas Lean 4", "Repo 4 (formalizing Repo 3)", "AtlasAndTextbookLaws.lean (M.1-S.3)", 5, 5, "Lean 4 + Mathlib4 (0 sorryAx)", "Promoted from Cat C: M.1 Gradient, M.2 AM-GM, S.1/S.2 Pareto (0 axioms), S.3 Multiplier"],
+    ["A2. Unified Textbook Lean 4", "Repo 4 (formalizing Repo 2)", "AtlasAndTextbookLaws.lean (Laws 6-8)", 3, 3, "Lean 4 + Mathlib4 (0 sorryAx)", "Promoted from Cat C: Asymptote Midpoint Tangent, Newsvendor Mirror, Clock/Countable Q[X]^2"],
     ["B. Exact-Q Symbolic Certs", "Repo 4: svh-beal-hypergeometric-synthesis", "svh_pwz_dlmf_engine.rb", 19, 19, "Exact Ruby Rational (19/19 PASS)", "4 Gosper + 4 WZ 1-line + 5 DLMF Ch.16 + 4 Collision + 2 AHM/DFT"],
-    ["C. Metamathematical & Law", "Repo 3: comparative-atlas", "GUIDE + Analysis 06 (M.1-M.2, S.1-S.3)", 5, 5, "Exact Algebraic Proof", "Parsability Gradient, AM-GM Penalty, 2D/3D Pareto, Complementarity Multiplier"],
-    ["C. Metamathematical & Law", "Repo 2: textbook-unified", "Ch01 + Study Guide Structural Laws", 3, 3, "Exact Algebraic Derivation", "Asymptote Midpoint Tangent, Scale-Invariance, 6:1 Dual-Scale Clock + zeta(4)/aleph_0"],
     ["D. Verified Catalogs (Sep.)", "Repos 1 & 2", "4,444 Argand Clocks + 65 Gen-8 Floors", 4509, 4509, "Automated Audit / ARM64 NEON", "Strictly separated from formal theorems: 4,444 verified clocks & 65 Gen-8 floors (482T+ checks)"]
   ].each { |row| csv << row }
 end
@@ -896,11 +896,11 @@ write_svg("fig_08_where_beal_conjecture_stands_map.svg", 1120, 696, "Where Beal 
 
 # === FIG 09: THEOREM_CENSUS.md — Audited SVH Ecosystem Theorem & Verified-Result Census ===
 census_bars = [
-  ["Repo 1 · Foundations Lean 4 Suite (7 files)",         67, "65 theorems + 2 helper lemmas (0 sorry)",            "url(#v1BarH)", "#0C4A6E"],
-  ["Repo 4 · Synthesis Mathlib4 PR (Net New)",           2, "4 gross (2 infinite-family new + 2 PR lifts)",       "url(#v2BarH)", "#064E3B"],
-  ["Repo 4 · Exact-ℚ PWZ &amp; DLMF Ch. 16 Certs",      19, "4 Gosper · 4 WZ · 5 DLMF · 4 Coll · 2 AHM/DFT",      "url(#v2BarH)", "#064E3B"],
-  ["Repo 3 · Comparative Atlas Named Theorems",          5, "M.1, M.2, S.1, S.2, S.3 (Pareto &amp; Multiplier)",  "url(#extBarH)","#7C2D12"],
-  ["Repo 2 · Unified Textbook Structural Laws",          3, "Midpoint Tangent · Scale-Invariance · 6:1 Clock",    "url(#extBarH)","#7C2D12"]
+  ["A1 · Foundations Beal/NT Lean 4 (7 files)",          65, "65 unique theorems (+2 helper lemmas = 67 decls)",    "url(#v1BarH)", "#0C4A6E"],
+  ["A1 · Synthesis Mathlib4 PR (Net New)",                2, "4 gross (2 infinite-family new + 2 PR lifts)",        "url(#v2BarH)", "#064E3B"],
+  ["A2 · Comparative Atlas Laws (Lean 4)",                5, "M.1, M.2, S.1, S.2, S.3 (0 sorryAx, #print axioms)",  "url(#v2BarH)", "#064E3B"],
+  ["A2 · Unified Textbook Laws (Lean 4)",                 3, "Midpoint Tangent · Mirror · Clock/ℵ₀ (0 sorryAx)",    "url(#v2BarH)", "#064E3B"],
+  ["B  · Exact-ℚ PWZ &amp; DLMF Ch. 16 Certs",           19, "4 Gosper · 4 WZ · 5 DLMF · 4 Coll · 2 AHM/DFT",       "url(#extBarH)","#7C2D12"]
 ]
 c9_svg = +""
 census_bars.each_with_index do |(lbl_xml, cnt, note_xml, grad, dk), i|
@@ -916,49 +916,49 @@ census_bars.each_with_index do |(lbl_xml, cnt, note_xml, grad, dk), i|
   else
     c9_svg << %(<text x="#{format('%.1f', 334 + bw + 8)}" y="#{y + 21}" fill="#0F172A" font-family="#{FONT_MONO}" font-size="12.5" font-weight="800">#{cnt}</text>\n)
   end
-  c9_svg << %(<text x="692" y="#{y + 21}" fill="#334155" font-family="#{FONT_SANS}" font-size="11.8" font-weight="600">#{note_xml}</text>\n)
+  c9_svg << %(<text x="692" y="#{y + 21}" fill="#334155" font-family="#{FONT_SANS}" font-size="11.6" font-weight="600">#{note_xml}</text>\n)
 end
 
 fig09_body = <<~BODY
-  #{header_band(1120, "SVH Ecosystem Theorem Census (All 4 Repositories — Zero Double-Counting)", "Strictly separating kernel-verified Lean 4 proofs, exact-ℚ symbolic certificates, prose theorems, and parametric catalogs")}
+  #{header_band(1120, "SVH Ecosystem Theorem Census (All 4 Repositories — 100% Machine-Verified)", "A1: 67 Beal/NT Lean 4 + A2: 8 Atlas/Textbook Lean 4 = 75 Lean 4 + B: 19 Exact-ℚ = 94/94 Machine-Verified (Catalogs Separate)")}
 
   <!-- Top 4 KPI Stat Cards -->
   <rect x="24" y="112" width="254" height="106" rx="12" fill="#F0F9FF" stroke="#0369A1" stroke-width="2.4" filter="url(#cardShadow)"/>
-  <text x="42" y="138" fill="#0369A1" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">LEAN 4 KERNEL-VERIFIED</text>
-  <text x="42" y="178" fill="#0C4A6E" font-family="#{FONT_MONO}" font-size="34" font-weight="800">67</text>
+  <text x="42" y="138" fill="#0369A1" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">LEAN 4 KERNEL (A1 + A2)</text>
+  <text x="42" y="178" fill="#0C4A6E" font-family="#{FONT_MONO}" font-size="34" font-weight="800">75</text>
   <text x="100" y="176" fill="#334155" font-family="#{FONT_SANS}" font-size="12.2" font-weight="700">unique theorems</text>
-  <text x="42" y="204" fill="#475569" font-family="#{FONT_MONO}" font-size="10.8" font-weight="700">69 gross (+2 lemmas = 71)</text>
+  <text x="42" y="204" fill="#475569" font-family="#{FONT_MONO}" font-size="10.6" font-weight="700">A1: 67 Beal/NT · A2: 8 Atlas/Book</text>
 
   <rect x="296" y="112" width="254" height="106" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="2.4" filter="url(#cardShadow)"/>
-  <text x="314" y="138" fill="#047857" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">EXACT-ℚ SYMBOLIC CERTS</text>
+  <text x="314" y="138" fill="#047857" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">EXACT-ℚ SYMBOLIC (B)</text>
   <text x="314" y="178" fill="#064E3B" font-family="#{FONT_MONO}" font-size="34" font-weight="800">19</text>
   <text x="372" y="176" fill="#334155" font-family="#{FONT_SANS}" font-size="12.2" font-weight="700">live PWZ &amp; DLMF</text>
   <text x="314" y="204" fill="#047857" font-family="#{FONT_MONO}" font-size="10.8" font-weight="700">Gosper · WZ · PF ODE · Clausen</text>
 
   <rect x="568" y="112" width="256" height="106" rx="12" fill="#0F172A" stroke="#0F172A" stroke-width="2.4" filter="url(#cardShadow)"/>
-  <text x="586" y="138" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">TOTAL MACHINE-VERIFIED</text>
-  <text x="586" y="178" fill="#FFFFFF" font-family="#{FONT_MONO}" font-size="34" font-weight="800">86</text>
-  <text x="644" y="176" fill="#E2E8F0" font-family="#{FONT_SANS}" font-size="12.2" font-weight="700">unique (88 w/ lem.)</text>
-  <text x="586" y="204" fill="#FDE68A" font-family="#{FONT_MONO}" font-size="10.8" font-weight="700">96 total w/ Atlas &amp; Textbook laws</text>
+  <text x="586" y="138" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">MACHINE-VERIFIED (A + B)</text>
+  <text x="586" y="178" fill="#FFFFFF" font-family="#{FONT_MONO}" font-size="34" font-weight="800">94</text>
+  <text x="644" y="176" fill="#E2E8F0" font-family="#{FONT_SANS}" font-size="12.2" font-weight="700">of 94 (100%)</text>
+  <text x="586" y="204" fill="#FDE68A" font-family="#{FONT_MONO}" font-size="10.6" font-weight="700">96 w/ 2 Lean lem. · 0 sorryAx</text>
 
   <rect x="842" y="112" width="254" height="106" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.4" filter="url(#cardShadow)"/>
-  <text x="860" y="138" fill="#C2410C" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">CATALOGS (SEPARATE)</text>
+  <text x="860" y="138" fill="#C2410C" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">CATALOGS D (SEPARATE)</text>
   <text x="860" y="178" fill="#7C2D12" font-family="#{FONT_MONO}" font-size="28" font-weight="800">4,444</text>
   <text x="954" y="176" fill="#334155" font-family="#{FONT_SANS}" font-size="12.2" font-weight="700">Argand clocks</text>
   <text x="860" y="204" fill="#9A3412" font-family="#{FONT_MONO}" font-size="10.8" font-weight="700">+ 65 Gen-8 floors (482T+ checks)</text>
 
   <!-- Breakdown Table Header -->
-  <text x="38" y="236" fill="#0F172A" font-family="#{FONT_SANS}" font-size="12" font-weight="800">REPOSITORY &amp; VERIFICATION SOURCE</text>
+  <text x="38" y="236" fill="#0F172A" font-family="#{FONT_SANS}" font-size="12" font-weight="800">CATEGORY &amp; VERIFICATION SOURCE</text>
   <text x="334" y="236" fill="#0F172A" font-family="#{FONT_SANS}" font-size="12" font-weight="800">UNIQUE DEDUPLICATED COUNT</text>
-  <text x="692" y="236" fill="#0F172A" font-family="#{FONT_SANS}" font-size="12" font-weight="800">EXACT CONTENTS</text>
+  <text x="692" y="236" fill="#0F172A" font-family="#{FONT_SANS}" font-size="12" font-weight="800">EXACT KERNEL / SYMBOLIC CONTENTS</text>
   <line x1="24" y1="241" x2="1096" y2="241" stroke="#0F172A" stroke-width="2.0"/>
   #{c9_svg}
 
   <!-- Bottom Honesty Banner -->
   <rect x="24" y="526" width="1072" height="86" rx="12" fill="#0F172A" filter="url(#cardShadow)"/>
-  <text x="44" y="553" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="14" font-weight="800">Strict Anti-Inflation Accounting Policy (Zero Double-Counting Across All 4 SVH Repositories)</text>
-  <text x="44" y="576" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12.2" font-weight="500">Monograph LaTeX statements (31 theorems + 10 lemmas/propositions/corollaries in Papers 01–11) overlap the 65 Lean 4 proofs</text>
-  <text x="44" y="596" fill="#E2E8F0" font-family="#{FONT_SANS}" font-size="12.2" font-weight="500">and are NOT double-counted; computational &amp; parametric catalogs (4,444 Argand clocks + 65 Gen-8 floors) remain strictly separate.</text>
+  <text x="44" y="553" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="13.8" font-weight="800">Strict Anti-Inflation Policy: A1 (67 Beal/NT) &amp; A2 (8 Atlas/Textbook) Kept Explicitly Separated (0 Double-Counting)</text>
+  <text x="44" y="576" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12.0" font-weight="500">All 8 former prose laws (5 Atlas M.1–S.3 + 3 Textbook) are promoted to Lean 4 (A2, #print axioms verified: 0 sorryAx, std axioms only);</text>
+  <text x="44" y="596" fill="#E2E8F0" font-family="#{FONT_SANS}" font-size="12.0" font-weight="500">LaTeX overlaps (Papers 01–11) are excluded, and Category D catalogs (4,444 Argand clocks + 65 Gen-8 floors) remain strictly separate.</text>
 BODY
 write_svg("fig_09_svh_ecosystem_theorem_census.svg", 1120, 632, "SVH Ecosystem Theorem Census Across All 4 Repositories", fig09_body)
 
@@ -1004,8 +1004,8 @@ fig10_body = <<~BODY
   <rect x="36" y="28" width="372" height="22" rx="11" fill="#F59E0B"/>
   <text x="222" y="43" text-anchor="middle" fill="#0F172A" font-family="#{FONT_SANS}" font-size="10.8" font-weight="800">SVH HYPERGEOMETRIC &amp; MATHLIB4 · ROADMAP TO ℤ</text>
   <text x="424" y="43" fill="#94A3B8" font-family="#{FONT_SANS}" font-size="11.5" font-weight="700">BEAL CONJECTURE &amp; PWZ / DLMF VISUAL ATLAS · 2026 EDITION</text>
-  <text x="36" y="77" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="21.0" font-weight="800">From 67 Unique Lean 4 Theorems &amp; 19 PWZ/DLMF Certs to Full Integer Beal Closure</text>
-  <text x="36" y="100" fill="#CBD5E1" font-family="#{FONT_SANS}" font-size="12.5" font-weight="500">The complete honest 2026 map: 86 machine-verified results today (94 unique total), updated 5-Pillar Mathlib4 status (Pillar 3 PR live), and the 3 doors to ℤ</text>
+  <text x="36" y="77" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="21.0" font-weight="800">From 75 Unique Lean 4 Theorems &amp; 19 PWZ/DLMF Certs to Full Integer Beal Closure</text>
+  <text x="36" y="100" fill="#CBD5E1" font-family="#{FONT_SANS}" font-size="12.2" font-weight="500">Complete 2026 map: 94/94 (100%) machine-verified (A1: 67 Beal/NT + A2: 8 Atlas/Book + B: 19 Exact-ℚ), Pillar 3 PR live, and 3 doors to ℤ</text>
 
   <!-- TOP LAYER: Destination — 3 Final Doors Over Z -->
   <rect x="24" y="128" width="1152" height="148" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.3" filter="url(#cardShadow)"/>
@@ -1051,29 +1051,29 @@ fig10_body = <<~BODY
 
   <!-- Foundation Card 1 -->
   <rect x="42" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
-  <text x="223" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">67 Unique Lean 4 Theorems (69 Gross · 71 w/ Lem.)</text>
-  <text x="56" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Polynomial Beal k[X] CLOSED (ProofF, 0 sorry)</text>
-  <text x="56" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Synthesis PR: ∀ p ≡ 11, 13 (mod 24) &amp; odd-p lock</text>
-  <text x="56" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Exact AM–GM, 2#{sup('12')} parity, A03 (6 → 3) &amp; γ ∈ ℤ</text>
+  <text x="223" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">75 Unique Lean 4 (A1: 67 Beal/NT + A2: 8 Laws)</text>
+  <text x="56" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• A1: 67 Beal/NT (k[X] closed, mod 24 &amp; odd-p PR)</text>
+  <text x="56" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• A2: 5 Atlas (M.1–S.3) + 3 Textbook Laws (Lean 4)</text>
+  <text x="56" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• #print axioms verified: 0 sorryAx, std axioms only</text>
 
   <!-- Foundation Card 2 -->
   <rect x="419" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
-  <text x="600" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">19 / 19 PWZ (A=B) &amp; DLMF Certs + 482T+ Mesh</text>
+  <text x="600" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">B: 19 / 19 PWZ (A=B) &amp; DLMF + 482T+ Mesh</text>
   <text x="433" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Exact-ℚ Gosper, 4 WZ certs &amp; Clausen #{f_pq(2, 1)}#{sup('2')} = #{f_pq(3, 2)}</text>
   <text x="433" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• DLMF §16.2 K = 0.789216 &amp; §16.8 Picard–Fuchs ODE</text>
   <text x="433" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Gen-8 floors #{pow10('38.5')} / #{pow10('40.0')} / #{pow10('54.0')} (strip #{pow10('109.24')})</text>
 
   <!-- Foundation Card 3 -->
   <rect x="796" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
-  <text x="977" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">94 Unique Verified Results · 4,444 Clocks · 4 Repos</text>
-  <text x="810" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• 86 machine-verified + 8 Atlas/Textbook named laws</text>
-  <text x="810" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Stochastic AHM Q#{sup('∗')} + Simpson–DFT (err 2.2 × #{pow10('−16')})</text>
+  <text x="977" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">94 / 94 Machine-Verified · 4,444 Clocks · 4 Repos</text>
+  <text x="810" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• 100% machine-verified (75 Lean 4 + 19 Exact-ℚ)</text>
+  <text x="810" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• Stochastic AHM Q#{sup('∗')} + Simpson–DFT (err 2.2 × #{pow10('−16')})</text>
   <text x="810" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• Foundations → Synthesis Nash: 79.37 → 85.03 (+5.66)</text>
 
   <!-- Bottom Key Takeaway Strip -->
   <rect x="24" y="646" width="1152" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="42" y="669" fill="#0F172A" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">KEY TAKEAWAY:</text>
-  <text x="148" y="669" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.4" font-weight="600">Polynomial Beal over k[X] and 67 unique Lean 4 theorems (86 machine-verified) are live; Synthesis opens Pillar 3, leaving 4 pillars &amp; Doors A–B for ℤ.</text>
+  <text x="148" y="669" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">Polynomial Beal k[X] and 75 Lean 4 theorems (A1: 67 Beal/NT + A2: 8 Laws = 94/94 machine-verified) are live; Synthesis opens Pillar 3 for ℤ.</text>
 BODY
 write_svg("fig_10_five_pillars_and_three_doors_roadmap.svg", 1200, 700, "SVH Five Pillars and Three Final Doors to Integer Beal Closure", fig10_body)
 

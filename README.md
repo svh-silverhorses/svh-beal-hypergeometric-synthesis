@@ -16,12 +16,12 @@ This repository is the **revised, executable unified synthesis** that takes **ev
 ## Start Here — Key Executive Folders, Theorem Census & Synthesis Master Architecture
 
 - [**`ams-submission-dossier/`**](ams-submission-dossier/README.md) — **Collective Consolidated Synthesis Submission & Illustrated Companion Folder** (modeled on `arxiv-papers/12-ams-consolidated-submission/`): combines all 6 revisions, the audited theorem census, the 5-tier Beal status dossier, the updated 5-Pillars & 3-Doors visual ([`fig_10`](figures/fig_10_five_pillars_and_three_doors_roadmap.svg)), a standalone LaTeX manuscript (`Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex`), cover letter, and complete artifact manifest in one unified package.
-- [**`THEOREM_CENSUS.md`**](THEOREM_CENSUS.md) — Complete audited theorem count across all 4 SVH repositories (**`67` unique kernel-verified Lean 4 theorems** / `69` gross, **`19` live exact $\mathbb{Q}$ PWZ/DLMF certificates** = **`86` unique machine-verified results**; **`94` unique** with Comparative Atlas & Textbook laws, plus `4,444` Argand clocks & `65` Gen-8 floors kept strictly separate).
+- [**`THEOREM_CENSUS.md`**](THEOREM_CENSUS.md) — Complete audited theorem count across all 4 SVH repositories (**A1: `67` unique Beal / Number Theory Lean 4 theorems** + **A2: `8` Comparative Atlas & Unified Textbook Lean 4 theorems** = **`75` unique Lean 4 theorems** / `77` gross, `#print axioms` verified with `0 sorryAx`, plus **B: `19` live exact $\mathbb{Q}$ PWZ/DLMF certificates** = **`94 / 94` (`100%` machine-verified)**, keeping Category D `4,444` Argand clocks & `65` Gen-8 floors strictly separate).
 - [**`what-improved/`**](what-improved/README.md) — Executive Foundations → Synthesis transformation ledger (`+5.66` Balanced Nash lift, `10/10` pair sweep, complete changelog, PWZ/DLMF Before-vs.-After reading guide, and [`Foundations_to_Synthesis_Upgrade_Summary.csv`](what-improved/Foundations_to_Synthesis_Upgrade_Summary.csv)).
 - [**`where-the-conjecture-stands/`**](where-the-conjecture-stands/README.md) — 2026 five-tier mathematical honesty dossier on Beal's Conjecture (proved $\mathbb{Z}$ signatures, $k[X]$ closure, GRH preprints, Gen-8 floors up to $10^{54}$ / $10^{109.24}$ landing strip, the four exact remaining walls, and [`beal_conjecture_status_ledger.csv`](where-the-conjecture-stands/beal_conjecture_status_ledger.csv)).
 - [**`GUIDE_Architecture_and_Upgrade_Traceability.md`**](GUIDE_Architecture_and_Upgrade_Traceability.md) — Complete traceability map from every comparative analysis conclusion to its implemented artifact.
 
-### Visual Blueprint: 67 Unique Lean 4 Theorems & 19 PWZ/DLMF Certs → 3 Final Doors to $`\mathbb{Z}`$
+### Visual Blueprint: 75 Unique Lean 4 Theorems (A1: 67 + A2: 8) & 19 PWZ/DLMF Certs → 3 Final Doors to $`\mathbb{Z}`$
 
 ![SVH Unified Synthesis Five Pillars and Three Final Doors to Integer Beal Closure](figures/fig_10_five_pillars_and_three_doors_roadmap.svg)
 
@@ -73,12 +73,14 @@ Zero external Ruby gems or packages are required on macOS or Linux:
 ## Key Verified Data, Folders & Code Files
 
 - [**Collective Consolidated AMS Submission Dossier (`ams-submission-dossier/`)**](ams-submission-dossier/README.md) — Single unified illustrated companion, publication-grade LaTeX manuscript (`Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex`), cover letter, [`fig_10` (Updated 5-Pillars & 3-Doors Blueprint)](figures/fig_10_five_pillars_and_three_doors_roadmap.svg), and master artifact manifest CSV
-- [**Complete Audited SVH Ecosystem Theorem Census (`THEOREM_CENSUS.md`)**](THEOREM_CENSUS.md) — Full count across all 4 repos (`67` unique Lean theorems, `19` exact-Q certs, `94` unique verified results), [`fig_09`](figures/fig_09_svh_ecosystem_theorem_census.svg), and [`SVH_Ecosystem_Theorem_Census.csv`](data/SVH_Ecosystem_Theorem_Census.csv)
+- [**Complete Audited SVH Ecosystem Theorem Census (`THEOREM_CENSUS.md`)**](THEOREM_CENSUS.md) — Full count across all 4 repos (`A1: 67` Beal/NT Lean 4 + `A2: 8` Atlas/Textbook Lean 4 = `75` Lean 4 + `B: 19` exact-Q certs = **`94/94` (`100%` machine-verified)**), [`fig_09`](figures/fig_09_svh_ecosystem_theorem_census.svg), and [`SVH_Ecosystem_Theorem_Census.csv`](data/SVH_Ecosystem_Theorem_Census.csv)
 - [**What Improved Folder (`what-improved/`)**](what-improved/README.md) — Side-by-side Foundations → Synthesis changelog, PWZ/DLMF Before-vs.-After reading guide, [`fig_07`](figures/fig_07_what_improved_ten_pair_matrix.svg), and [`Foundations_to_Synthesis_Upgrade_Summary.csv`](what-improved/Foundations_to_Synthesis_Upgrade_Summary.csv)
 - [**Where Beal's Conjecture Stands Folder (`where-the-conjecture-stands/`)**](where-the-conjecture-stands/README.md) — Five-tier status map, signature-by-signature atlas, four exact remaining walls, [`fig_08`](figures/fig_08_where_beal_conjecture_stands_map.svg), [`fig_10` (Updated 5-Pillars & 3-Doors Blueprint)](figures/fig_10_five_pillars_and_three_doors_roadmap.svg), and [`beal_conjecture_status_ledger.csv`](where-the-conjecture-stands/beal_conjecture_status_ledger.csv)
 - [**Architecture & Foundations → Synthesis Mapping Guide**](GUIDE_Architecture_and_Upgrade_Traceability.md)
 - [**Executable PWZ (*A=B*) + NIST DLMF Ch. 16 Ruby Engine (`19/19` Exact-Q Certificates)**](scripts/svh_pwz_dlmf_engine.rb)
-- [**Mathlib4-Ready Lean 4 Upstream PR Module (Kernel-Verified: Infinite Family mod 24 & Odd-p Lock)**](lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean)
+- [**Mathlib4-Ready Lean 4 Upstream PR Module — Category A1 (`A03_Halberstadt_Symplectic_PR.lean`)**](lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean)
+- [**Comparative Atlas (5) & Unified Textbook (3) Lean 4 Module — Category A2 (`AtlasAndTextbookLaws.lean`)**](lean4/SvhUnified/AtlasAndTextbookLaws.lean)
+- [**Machine-Verified Lean 4 `#print axioms` Audit Log (`AXIOM_AUDIT_LOG.txt` — `12/12` Theorems, `0 sorryAx`)**](lean4/SvhUnified/AXIOM_AUDIT_LOG.txt)
 - [**Verified PWZ / DLMF Symbolic Certificates CSV (`19` rows)**](data/SVH_PWZ_DLMF_Verified_Certificates.csv)
 - [**Verified Foundations vs. External vs. Synthesis Score Ledger CSV (`10` pairs)**](data/SVH_Foundations_vs_Synthesis_Benchmark_Ledger.csv)
 - [**Licensing & 17 U.S.C. § 102(b) Public-Commons Attribution**](LICENSE.md)

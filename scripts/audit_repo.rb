@@ -16,7 +16,7 @@ csv_expectations = [
   ['data/SVH_Ecosystem_Theorem_Census.csv', 12],
   ['what-improved/Foundations_to_Synthesis_Upgrade_Summary.csv', 6],
   ['where-the-conjecture-stands/beal_conjecture_status_ledger.csv', 14],
-  ['ams-submission-dossier/MANIFEST_All_Synthesis_Artifacts.csv', 12]
+  ['ams-submission-dossier/MANIFEST_All_Synthesis_Artifacts.csv', 13]
 ]
 csv_expectations.each do |rel_csv, expected_rows|
   full = File.join(ROOT, rel_csv)
@@ -28,9 +28,15 @@ csv_expectations.each do |rel_csv, expected_rows|
   end
 end
 
-# 2. Verify Zenodo & GitHub citation metadata files exist
-['CITATION.cff', '.zenodo.json'].each do |meta|
-  issues << "Missing root archival file #{meta}" unless File.exist?(File.join(ROOT, meta))
+# 2. Verify Zenodo, GitHub citation metadata, and Lean 4 kernel modules + axiom log exist
+[
+  'CITATION.cff',
+  '.zenodo.json',
+  'lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean',
+  'lean4/SvhUnified/AtlasAndTextbookLaws.lean',
+  'lean4/SvhUnified/AXIOM_AUDIT_LOG.txt'
+].each do |meta|
+  issues << "Missing required verification/archival file #{meta}" unless File.exist?(File.join(ROOT, meta))
 end
 
 # 3. Live execution check of the exact-Rational PWZ/DLMF Ruby engine

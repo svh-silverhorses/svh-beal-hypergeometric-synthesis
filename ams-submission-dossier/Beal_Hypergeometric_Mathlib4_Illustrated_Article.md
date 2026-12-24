@@ -3,7 +3,7 @@
 > **Navigation:** [← AMS Submission Dossier Home](README.md) &nbsp;|&nbsp; [Cover Note](AMS_MCOM_Cover_Letter_Hypergeometric_Mathlib4_Edition.md) &nbsp;|&nbsp; [LaTeX Manuscript (`Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex`)](Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex) &nbsp;|&nbsp; [Repository Home](../README.md)
 
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
-**Collective Companion Package:** Consolidating Revisions `01`–`06`, [`THEOREM_CENSUS.md`](../THEOREM_CENSUS.md), [`what-improved/`](../what-improved/README.md), [`where-the-conjecture-stands/`](../where-the-conjecture-stands/README.md), [`A03_Halberstadt_Symplectic_PR.lean`](../lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean), and [`svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) into a single continuous illustrated monograph.
+**Collective Companion Package:** Consolidating Revisions `01`–`06`, [`THEOREM_CENSUS.md`](../THEOREM_CENSUS.md), [`what-improved/`](../what-improved/README.md), [`where-the-conjecture-stands/`](../where-the-conjecture-stands/README.md), [`A03_Halberstadt_Symplectic_PR.lean`](../lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean), [`AtlasAndTextbookLaws.lean`](../lean4/SvhUnified/AtlasAndTextbookLaws.lean), [`AXIOM_AUDIT_LOG.txt`](../lean4/SvhUnified/AXIOM_AUDIT_LOG.txt), and [`svh_pwz_dlmf_engine.rb`](../scripts/svh_pwz_dlmf_engine.rb) into a single continuous illustrated monograph.
 
 ---
 
@@ -13,12 +13,14 @@ SVH Unified Hypergeometric & Mathlib4 Synthesis translates every continuous-impr
 
 ![SVH Unified Hypergeometric & Mathlib4 Synthesis Architecture Blueprint](../figures/fig_00_unified_synthesis_architecture_blueprint.svg)
 
-Across all four SVH GitHub repositories, enforcing strict anti-double-counting (deduplicating upstream PR lifts, excluding overlapping LaTeX monograph restatements, and keeping parametric/computational catalogs separate):
+Across all four SVH GitHub repositories, enforcing strict anti-double-counting (keeping Beal/NT and Atlas/Textbook Lean 4 modules explicitly separated, deduplicating upstream PR lifts, excluding overlapping LaTeX monograph restatements, and keeping parametric/computational catalogs separate):
 
-- **Kernel-Verified Lean 4 Formal Theorems:** **`67` unique theorems** (`69` gross, `+ 2` helper lemmas = `71` declarations; `0` errors, `0` warnings, `0` `sorry`).
-- **Exact $\mathbb{Q}$ Symbolic & Analytic Certificates (Synthesis):** **`19` live certificates** (`4` Gosper, `4` WZ 1-line certs, `5` NIST DLMF Ch. 16 analytic theorems, `4` Proof-Collision ceilings, `2` AHM/DFT certificates).
-- **Total Machine-Verified Results:** **`86` unique** (`88` incl. lemmas); **`94` unique total** (`96` incl. lemmas) with Comparative Atlas (`5`) and Unified Textbook (`3`) named laws.
-- **Strictly Separate Computational Catalogs:** `4,444` verified rational Argand clocks + `65` Gen-8 ARM64 NEON signature floors (`482T+` coprime checks, `0` hits).
+- **A1 — Beal / Number Theory Lean 4 Formal Theorems:** **`67` unique theorems** (`69` gross, `+ 2` helper lemmas = `71` declarations; `0` errors, `0` warnings, `0 sorryAx`).
+- **A2 — Comparative Atlas (`5`) & Unified Textbook (`3`) Lean 4 Formal Theorems:** **`8` unique theorems** in [`AtlasAndTextbookLaws.lean`](../lean4/SvhUnified/AtlasAndTextbookLaws.lean) (`M.1`–`S.3` + `3` Textbook structural laws; `#print axioms` verified in [`AXIOM_AUDIT_LOG.txt`](../lean4/SvhUnified/AXIOM_AUDIT_LOG.txt) with `0 sorryAx` and standard axioms only — with `S.1` and `S.2` depending on zero axioms).
+- **Subtotal A — Total Lean 4 Formal Theorems (A1 + A2):** **`75` unique theorems** (`77` gross; `77` unique / `79` gross incl. `2` helper lemmas).
+- **B — Exact $\mathbb{Q}$ Symbolic & Analytic Certificates (Synthesis):** **`19` live certificates** (`4` Gosper, `4` WZ 1-line certs, `5` NIST DLMF Ch. 16 analytic theorems, `4` Proof-Collision ceilings, `2` AHM/DFT certificates).
+- **Grand Total Machine-Verified Results (A + B):** **`94 / 94` (`100%` machine-verified)** (`96` incl. `2` Lean helper lemmas; zero prose-only laws remaining).
+- **D — Strictly Separate Computational Catalogs:** `4,444` verified rational Argand clocks + `65` Gen-8 ARM64 NEON signature floors (`482T+` coprime checks, `0` hits).
 
 ![SVH Ecosystem Theorem Census Across All 4 Repositories](../figures/fig_09_svh_ecosystem_theorem_census.svg)
 

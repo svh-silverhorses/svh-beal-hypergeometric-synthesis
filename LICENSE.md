@@ -13,7 +13,7 @@ Under 17 U.S.C. § 102(b), pure mathematical theorems, algorithms, differential 
 
 ## 2. Executable Ruby, Lean 4 Source Code & CSV Datasets (MIT License)
 
-All Ruby source code (`scripts/svh_pwz_dlmf_engine.rb`, `scripts/build_synthesis_atlas.rb`, `scripts/audit_repo.rb`), Lean 4 formalization source (`lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean`), and CSV datasets (`data/*.csv`) are released under the **MIT License**:
+All Ruby source code (`scripts/svh_pwz_dlmf_engine.rb`, `scripts/build_synthesis_atlas.rb`, `scripts/audit_repo.rb`), Lean 4 formalization sources (`lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean`, `lean4/SvhUnified/AtlasAndTextbookLaws.lean`), and CSV datasets (`data/*.csv`) are released under the **MIT License**:
 
 Copyright (c) 2026 Jonathan Pyles (SVH — Silver Horses)
 
