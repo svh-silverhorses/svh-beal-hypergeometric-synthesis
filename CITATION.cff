@@ -7,7 +7,7 @@ authors:
     given-names: Jonathan
     affiliation: "Independent Researcher, SVH — Silver Horses"
 version: "2026.12.23.1"
-doi: "10.5281/zenodo.25586220"
+doi: "10.5281/zenodo.25588205"
 date-released: "2026-12-23"
 license: MIT
 repository-code: "https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis"

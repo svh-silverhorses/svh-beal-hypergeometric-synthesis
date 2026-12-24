@@ -1,13 +1,13 @@
 # SVH Unified Hypergeometric & Mathlib4 Synthesis — PWZ (*A=B*), NIST DLMF Ch. 16 & Continuous-Improvement Implementation
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25586220.svg)](https://doi.org/10.5281/zenodo.25586220)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25588205.svg)](https://doi.org/10.5281/zenodo.25588205)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 
 **SVH ✧ Silver Horses — ⚜ The Philosophers**  
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
 **Built Directly From:** [`svh-theorem-comparison-parsability-practicality-atlas`](https://github.com/svh-silverhorses/svh-theorem-comparison-parsability-practicality-atlas) (Comparative Audit of [`svh-beal-conjecture`](https://github.com/svh-silverhorses/svh-beal-conjecture) & [`svh-fractions-to-complexplane-step-by-step-unified-textbook`](https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook))  
-**Permanent Zenodo DOIs:** Synthesis [`10.5281/zenodo.25586220`](https://doi.org/10.5281/zenodo.25586220) &nbsp;|&nbsp; Foundations [`10.5281/zenodo.25140123`](https://doi.org/10.5281/zenodo.25140123) &nbsp;|&nbsp; Comparative Atlas [`10.5281/zenodo.25586298`](https://doi.org/10.5281/zenodo.25586298) &nbsp;|&nbsp; Unified Textbook [`10.5281/zenodo.25586302`](https://doi.org/10.5281/zenodo.25586302)  
-**Cryptographic Priority Timestamp:** [`OFFICIAL_TIMESTAMP.txt`](OFFICIAL_TIMESTAMP.txt) ([JSON](OFFICIAL_TIMESTAMP.json)) & DigiCert RFC 3161 TSA token (`OFFICIAL_TIMESTAMP.tsr`, `Dec 24 02:23:11 2026 GMT`, Serial `0xDFD1E1E8A79C1EAE32618D56A047823D`)
+**Permanent Zenodo DOIs:** Synthesis [`10.5281/zenodo.25588205`](https://doi.org/10.5281/zenodo.25588205) *(v2026.12.23.1; v2026.12.23 [`25586220`](https://doi.org/10.5281/zenodo.25586220))* &nbsp;|&nbsp; Foundations [`10.5281/zenodo.25140123`](https://doi.org/10.5281/zenodo.25140123) &nbsp;|&nbsp; Comparative Atlas [`10.5281/zenodo.25586298`](https://doi.org/10.5281/zenodo.25586298) &nbsp;|&nbsp; Unified Textbook [`10.5281/zenodo.25586302`](https://doi.org/10.5281/zenodo.25586302)  
+**Cryptographic Priority Timestamp:** [`OFFICIAL_TIMESTAMP.txt`](OFFICIAL_TIMESTAMP.txt) ([JSON](OFFICIAL_TIMESTAMP.json)) & DigiCert RFC 3161 TSA token (`OFFICIAL_TIMESTAMP.tsr`, `Dec 24 04:10:28 2026 GMT`, Serial `0xD2147B2C5B2B583CCE2E6D57B9EE0798`)
 
 This repository is the **revised, executable unified synthesis** that takes **every single continuous-improvement conclusion from Analyses 01 through 06** of the comparative atlas and **actually implements it in working code, formal Lean 4 proofs, verified CSV certificates, and high-contrast editorial graphics** — headlined by a deep, exact-rational integration of **Petkovšek–Wilf–Zeilberger (*A=B*)** and **NIST DLMF Chapter 16** directly into the SVH hypergeometric and Argand-clock framework.
 
