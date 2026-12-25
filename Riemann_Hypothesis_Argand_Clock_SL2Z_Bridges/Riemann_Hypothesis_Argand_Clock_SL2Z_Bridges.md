@@ -113,7 +113,7 @@ By Pólya (1927), RH holds iff all Jensen polynomials $J^{d,n}(X)$ of $\xi(s)$ a
 
 ### First 10 Nontrivial Riemann Zeros on the Unit Argand Clock Rim $|g(\rho)| = 1$
 
-| Cert ID | Nontrivial Zero $`\rho_k`$ | Rim Angle $`\theta_k`$ | Argand Radius $`|g(\rho_k)|`$ | Euler–Maclaurin $`|\zeta(\rho_k)|`$ |
+| Cert ID | Nontrivial Zero $`\rho_k`$ | Rim Angle $`\theta_k`$ | Argand Radius $`\lvert g(\rho_k)\rvert`$ | Euler–Maclaurin $`\lvert\zeta(\rho_k)\rvert`$ |
 | :--- | :---: | :---: | :---: | :---: |
 | `RH-CLK-01` | $\frac{1}{2} + 14.134725i$ | `4.052°` | `1.000000000000000` | `6.83e-15` |
 | `RH-CLK-02` | $\frac{1}{2} + 21.022040i$ | `2.725°` | `1.000000000000000` | `1.18e-14` |

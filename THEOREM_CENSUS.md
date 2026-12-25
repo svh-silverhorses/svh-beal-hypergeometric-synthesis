@@ -81,7 +81,7 @@ All four algebraic and geometric bridge theorems from our Riemann Hypothesis art
 
 | Bridge | Lean 4 Theorem Identifier | `#print axioms` Result | Core Mathematical Result Certified |
 | :---: | :--- | :--- | :--- |
-| **RH 1A** | `argand_clock_critical_line_iff` | `[propext, Classical.choice, Quot.sound]` | Exact Möbius clock equivalence $|g(s)|^2 = 1 + (1 - 2\thinspace\mathrm{Re}(s))/|s|^2$, hence $|(s - 1)/s| = 1 \iff \mathrm{Re}(s) = \frac{1}{2}$ |
+| **RH 1A** | `argand_clock_critical_line_iff` | `[propext, Classical.choice, Quot.sound]` | Exact Möbius clock equivalence $\lvert g(s)\rvert^2 = 1 + (1 - 2\thinspace\mathrm{Re}(s))/\lvert s\rvert^2$, hence $\lvert (s - 1)/s\rvert = 1 \iff \mathrm{Re}(s) = \frac{1}{2}$ |
 | **RH 1B** | `li_mobius_sl2z_eisenstein_planck_factorization` | `[propext, Classical.choice, Quot.sound]` | Exact $`\mathrm{SL}_2(\mathbb{Z})`$ factorization $`M_g = S \cdot M_\mu`$, order-3 Eisenstein polynomial $`M_g^2 - M_g + I = 0`$, and circle inversion $g(1 - s)\cdot g(s) = 1$ |
 | **RH 1C** | `off_line_zero_eoq_joukowsky_growth` | `[propext, Classical.choice, Quot.sound]` | EOQ Joukowsky radial gap $J(r) = (r + r^{-1})/2 \ge 1$ (`= 1 iff r = 1`) and unbounded off-line divergence $r^n + r^{-n} \to \infty$ |
 | **RH 4** | `cardano_depressed_cubic_jensen_shift` | `[propext, Classical.choice, Quot.sound]` | Exact Cardano shift $`Y = X + a_2/a_3`$ on degree-3 Jensen cubics and hyperbolic discriminant square $`-4p^3 - 27q^2 = ((y_1-y_2)(y_2-y_3)(y_3-y_1))^2 \ge 0`$ |
@@ -107,5 +107,5 @@ Every certificate below executes from scratch in under `0.2 s` via `/usr/bin/rub
 ## 4. Paper & Monograph Reference Cross-Check (Not Double-Counted)
 
 For completeness, across the four repositories' prose manuscripts:
-- **Repo 1 LaTeX Monographs (`Papers 01–11`):** `31` `\begin{theorem}`, `5` `\begin{lemma}`, `4` `\begin{proposition}`, `1` `\begin{corollary}` (`41` statement blocks; distilled into `6` consolidated headline theorems `2.1, 3.1, 3.2, 4.1, 5.1, 5.2` in Paper 12's AMS submission). Because these formalize the same mathematical core as the `65` Foundations Lean 4 theorems, they are **excluded** from the deduplicated `100`/`102` total above.
+- **Repo 1 LaTeX Monographs (`Papers 01–11`):** `31` `\begin{theorem}`, `5` `\begin{lemma}`, `4` `\begin{proposition}`, `1` `\begin{corollary}` (`41` statement blocks; distilled into `6` consolidated headline theorems `2.1, 3.1, 3.2, 4.1, 5.1, 5.2` in Paper 12's AMS submission). Because these formalize the same mathematical core as the `65` Foundations Lean 4 theorems, they are **excluded** from the deduplicated `104`/`106` total above.
 - **Repo 4 Synthesis Prose Theorems (`Ch. 03` & `Ch. 04`) & Companion Bridge Numerical Certificates (`10` rows):** The `4` named NIST DLMF unification theorems (`Theorem 4.1`–`Theorem 4.4`), the `Trigger Theorem` (`Ch. 03`), and the `10` numerical bridge certificates (`SVH_Classical_to_Frontier_Bridge_Certificates.csv`) directly back Categories A3 and B above and therefore are **not** counted a second time.

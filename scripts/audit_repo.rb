@@ -315,11 +315,24 @@ md_files.each do |path|
       end
     end
 
-    # Rule 19: Forbid raw \{ or \} in standard $...$ inside GFM table rows
+    # Rule 19 & Rule 23: GFM table row hygiene (forbid raw \{ / \} and unescaped | inside math/code in table rows)
     if stripped.start_with?('|')
       line_no_code.scan(/(?<!\$)\$([^$\n]+?)\$(?!\$)/) do |m|
         if m[0].include?('\{') || m[0].include?('\}')
           issues << "#{rel}:#{ln}: raw \\{ or \\} in standard $...$ inside table row (use $`\\lbrace ... \\rbrace`$)"
+        end
+        if m[0].match?(/(?<!\\)\|/)
+          issues << "#{rel}:#{ln}: unescaped | inside math in GFM table row (use \\lvert ... \\rvert): #{m[0]}"
+        end
+      end
+      bt_math_spans.each do |expr|
+        if expr.match?(/(?<!\\)\|/)
+          issues << "#{rel}:#{ln}: unescaped | inside $`...`$ math in GFM table row (use \\lvert ... \\rvert): #{expr}"
+        end
+      end
+      line_no_images.scan(/`([^`]+)`/) do |m|
+        if m[0].match?(/(?<!\\)\|/)
+          issues << "#{rel}:#{ln}: unescaped | inside backtick code span in GFM table row (splits GFM column): #{m[0]}"
         end
       end
     end
@@ -344,7 +357,7 @@ end
 end
 
 if issues.empty?
-  puts "AUDIT PASSED (22/22 RULES): 0 issues across #{md_files.length} Markdown files, #{svg_files.length} typeset bold SVGs, #{csv_expectations.length} CSVs, CITATION.cff/.zenodo.json, and 19/19 live PWZ/DLMF certificates."
+  puts "AUDIT PASSED (23/23 RULES): 0 issues across #{md_files.length} Markdown files, #{svg_files.length} typeset bold SVGs, #{csv_expectations.length} CSVs, CITATION.cff/.zenodo.json, and 19/19 live PWZ/DLMF certificates."
   exit 0
 else
   warn "AUDIT FAILED (#{issues.length} issues):"

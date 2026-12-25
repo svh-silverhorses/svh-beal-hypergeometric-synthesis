@@ -1,6 +1,6 @@
 {
   "document_type": "SVH Official Cryptographic Priority Timestamp Certificate (Hypergeometric & Mathlib4 Edition — 104/104 Census & Riemann Hypothesis Argand-Clock Bridges)",
-  "generated_utc": "2026-12-25T13:32:38Z",
+  "generated_utc": "2026-12-25T13:39:37Z",
   "author": "Jonathan Pyles (SVH - Silver Horses)",
   "permanent_zenodo_doi": "10.5281/zenodo.25588205",
   "zenodo_url": "https://doi.org/10.5281/zenodo.25588205",
@@ -13,7 +13,7 @@
   "lean4_modules_verified": "22/22 Synthesis theorems (4 A03 Pillar 3 PR + 8 Atlas & Textbook + 6 Classical-to-Frontier Bridges + 4 RH Argand-Clock Bridges; 0 errors, 0 warnings, 0 sorryAx, #print axioms verified)",
   "pwz_dlmf_and_bridges_verified": "19/19 exact-Q PWZ/DLMF + 10/10 combined + 46/46 per-proof + 31/31 RH bridge certs PASS",
   "ecosystem_census": "A1: 67 unique Beal/NT Lean 4 + A2: 8 Atlas/Textbook Lean 4 + A3: 6 Bridges Lean 4 + A4: 4 RH Bridges Lean 4 = 85 unique Lean 4 + B: 19 exact-Q certs = 104/104 (100% machine-verified; 4,444 Argand clocks + 65 Gen-8 floors separate)",
-  "master_sha256_digest": "97dba28cf08a95fdc7274bf4fea938d91a67e45a31408aee384f4e8ec23b6818",
+  "master_sha256_digest": "4f2d6ccccde6d3194838132a54adb257c62d1c9859f423559e59c01c6ed24ef9",
   "core_code_and_metadata_sha256": {
     "lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean": "64201cf4a96e0cbb18ca1dcbfafc3d933f9525aa8685a0223bb4de3e185ad0a6",
     "lean4/SvhUnified/AtlasAndTextbookLaws.lean": "043c30428e6c513871b8a7313f5efbc4ea4dea8d4f17774f752cdb173ce11e68",
@@ -22,7 +22,7 @@
     "lean4/SvhUnified/AXIOM_AUDIT_LOG.txt": "3c0647f6e724f9148840743f3e28756588381abfcc52db1f290aa2b31e200524",
     "scripts/svh_pwz_dlmf_engine.rb": "2bca9d469934671d50706634acefbf672ffdf71c2e60372b4ddcba7d496dc141",
     "scripts/build_synthesis_atlas.rb": "0c95187154433f150729fd181837a48b595fbac64ad995fa78d250881d33b1f8",
-    "scripts/audit_repo.rb": "9737bf044e75810a8fd9c5909cdcbf0a65c01b7183fcd70564384bb9655c2fed",
+    "scripts/audit_repo.rb": "46d19da0d803404d6645ceccdecdf508096561041318d5ef02dd8b33ee28efdf",
     "CITATION.cff": "f318f4c995b7367007285ff9b8cf9c4db878231df12fbae969e4ecb5c65b3c23",
     ".zenodo.json": "2d2e94eae4342c568302f4d00e32275ab69f09d47af8c9c73235d9b9cb65de57"
   },
@@ -38,7 +38,7 @@
   },
   "chapters_and_dossier_sha256": {
     "GUIDE_Architecture_and_Upgrade_Traceability.md": "ad2df9aa13bc91535d2b96aa6ff3bb02c4e78fbd95417b0cfc99fe7513292fd9",
-    "THEOREM_CENSUS.md": "dafa5af037dd5f87637d848626e097e512d07707f0242f7ccdabc3259ebc9e5b",
+    "THEOREM_CENSUS.md": "e9cbe50bdf7996e2819364e57bafeabfd6548a6efc3c594ea04569d7589512da",
     "chapters/01_Mathlib4_Symplectic_PR_and_Dual_Wronskian.md": "fde07aabd071a8e9f33b1e3d4d2ac8483348ff64fac5dc16c4fb6819596c47d5",
     "chapters/02_Non_GRH_3_4_13_Pipeline_BDMTV_and_A03.md": "a40a25f5f9208575ca7da5494c5d07ddec5a08b68c485ebc80e00d0c232452e7",
     "chapters/03_Proof_Collision_Landing_Strip_vs_Pasten_ABC.md": "ccca57fd00642c186b1d0bc3146302c54df0bdc87acb8176d50f7f9973178018",
@@ -92,11 +92,11 @@
     "17-USC-102b-Laws-to-Diophantine-Frontiers/05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/figures/fig_05_simpson_h1_zeta4_and_eisenstein_l1.svg": "6e287a20130324b0394c30f8b19c34042b70ee0dd69e90b2a63c0562f3dc3eb7"
   },
   "rh_argand_clock_bridges_paper_sha256": {
-    "Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/README.md": "8873c4c6ed50f60602497d1f531466d632387c63fcc010cb91a4e619faa2665a",
-    "Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.pdf": "3addfecca8672d131fc765564b517fc8b50bf0e41aa21c153a2d097cb0d82f15",
+    "Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/README.md": "9ddec0f5ae2e1d757b0e051e172940fc3e527e741b8febaf8289df27057445e9",
+    "Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.pdf": "36474c3a587e54e7e61f8d9b82c04105cd173ca9a6eef4178da57d96d8da16b8",
     "Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.tex": "08221f11231134e103b06185d0d1a481c7005e71a29964a0195afa60306987e8",
-    "Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.md": "0ced5ab7cce1bf5d995126106b6de5dabbde24e25a51e0e6bdae07428d3f05bf",
-    "Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/SVH_Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges_Source.tar.gz": "28065d418133d7f6cf2f02abc2dffd7c81e4508884443fbf8f9159f22c6338f7",
+    "Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.md": "2cfc19d4236ed6d23f38dae498678ae789f89b8791b71ea0367bc6c393cedf4e",
+    "Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/SVH_Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges_Source.tar.gz": "0f2992885c5cc8d608e63a5e8a03d21c460baaa954ef0da5ba1ca4b18cd2dd59",
     "Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/verify_rh_argand_clock_bridges.rb": "0a9ccb327cfeb3875a361f3760fd8c7d60913c6c206ab4f9029cdbe31f70e3b0",
     "Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/figures/fig_rh_01_argand_clock_critical_line_and_eisenstein_sl2z.svg": "c3b697aea52fd885bce03e8951f7f4d97e5eb778c5c1330acab83d7b0723fe67",
     "Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/figures/fig_rh_02_mertens_simpson_cardano_jensen_and_three_walls.svg": "75dc925e608910d890641b7dd4228fcd4fb3b6ddf488b176b4845f1e34f1a0d9"
