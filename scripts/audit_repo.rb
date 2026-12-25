@@ -9,11 +9,11 @@ require 'open3'
 ROOT = File.expand_path('..', __dir__)
 issues = []
 
-# 1. Verify all 12 required CSV files and exact row counts (7 core/combined + 5 per-proof standalone)
+# 1. Verify all 13 required CSV files and exact row counts (7 core/combined + 5 per-proof standalone + 1 RH bridges)
 csv_expectations = [
   ['data/SVH_PWZ_DLMF_Verified_Certificates.csv', 19],
   ['data/SVH_Foundations_vs_Synthesis_Benchmark_Ledger.csv', 10],
-  ['data/SVH_Ecosystem_Theorem_Census.csv', 13],
+  ['data/SVH_Ecosystem_Theorem_Census.csv', 14],
   ['what-improved/Foundations_to_Synthesis_Upgrade_Summary.csv', 6],
   ['where-the-conjecture-stands/beal_conjecture_status_ledger.csv', 14],
   ['ams-submission-dossier/MANIFEST_All_Synthesis_Artifacts.csv', 13],
@@ -22,7 +22,8 @@ csv_expectations = [
   ['17-USC-102b-Laws-to-Diophantine-Frontiers/02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/SVH_Proof02_EOQ_Newsvendor_Frey_j_Certificates.csv', 9],
   ['17-USC-102b-Laws-to-Diophantine-Frontiers/03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/SVH_Proof03_SL2Z_Newsvendor_Planck_Certificates.csv', 9],
   ['17-USC-102b-Laws-to-Diophantine-Frontiers/04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/SVH_Proof04_Cardano_3F2_and_Vieta_Clock_Certificates.csv', 14],
-  ['17-USC-102b-Laws-to-Diophantine-Frontiers/05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/SVH_Proof05_Simpson_Zeta4_and_Eisenstein_Certificates.csv', 10]
+  ['17-USC-102b-Laws-to-Diophantine-Frontiers/05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/SVH_Proof05_Simpson_Zeta4_and_Eisenstein_Certificates.csv', 10],
+  ['Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/SVH_RH_Argand_Clock_SL2Z_Certificates.csv', 31]
 ]
 csv_expectations.each do |rel_csv, expected_rows|
   full = File.join(ROOT, rel_csv)
@@ -48,7 +49,11 @@ standalone_tex_files = [
   'lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean',
   'lean4/SvhUnified/AtlasAndTextbookLaws.lean',
   'lean4/SvhUnified/ClassicalToFrontierBridges.lean',
+  'lean4/SvhUnified/RiemannHypothesisClockBridges.lean',
   'lean4/SvhUnified/AXIOM_AUDIT_LOG.txt',
+  'Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.pdf',
+  'Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.tex',
+  'Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/SVH_Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges_Source.tar.gz',
   '17-USC-102b-Laws-to-Diophantine-Frontiers/Classical_Laws_to_Beal_and_Zeta_Bridges.pdf',
   '17-USC-102b-Laws-to-Diophantine-Frontiers/Classical_Laws_to_Beal_and_Zeta_Bridges.tex',
   '17-USC-102b-Laws-to-Diophantine-Frontiers/SVH_Classical_Laws_to_Beal_and_Zeta_Bridges_Source.tar.gz',
@@ -87,13 +92,24 @@ else
   issues << 'Missing 17-USC-102b-Laws-to-Diophantine-Frontiers/verify_classical_frontier_bridges.rb'
 end
 
-# 4. Validate all 18 SVG figures (11 core + 2 combined + 5 dedicated standalone proof SVGs: REXML + zero '!' + Rule 20 ASCII math + Rule 22 stale names)
+rh_path = File.join(ROOT, 'Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges', 'verify_rh_argand_clock_bridges.rb')
+if File.exist?(rh_path)
+  out, err, status = Open3.capture3('/usr/bin/ruby', '-EUTF-8', rh_path)
+  unless status.success? && out.include?('RH BRIDGE VERIFIER PASSED: 31/31 CERTIFICATES & 2 BOLD SVGS VERIFIED')
+    issues << "RH Bridges verifier failed (exit=#{status.exitstatus}): #{err.strip}"
+  end
+else
+  issues << 'Missing Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/verify_rh_argand_clock_bridges.rb'
+end
+
+# 4. Validate all 20 SVG figures (11 core + 2 combined + 5 dedicated standalone + 2 RH bridges: REXML + zero '!' + Rule 20 ASCII math + Rule 22 stale names)
 svg_files = (
   Dir.glob(File.join(ROOT, 'figures', '*.svg')) +
   Dir.glob(File.join(ROOT, '17-USC-102b-Laws-to-Diophantine-Frontiers', 'figures', '*.svg')) +
-  Dir.glob(File.join(ROOT, '17-USC-102b-Laws-to-Diophantine-Frontiers', '*', 'figures', '*.svg'))
+  Dir.glob(File.join(ROOT, '17-USC-102b-Laws-to-Diophantine-Frontiers', '*', 'figures', '*.svg')) +
+  Dir.glob(File.join(ROOT, 'Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges', 'figures', '*.svg'))
 ).sort
-issues << "Expected 18 SVG files, got #{svg_files.length}" unless svg_files.length == 18
+issues << "Expected 20 SVG files, got #{svg_files.length}" unless svg_files.length == 20
 
 ASCII_MATH_BANNED = [
   /theta\^|theta\+/i,
@@ -153,7 +169,7 @@ svg_files.each do |svg|
   end
 end
 
-# 5. Audit all 26 Markdown files across 22 strict GitHub MathJax + SVH style + naming rules
+# 5. Audit all 28 Markdown files across 22 strict GitHub MathJax + SVH style + naming rules
 md_files = (
   Dir.glob(File.join(ROOT, '*.md')) +
   Dir.glob(File.join(ROOT, 'chapters', '*.md')) +
@@ -161,9 +177,10 @@ md_files = (
   Dir.glob(File.join(ROOT, 'where-the-conjecture-stands', '*.md')) +
   Dir.glob(File.join(ROOT, 'ams-submission-dossier', '*.md')) +
   Dir.glob(File.join(ROOT, '17-USC-102b-Laws-to-Diophantine-Frontiers', '*.md')) +
-  Dir.glob(File.join(ROOT, '17-USC-102b-Laws-to-Diophantine-Frontiers', '*', '*.md'))
+  Dir.glob(File.join(ROOT, '17-USC-102b-Laws-to-Diophantine-Frontiers', '*', '*.md')) +
+  Dir.glob(File.join(ROOT, 'Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges', '*.md'))
 ).sort
-issues << "Expected 26 Markdown files, got #{md_files.length}" unless md_files.length == 26
+issues << "Expected 28 Markdown files, got #{md_files.length}" unless md_files.length == 28
 
 md_files.each do |path|
   rel = path.sub("#{ROOT}/", '')
@@ -309,10 +326,11 @@ md_files.each do |path|
   end
 end
 
-# 6. Rule 22 check on all 12 CSVs + all 7 TeX files
+# 6. Rule 22 check on all 13 CSVs + all 8 TeX files
 (csv_expectations.map(&:first) + [
   'ams-submission-dossier/Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex',
-  '17-USC-102b-Laws-to-Diophantine-Frontiers/Classical_Laws_to_Beal_and_Zeta_Bridges.tex'
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/Classical_Laws_to_Beal_and_Zeta_Bridges.tex',
+  'Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.tex'
 ] + standalone_tex_files).each do |rel|
   full = File.join(ROOT, rel)
   next unless File.file?(full)

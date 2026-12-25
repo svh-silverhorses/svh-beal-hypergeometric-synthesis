@@ -1,40 +1,42 @@
 ================================================================================
 SVH UNIFIED HYPERGEOMETRIC & MATHLIB4 SYNTHESIS — OFFICIAL CRYPTOGRAPHIC TIMESTAMP
 ================================================================================
-UTC Timestamp           : 2026-12-25T13:06:28Z
+UTC Timestamp           : 2026-12-25T13:32:38Z
 Author / Affiliation    : Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
 Permanent Zenodo DOI    : 10.5281/zenodo.25588205 (https://doi.org/10.5281/zenodo.25588205)
 Continues Zenodo DOI    : 10.5281/zenodo.25140123 (https://doi.org/10.5281/zenodo.25140123)
 Companion Zenodo DOIs   : Textbook 10.5281/zenodo.25589062 | Atlas 10.5281/zenodo.25589549
 GitHub Repository       : https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis
-Lean 4 Modules (A1-A3)  : 18/18 Synthesis theorems verified (0 errors, 0 warnings, 0 sorryAx; #print axioms logged)
-PWZ / DLMF + Bridges    : 19/19 exact-Q PWZ/DLMF certs + 10/10 combined + 46/46 per-proof bridge certs PASS
-Ecosystem Census        : A1: 67 Beal/NT + A2: 8 Atlas/Book + A3: 6 Bridges = 81 unique Lean 4 + B: 19 exact-Q = 100/100 (100% machine-verified)
-Master SHA-256 Root     : 71f746d9550e1ac09f8ed0d3865e9b72392e7c8b61f8cce60d9398a043bd7f82
+Lean 4 Modules (A1-A4)  : 22/22 Synthesis theorems verified (0 errors, 0 warnings, 0 sorryAx; #print axioms logged)
+PWZ / DLMF + Bridges    : 19/19 exact-Q PWZ/DLMF + 10/10 combined + 46/46 per-proof + 31/31 RH bridge certs PASS
+Ecosystem Census        : A1: 67 Beal/NT + A2: 8 Atlas/Book + A3: 6 Bridges + A4: 4 RH Bridges = 85 unique Lean 4 + B: 19 exact-Q = 104/104 (100% machine-verified)
+Master SHA-256 Root     : 97dba28cf08a95fdc7274bf4fea938d91a67e45a31408aee384f4e8ec23b6818
 
 --- LEAN 4 MODULES, EXECUTABLE ENGINES & CITATION METADATA (SHA-256) ---
   64201cf4a96e0cbb18ca1dcbfafc3d933f9525aa8685a0223bb4de3e185ad0a6  lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean
   043c30428e6c513871b8a7313f5efbc4ea4dea8d4f17774f752cdb173ce11e68  lean4/SvhUnified/AtlasAndTextbookLaws.lean
   78ec16c3edd41b08fa303e74895ff5a0cca38662dd5d9aa68037bf6c4a0d204f  lean4/SvhUnified/ClassicalToFrontierBridges.lean
-  057d1f3d78cc823dd5481557eb92b99142cf004cd19e7540c2f6f626cb6eeef3  lean4/SvhUnified/AXIOM_AUDIT_LOG.txt
+  0b69c858f16abccf8266746cd68f6f3d51d78793c1a2fd6f98a5c87fbf7f8f97  lean4/SvhUnified/RiemannHypothesisClockBridges.lean
+  3c0647f6e724f9148840743f3e28756588381abfcc52db1f290aa2b31e200524  lean4/SvhUnified/AXIOM_AUDIT_LOG.txt
   2bca9d469934671d50706634acefbf672ffdf71c2e60372b4ddcba7d496dc141  scripts/svh_pwz_dlmf_engine.rb
   0c95187154433f150729fd181837a48b595fbac64ad995fa78d250881d33b1f8  scripts/build_synthesis_atlas.rb
-  1940b1db728ee242d0e7cf5615081d2e2c477973fd837893cb68aa0f7b7ef1a3  scripts/audit_repo.rb
+  9737bf044e75810a8fd9c5909cdcbf0a65c01b7183fcd70564384bb9655c2fed  scripts/audit_repo.rb
   f318f4c995b7367007285ff9b8cf9c4db878231df12fbae969e4ecb5c65b3c23  CITATION.cff
   2d2e94eae4342c568302f4d00e32275ab69f09d47af8c9c73235d9b9cb65de57  .zenodo.json
 
 --- VERIFIED CSV LEDGERS & MANIFESTS (SHA-256) ---
   c0544c6532a63f854d3182392431727a890088874ae909f477d1da52d178c9bd  data/SVH_PWZ_DLMF_Verified_Certificates.csv
   55ce8b2677c358701f59be2e509bbe525ef2bdf06dcf0d111b1bae7e8e9da0a2  data/SVH_Foundations_vs_Synthesis_Benchmark_Ledger.csv
-  f07b1570329427d289ff7a10419e6b4f0873d6085916dc8fcac75f82f7a4b259  data/SVH_Ecosystem_Theorem_Census.csv
+  88c66f977888b92061a75e2175175761495ceff84bdb5599c3d1866c292149ab  data/SVH_Ecosystem_Theorem_Census.csv
   b69c27b489fcf9590414408f5eafca6846339b150957d595dd36c393821aa8ec  what-improved/Foundations_to_Synthesis_Upgrade_Summary.csv
   95e6f56f53302b6d42eebafc178092f13b79cc42bfa942578b70c7aca215ad9c  where-the-conjecture-stands/beal_conjecture_status_ledger.csv
   3d507ca5b421ae004db7642307f58280ce5fd729fe66b59b4a7f8c7fad2fa50b  ams-submission-dossier/MANIFEST_All_Synthesis_Artifacts.csv
   609362a1170542445d8fba6a3b2b2fba01577416062618542e52e067145871ee  17-USC-102b-Laws-to-Diophantine-Frontiers/SVH_Classical_to_Frontier_Bridge_Certificates.csv
+  3dc50acfa852128c8e7c09322a60d729f3c715bce39ff61de7b73d786a1fbf30  Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/SVH_RH_Argand_Clock_SL2Z_Certificates.csv
 
 --- CORE SYNTHESIS CHAPTERS & AMS DOSSIER SOURCES (SHA-256) ---
   ad2df9aa13bc91535d2b96aa6ff3bb02c4e78fbd95417b0cfc99fe7513292fd9  GUIDE_Architecture_and_Upgrade_Traceability.md
-  fb5aa4291a33291d8bb3fbdef9b0c9f7cfaf33c3d933300fcca5345f960bcbbe  THEOREM_CENSUS.md
+  dafa5af037dd5f87637d848626e097e512d07707f0242f7ccdabc3259ebc9e5b  THEOREM_CENSUS.md
   fde07aabd071a8e9f33b1e3d4d2ac8483348ff64fac5dc16c4fb6819596c47d5  chapters/01_Mathlib4_Symplectic_PR_and_Dual_Wronskian.md
   a40a25f5f9208575ca7da5494c5d07ddec5a08b68c485ebc80e00d0c232452e7  chapters/02_Non_GRH_3_4_13_Pipeline_BDMTV_and_A03.md
   ccca57fd00642c186b1d0bc3146302c54df0bdc87acb8176d50f7f9973178018  chapters/03_Proof_Collision_Landing_Strip_vs_Pasten_ABC.md
@@ -86,6 +88,16 @@ Master SHA-256 Root     : 71f746d9550e1ac09f8ed0d3865e9b72392e7c8b61f8cce60d9398
   41f8dcb948666b4e48d69e58992b83309016ed827090cf5a04965a5488aa56be  17-USC-102b-Laws-to-Diophantine-Frontiers/05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/SVH_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1_Source.tar.gz
   11c01e9c6312dc89bfc5660ffb6355f9101a6567107b8556e94f2bfcecbf7664  17-USC-102b-Laws-to-Diophantine-Frontiers/05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/SVH_Proof05_Simpson_Zeta4_and_Eisenstein_Certificates.csv
   6e287a20130324b0394c30f8b19c34042b70ee0dd69e90b2a63c0562f3dc3eb7  17-USC-102b-Laws-to-Diophantine-Frontiers/05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/figures/fig_05_simpson_h1_zeta4_and_eisenstein_l1.svg
+
+--- RIEMANN HYPOTHESIS ARGAND-CLOCK & SL2(Z) BRIDGES PAPER (SHA-256) ---
+  8873c4c6ed50f60602497d1f531466d632387c63fcc010cb91a4e619faa2665a  Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/README.md
+  3addfecca8672d131fc765564b517fc8b50bf0e41aa21c153a2d097cb0d82f15  Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.pdf
+  08221f11231134e103b06185d0d1a481c7005e71a29964a0195afa60306987e8  Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.tex
+  0ced5ab7cce1bf5d995126106b6de5dabbde24e25a51e0e6bdae07428d3f05bf  Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.md
+  28065d418133d7f6cf2f02abc2dffd7c81e4508884443fbf8f9159f22c6338f7  Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/SVH_Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges_Source.tar.gz
+  0a9ccb327cfeb3875a361f3760fd8c7d60913c6c206ab4f9029cdbe31f70e3b0  Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/verify_rh_argand_clock_bridges.rb
+  c3b697aea52fd885bce03e8951f7f4d97e5eb778c5c1330acab83d7b0723fe67  Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/figures/fig_rh_01_argand_clock_critical_line_and_eisenstein_sl2z.svg
+  75dc925e608910d890641b7dd4228fcd4fb3b6ddf488b176b4845f1e34f1a0d9  Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/figures/fig_rh_02_mertens_simpson_cardano_jensen_and_three_walls.svg
 
 --- AMS MCOM TYPESET PDF & SUBMISSION SOURCE BUNDLES (SHA-256) ---
   606c27cc0f32e2eae57a21ab2a6a3f35acc0598daf7e3aba010186141a6beabf  Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.pdf
