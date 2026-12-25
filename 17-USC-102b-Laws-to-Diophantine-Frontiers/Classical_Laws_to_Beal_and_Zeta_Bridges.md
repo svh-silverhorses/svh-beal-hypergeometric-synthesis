@@ -8,6 +8,7 @@
 **Zenodo Open-Access General-Purpose Repository DOIs:**  
 Unified Synthesis [`10.5281/zenodo.25588205`](https://doi.org/10.5281/zenodo.25588205) *(v2026.12.23.1)* &nbsp;|&nbsp; Unified Textbook [`10.5281/zenodo.25589062`](https://doi.org/10.5281/zenodo.25589062) *(v2026.12.23.1)* &nbsp;|&nbsp; Comparative Atlas [`10.5281/zenodo.25589549`](https://doi.org/10.5281/zenodo.25589549) *(v2026.12.23.1)* &nbsp;|&nbsp; Foundations Edition [`10.5281/zenodo.25140123`](https://doi.org/10.5281/zenodo.25140123)
 
+> **Proof Tabs:** [`[Overview]`](README.md) &nbsp;|&nbsp; [`[1. Weighted AM–GM & Eisenstein Lift]`](01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost/README.md) &nbsp;|&nbsp; [`[2. EOQ Joukowsky & Frey j-Invariant]`](02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/README.md) &nbsp;|&nbsp; [`[3. SL₂(ℤ) Newsvendor–Planck Duality]`](03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/README.md) &nbsp;|&nbsp; [`[4. Cardano Cubic & Vieta Reciprocity]`](04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/README.md) &nbsp;|&nbsp; [`[5. Simpson H=1, ζ(4) & Eisenstein L(1)]`](05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/README.md)
 > **Navigation:** [← Synthesis Home](../README.md) &nbsp;|&nbsp; [Theorem Census (`100/100`)](../THEOREM_CENSUS.md) &nbsp;|&nbsp; [Ch. 03 Proof-Collision](../chapters/03_Proof_Collision_Landing_Strip_vs_Pasten_ABC.md) &nbsp;|&nbsp; [Ch. 04 PWZ & DLMF](../chapters/04_PWZ_AB_and_NIST_DLMF_Ch16_Unification.md) &nbsp;|&nbsp; [Lean 4 Proof Module](../lean4/SvhUnified/ClassicalToFrontierBridges.lean)
 
 ---
