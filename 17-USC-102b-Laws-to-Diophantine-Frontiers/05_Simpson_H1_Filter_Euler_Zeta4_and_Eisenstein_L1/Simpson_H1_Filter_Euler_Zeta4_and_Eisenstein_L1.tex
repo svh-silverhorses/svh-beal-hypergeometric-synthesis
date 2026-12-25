@@ -1,0 +1,53 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=0.95in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\title[Simpson $H=1$ Filter, Euler $1/16$ $\zeta(4)$ Parity \& Eisenstein $L(1)$]{Simpson's $H = 1$ Harmonic Filter on Polylogarithms:\\ Euler's $1/16$ $\zeta(4)$ Parity Factor and Dirichlet's Eisenstein Identity $L(1, \chi_{-3}) = \pi/(3\sqrt{3})$}
+\author{Jonathan Pyles}
+\address{Independent Researcher, SVH --- Silver Horses}
+\date{December 25, 2026}
+\subjclass[2020]{Primary 11M06, 11N37; Secondary 11R29, 33B30, 68V15}
+\keywords{Simpson Multisection, Polylogarithm, Riemann Zeta Function, Dirichlet $L$-Function, Eisenstein Integers, Lean 4}
+\begin{document}
+\begin{abstract}
+Applying Simpson's (1759) $H = 1$ filter $\Delta_F^{(1)}(t) = \frac{1}{2}(F(t) - F(-t))$ to $\mathrm{Li}_4(1)$ yields $(1 - \frac{1}{16})\zeta(4) = \frac{\pi^4}{96}$, matching the exact $k = 2$ $2$-adic parity law $V(\lfloor B/2\rfloor) - \frac{1}{16}V(B) = +\frac{1}{2}B^3 + \frac{3}{8}B^2$ (even $B$) vs.\ $-\frac{3}{2}B^3 + \frac{3}{8}B^2$ (odd $B$) on $V(B) = 2B^2(2B+1)^2$. Evaluating $\mathrm{Li}_1$ at $\omega = e^{2\pi i/3}$ yields $L(1, \chi_{-3}) = \frac{\pi}{3\sqrt{3}}$ ($h(\Z[\omega]) = 1$). Kernel-verified in Lean~4 + Mathlib4 (0~\texttt{sorryAx}).
+\end{abstract}
+\maketitle
+\section{Main Theorem \& Proof}
+\begin{theorem}[Simpson $H=1$ Decimation, $2$-Adic Parity \& Eisenstein $L(1, \chi_{-3})$; Lean~4 Verified]\label{thm:p5}
+(1) $\Delta_{\mathrm{Li}_4}^{(1)}(1) = \frac{\zeta(4) + \eta(4)}{2} = (1 - \frac{1}{16})\zeta(4) = \frac{\pi^4}{96}$.
+(2) On $V(B) = 2B^2(2B+1)^2$, $V(\lfloor B/2\rfloor) - \frac{1}{16}V(B) = +\frac{1}{2}B^3 + \frac{3}{8}B^2$ ($B$ even) and $-\frac{3}{2}B^3 + \frac{3}{8}B^2$ ($B$ odd).
+(3) $[\mathrm{Li}_1(\omega) - \mathrm{Li}_1(\omega^2)]/(i\sqrt{3}) = L(1, \chi_{-3}) = \frac{\pi}{3\sqrt{3}}$ ($h(\Z[\omega]) = 1$).
+\end{theorem}
+\begin{proof}
+Extracting even terms of $\zeta(s)$ gives $\eta(s) = (1 - 2^{1-s})\zeta(s)$, whence $\Delta_{\mathrm{Li}_s}^{(1)}(1) = (1 - 2^{-s})\zeta(s)$, yielding $\frac{15}{16}\cdot\frac{\pi^4}{90} = \frac{\pi^4}{96}$ at $s = 4$~\cite{Euler1748,Simpson1759}. Direct expansion of $V(m) - \frac{1}{16}V(2m)$ and $V(m) - \frac{1}{16}V(2m+1)$ verifies both parity polynomials. Since $\omega^n - \omega^{2n} = i\sqrt{3}\,\chi_{-3}(n)$ and $(1 - \omega^2)/(1 - \omega) = e^{i\pi/3}$, Abel's limit gives $L(1, \chi_{-3}) = \frac{\pi}{3\sqrt{3}}$, confirming $h(\Z[\omega]) = 1$.
+\end{proof}
+\begin{table}[ht]\centering\scriptsize
+\caption{Exact $k = 2$ Box Parity ($B = 1\dots 8$) \& Analytic Certificates.}
+\begin{tabular}{@{}lllll@{}}\toprule
+Cert ID & Mechanism & Exact Value & Check & Residual \\ \midrule
+\texttt{PARITY-B1} & 2-Adic k=2 Parity (B=1, odd) & \texttt{-9/8} & $-1.1250$ & $0/1$ \\
+\texttt{PARITY-B2} & 2-Adic k=2 Parity (B=2, even) & \texttt{11/2} & $+5.5000$ & $0/1$ \\
+\texttt{PARITY-B3} & 2-Adic k=2 Parity (B=3, odd) & \texttt{-297/8} & $-37.1250$ & $0/1$ \\
+\texttt{PARITY-B4} & 2-Adic k=2 Parity (B=4, even) & \texttt{38/1} & $+38.0000$ & $0/1$ \\
+\texttt{PARITY-B5} & 2-Adic k=2 Parity (B=5, odd) & \texttt{-1425/8} & $-178.1250$ & $0/1$ \\
+\texttt{PARITY-B6} & 2-Adic k=2 Parity (B=6, even) & \texttt{243/2} & $+121.5000$ & $0/1$ \\
+\texttt{PARITY-B7} & 2-Adic k=2 Parity (B=7, odd) & \texttt{-3969/8} & $-496.1250$ & $0/1$ \\
+\texttt{PARITY-B8} & 2-Adic k=2 Parity (B=8, even) & \texttt{280/1} & $+280.0000$ & $0/1$ \\
+\texttt{SIMP-LI4} & Simpson H=1 on Li\_4(1) & \texttt{(1 - 1/16)*zeta(4) = pi^4/96} & $1.014678031604$ & $1.33e-12$ \\
+\texttt{EIS-L1CHI3} & Eisenstein Li\_1(omega) & \texttt{L(1, chi\_-3) = pi/(3*sqrt(3)) [h=1]} & $0.604599788078$ & $6.41e-17$ \\
+\bottomrule\end{tabular}\end{table}
+\section{Lean 4 Verification \& Zenodo Archival}
+Kernel-verified as \texttt{simpson\_h1\_filter\_zeta4\_sixteenth\_law} in \texttt{ClassicalToFrontierBridges.lean} (0~\texttt{sorryAx})~\cite{deMouraUllrich2021}. All four SVH repositories are preserved on \textbf{Zenodo} (\url{https://zenodo.org}), CERN and OpenAIRE's \emph{open-access, general-purpose research repository} for persistent DataCite DOI minting and open versioned preservation (Zenodo is an archival repository rather than a peer-reviewed journal; formal deductive rigor is enforced directly by Lean~4 + Mathlib4 and zero-dependency verifiers): Unified Hypergeometric \& Mathlib4 Synthesis (\texttt{10.5281/zenodo.25588205}, additionally sealed via DigiCert RFC~3161 TSA), Unified Textbook (\texttt{10.5281/zenodo.25589062}), Comparative Atlas (\texttt{10.5281/zenodo.25589549}), and Foundations Edition (\texttt{10.5281/zenodo.25140123}).
+
+\begin{thebibliography}{4}
+\bibitem{deMouraUllrich2021} L.~de~Moura and S.~Ullrich, \emph{The Lean~4 theorem prover}, CADE~28, LNCS~12699, 2021, 625--635.
+\bibitem{Euler1748} L.~Euler, \emph{Introductio in Analysin Infinitorum}, Vol.~1, Lausanne, 1748.
+\bibitem{Simpson1759} T.~Simpson, \emph{The invention of a general method...}, Phil. Trans. Roy. Soc. \textbf{50} (1759), 757--769.
+\bibitem{PylesSynthesis2026} J.~Pyles, \emph{SVH Unified Textbook \& Hypergeometric Synthesis}, Zenodo (2026), DOIs~\texttt{10.5281/zenodo.25589062} \& \texttt{25588205}.
+\end{thebibliography}
+\end{document}

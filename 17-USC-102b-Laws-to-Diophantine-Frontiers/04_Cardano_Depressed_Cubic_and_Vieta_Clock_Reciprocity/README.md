@@ -2,7 +2,7 @@
 
 > **Proof Tabs:** [`[Overview]`](../README.md) &nbsp;|&nbsp; [`[1. Weighted AM–GM & Eisenstein Lift]`](../01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost/README.md) &nbsp;|&nbsp; [`[2. EOQ Joukowsky & Frey j-Invariant]`](../02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/README.md) &nbsp;|&nbsp; [`[3. SL₂(ℤ) Newsvendor–Planck Duality]`](../03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/README.md) &nbsp;|&nbsp; **`[4. Cardano Cubic & Vieta Reciprocity]`** &nbsp;|&nbsp; [`[5. Simpson H=1, ζ(4) & Eisenstein L(1)]`](../05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/README.md)
 
-> **Direct Links:** [← Proof 3](../03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/README.md) &nbsp;|&nbsp; [Typeset PDF](../Classical_Laws_to_Beal_and_Zeta_Bridges.pdf) &nbsp;|&nbsp; [Lean 4 Proofs (`rank3_3f2_cardano_depressed_cubic_law` & `mobius_clock_vieta_multiplier_reciprocity`)](../../lean4/SvhUnified/ClassicalToFrontierBridges.lean) &nbsp;|&nbsp; [Certificate CSV (`BRG-CUBIC-3F2`, `BRG-VIETA-CLK`)](../SVH_Classical_to_Frontier_Bridge_Certificates.csv) &nbsp;|&nbsp; [Next: Proof 5 →](../05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/README.md)
+> **Standalone Publication Package:** [**Typeset PDF (`Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity.pdf`)**](Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity.pdf) &nbsp;|&nbsp; [`amsart` LaTeX](Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity.tex) &nbsp;|&nbsp; [Source Bundle (`.tar.gz`)](SVH_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity_Source.tar.gz) &nbsp;|&nbsp; [Certificate CSV](SVH_Proof04_Cardano_3F2_and_Vieta_Clock_Certificates.csv) &nbsp;|&nbsp; [Lean 4 Proofs](../../lean4/SvhUnified/ClassicalToFrontierBridges.lean) &nbsp;|&nbsp; [Next: Proof 5 →](../05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/README.md)
 
 ---
 
@@ -73,6 +73,8 @@ $$
 $$
 
 In particular neither $`c z_1 + d`$ nor $`c z_2 + d`$ vanishes, and squaring gives $`(c z_1 + d)^2 (c z_2 + d)^2 = (ad - bc)^2`$, which rearranges immediately to $`g'(z_1)\cdot g'(z_2) = 1`$. Consequently, every hyperbolic rational clock in SVH's `4,444`-clock atlas pairs one attracting fixed point ($`\lvert g'(z_1)\rvert \lt 1`$) with its exact reciprocal repeller ($`\lvert g'(z_2)\rvert = \lvert g'(z_1)\rvert^{-1} \gt 1`$). $\square$
+
+![Figure 1 — Cardano Depressed Cubic Convergence and Universal Vieta Clock Multiplier Reciprocity](figures/fig_04_cardano_depressed_cubic_and_vieta_reciprocity.svg)
 
 ---
 

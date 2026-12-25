@@ -2,7 +2,7 @@
 
 > **Proof Tabs:** [`[Overview]`](../README.md) &nbsp;|&nbsp; [`[1. Weighted AM–GM & Eisenstein Lift]`](../01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost/README.md) &nbsp;|&nbsp; [`[2. EOQ Joukowsky & Frey j-Invariant]`](../02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/README.md) &nbsp;|&nbsp; [`[3. SL₂(ℤ) Newsvendor–Planck Duality]`](../03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/README.md) &nbsp;|&nbsp; [`[4. Cardano Cubic & Vieta Reciprocity]`](../04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/README.md) &nbsp;|&nbsp; **`[5. Simpson H=1, ζ(4) & Eisenstein L(1)]`**
 
-> **Direct Links:** [← Proof 4](../04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/README.md) &nbsp;|&nbsp; [Typeset PDF](../Classical_Laws_to_Beal_and_Zeta_Bridges.pdf) &nbsp;|&nbsp; [Lean 4 Proof (`simpson_h1_filter_zeta4_sixteenth_law`)](../../lean4/SvhUnified/ClassicalToFrontierBridges.lean) &nbsp;|&nbsp; [Certificate CSV (`BRG-SIMP-ZETA4`, `BRG-EIS-L1CHI3`)](../SVH_Classical_to_Frontier_Bridge_Certificates.csv) &nbsp;|&nbsp; [Back to Overview →](../README.md)
+> **Standalone Publication Package:** [**Typeset PDF (`Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1.pdf`)**](Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1.pdf) &nbsp;|&nbsp; [`amsart` LaTeX](Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1.tex) &nbsp;|&nbsp; [Source Bundle (`.tar.gz`)](SVH_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1_Source.tar.gz) &nbsp;|&nbsp; [Certificate CSV](SVH_Proof05_Simpson_Zeta4_and_Eisenstein_Certificates.csv) &nbsp;|&nbsp; [Lean 4 Proof (`simpson_h1_filter_zeta4_sixteenth_law`)](../../lean4/SvhUnified/ClassicalToFrontierBridges.lean) &nbsp;|&nbsp; [Back to Overview →](../README.md)
 
 ---
 
@@ -98,9 +98,9 @@ since $1 - \omega = \sqrt{3}\thinspace e^{-i\pi/6}$ and $1 - \omega^2 = \sqrt{3}
 
 ---
 
-## Unified Architecture Diagram (`100 / 100` Machine-Verified Census)
+## Visual Proof & Exact Parity Oscillation (`100 / 100` Machine-Verified Census)
 
-![Figure 2 — Unified Classical-to-Frontier Bridge Architecture and 100/100 Machine-Verified Census](../figures/fig_bridge_02_five_classical_to_frontier_architecture.svg)
+![Figure 1 — Exact k = 2 2-Adic Box Parity Oscillation and Eisenstein Unit-Circle L(1, chi_-3) Geometry](figures/fig_05_simpson_h1_zeta4_and_eisenstein_l1.svg)
 
 ---
 

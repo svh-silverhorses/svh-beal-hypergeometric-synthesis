@@ -2,7 +2,7 @@
 
 > **Proof Tabs:** [`[Overview]`](../README.md) &nbsp;|&nbsp; [`[1. Weighted AM–GM & Eisenstein Lift]`](../01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost/README.md) &nbsp;|&nbsp; [`[2. EOQ Joukowsky & Frey j-Invariant]`](../02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/README.md) &nbsp;|&nbsp; **`[3. SL₂(ℤ) Newsvendor–Planck Duality]`** &nbsp;|&nbsp; [`[4. Cardano Cubic & Vieta Reciprocity]`](../04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/README.md) &nbsp;|&nbsp; [`[5. Simpson H=1, ζ(4) & Eisenstein L(1)]`](../05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/README.md)
 
-> **Direct Links:** [← Proof 2](../02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/README.md) &nbsp;|&nbsp; [Typeset PDF](../Classical_Laws_to_Beal_and_Zeta_Bridges.pdf) &nbsp;|&nbsp; [Lean 4 Proof (`newsvendor_planck_sl2z_inverse_law`)](../../lean4/SvhUnified/ClassicalToFrontierBridges.lean) &nbsp;|&nbsp; [Certificate CSV (`BRG-SL2Z-NVPL`)](../SVH_Classical_to_Frontier_Bridge_Certificates.csv) &nbsp;|&nbsp; [Next: Proof 4 →](../04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/README.md)
+> **Standalone Publication Package:** [**Typeset PDF (`SL2Z_Newsvendor_Littles_Law_Planck_Duality.pdf`)**](SL2Z_Newsvendor_Littles_Law_Planck_Duality.pdf) &nbsp;|&nbsp; [`amsart` LaTeX](SL2Z_Newsvendor_Littles_Law_Planck_Duality.tex) &nbsp;|&nbsp; [Source Bundle (`.tar.gz`)](SVH_SL2Z_Newsvendor_Littles_Law_Planck_Duality_Source.tar.gz) &nbsp;|&nbsp; [Certificate CSV](SVH_Proof03_SL2Z_Newsvendor_Planck_Certificates.csv) &nbsp;|&nbsp; [Lean 4 Proof (`newsvendor_planck_sl2z_inverse_law`)](../../lean4/SvhUnified/ClassicalToFrontierBridges.lean) &nbsp;|&nbsp; [Next: Proof 4 →](../04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/README.md)
 
 ---
 
@@ -54,6 +54,8 @@ $$
 $$
 
 Finally, in the Synthesis Theorem 4.3 Planck corridor $K \lt \frac{G(t) - 1}{\mu(t)} \lt \frac{187}{216}$ on $t \in (0, 1)$, making the exact change of variable $t = \phi(x)$ replaces $\mu(t) = \mu(\phi(x))$ identically by $x$, transporting the sharp two-sided corridor linearly onto all of $x \in (0, \infty)$. $\square$
+
+![Figure 1 — SL2(Z) Unipotent Inverse Duality and Half-Line Rank-3 3F2 Planck Corridor](figures/fig_03_sl2z_newsvendor_planck_corridor.svg)
 
 ---
 

@@ -2,7 +2,7 @@
 
 > **Proof Tabs:** [`[Overview]`](../README.md) &nbsp;|&nbsp; **`[1. Weighted AM–GM & Eisenstein Lift]`** &nbsp;|&nbsp; [`[2. EOQ Joukowsky & Frey j-Invariant]`](../02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/README.md) &nbsp;|&nbsp; [`[3. SL₂(ℤ) Newsvendor–Planck Duality]`](../03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/README.md) &nbsp;|&nbsp; [`[4. Cardano Cubic & Vieta Reciprocity]`](../04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/README.md) &nbsp;|&nbsp; [`[5. Simpson H=1, ζ(4) & Eisenstein L(1)]`](../05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/README.md)
 
-> **Direct Links:** [← Synthesis Home](../../README.md) &nbsp;|&nbsp; [Typeset PDF](../Classical_Laws_to_Beal_and_Zeta_Bridges.pdf) &nbsp;|&nbsp; [Lean 4 Proof (`beal_amgm_integer_radical_sharpener`)](../../lean4/SvhUnified/ClassicalToFrontierBridges.lean) &nbsp;|&nbsp; [Certificate CSV (`BRG-AMGM-*`)](../SVH_Classical_to_Frontier_Bridge_Certificates.csv) &nbsp;|&nbsp; [Next: Proof 2 →](../02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/README.md)
+> **Standalone Publication Package:** [**Typeset PDF (`Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost.pdf`)**](Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost.pdf) &nbsp;|&nbsp; [`amsart` LaTeX](Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost.tex) &nbsp;|&nbsp; [Source Bundle (`.tar.gz`)](SVH_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost_Source.tar.gz) &nbsp;|&nbsp; [Certificate CSV](SVH_Proof01_AMGM_Eisenstein_Szpiro_Certificates.csv) &nbsp;|&nbsp; [Lean 4 Proof (`beal_amgm_integer_radical_sharpener`)](../../lean4/SvhUnified/ClassicalToFrontierBridges.lean) &nbsp;|&nbsp; [Next: Proof 2 →](../02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/README.md)
 
 ---
 
@@ -92,7 +92,7 @@ because $1 - 2u + 2u^2 = (u - \frac{1}{2})^2 + u^2 + \frac{1}{2} \gt 0$ on all o
 | `BRG-AMGM-3423` | **`(3, 4, 23)`** | `0.550202` | `24.213×` | **`24.563×` (`+1.390` dec)** | $10^{41.29}$ | **$10^{42.68}$** | **`25.7×`** |
 | `BRG-AMGM-4523` | **`(4, 5, 23)`** | `0.535802` | `11.859×` | **`11.953×` (`+1.077` dec)** | $10^{109.24}$ | **$10^{110.32}$** | **`3.4×`** |
 
-![Figure 1 — Free AM-GM and Eisenstein Proof-Collision Lift and Beal-Frey j-Invariant Law](../figures/fig_bridge_01_amgm_eisenstein_szpiro_boost.svg)
+![Figure 1 — Weighted AM-GM and Eisenstein Free Szpiro Boost and Strict Convexity Curve](figures/fig_01_amgm_eisenstein_szpiro_boost.svg)
 
 > **Honest Mathematical Boundary:** This theorem strictly strengthens conditional Proof-Collision thresholds by `11.95×`–`24.56×` unconditionally, but does **not** claim an unconditional resolution of Beal's Conjecture over $\mathbb{Z}$ (which still requires bridging Pasten 2024's subexponential `abc` chasm or closing the 3 surviving level-864 twists on `(3, 4, 13)`).
 

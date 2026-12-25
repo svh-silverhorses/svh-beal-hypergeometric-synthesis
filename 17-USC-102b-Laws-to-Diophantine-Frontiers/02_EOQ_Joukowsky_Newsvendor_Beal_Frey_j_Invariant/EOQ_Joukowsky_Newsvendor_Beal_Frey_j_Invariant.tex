@@ -1,0 +1,53 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=0.95in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\title[EOQ Joukowsky \& Newsvendor as Beal--Frey $j$-Invariant]{Harris's EOQ Joukowsky Curve and the Newsvendor Fractile\\ as the Exact Modular $j$-Invariant of the Beal--Frey Elliptic Curve}
+\author{Jonathan Pyles}
+\address{Independent Researcher, SVH --- Silver Horses}
+\date{December 25, 2026}
+\subjclass[2020]{Primary 11G05, 11D41; Secondary 90B05, 68V15}
+\keywords{Beal--Frey Elliptic Curve, Modular $j$-Invariant, EOQ Joukowsky Map, Newsvendor Critical Fractile, Lean 4, Mathlib4, Zenodo}
+\begin{document}
+\begin{abstract}
+We prove an exact rational identity unifying Harris's (1913) EOQ Joukowsky sensitivity $J(k) = \frac{1}{2}(k + k^{-1})$ and the Newsvendor critical fractile $\phi(k) = \frac{k}{k+1}$ with the modular $j$-invariant of the Beal--Frey elliptic curve $E_{\mathrm{Frey}} : y^2 = x(x - a)(x + b)$ at $k = a/b$: $j(E_{\mathrm{Frey}}) = 128(2J+1)^3/(J+1) = 256(1 - \phi + \phi^2)^3/(\phi(1 - \phi))^2$, with exact positive factorization $j(E_{\mathrm{Frey}}) - 1728 = 64(J - 1)(4J + 5)^2/(J + 1) \ge 0$ (equality iff $a = b$). Kernel-verified in Lean~4 + Mathlib4 (0~\texttt{sorryAx}).
+\end{abstract}
+\maketitle
+\section{Introduction \& Main Identity}
+On the Beal--Frey elliptic curve $E_{\mathrm{Frey}} : y^2 = x(x - a)(x + b)$ ($a = A^x$, $b = B^y$, $c = a + b = C^z$), the classical invariant $j(E_{\mathrm{Frey}}) = 256(a^2 + ab + b^2)^3 / (ab(a+b))^2$ collapses identically into Harris's EOQ sensitivity~\cite{Harris1913} and Arrow--Harris--Marschak's Newsvendor fractile~\cite{ArrowHarrisMarschak1951}.
+\begin{theorem}[EOQ--Newsvendor Frey $j$-Invariant \& CM Floor; Lean~4 Verified]\label{thm:p2}
+For all $a, b > 0$ with $k = a/b$, $J = \frac{1}{2}(k + k^{-1})$, and $\phi = \frac{k}{k+1}$,
+\begin{equation}j(E_{\mathrm{Frey}}) = 256\,\frac{(a^2 + ab + b^2)^3}{(ab(a+b))^2} = 128\,\frac{(2J+1)^3}{J+1} = 256\,\frac{(1 - \phi + \phi^2)^3}{\phi^2(1 - \phi)^2},\end{equation}
+\begin{equation}j(E_{\mathrm{Frey}}) - 1728 = \frac{64(J - 1)(4J + 5)^2}{J + 1} \ge 0,\end{equation}
+with exact equality $j(E_{\mathrm{Frey}}) = 1728$ if and only if $a = b$.
+\end{theorem}
+\begin{proof}
+Dividing $a^2 + ab + b^2$ and $(a+b)^2$ by $ab$ yields $2J+1$ and $2(J+1)$, giving $128(2J+1)^3/(J+1)$. Substituting $\phi = a/(a+b)$ and $1 - \phi = b/(a+b)$ yields the Newsvendor form. Expanding $128(2J+1)^3 - 1728(J+1) = 64(J - 1)(4J + 5)^2$ and noting $J - 1 = (a - b)^2/(2ab) \ge 0$ proves $j \ge 1728$ with equality iff $a = b$.
+\end{proof}
+\begin{table}[ht]\centering\footnotesize
+\caption{Exact Evaluation Table Confirming $k \leftrightarrow 1/k$ Symmetry and $j \ge 1728$.}
+\begin{tabular}{@{}cccccc@{}}\toprule
+$k$ & $J(k)$ & $\phi(k)$ & $j(E_{\mathrm{Frey}})$ & $j - 1728$ & Max Err \\ \midrule
+$0.100000$ & $5.050000$ & $0.090909$ & $28935.0030$ & $27207.0030$ & $7.28e-12$ \\
+$0.250000$ & $2.125000$ & $0.200000$ & $5927.0400$ & $4199.0400$ & $1.82e-12$ \\
+$0.333333$ & $1.666667$ & $0.250000$ & $3905.7778$ & $2177.7778$ & $1.36e-12$ \\
+$0.500000$ & $1.250000$ & $0.333333$ & $2439.1111$ & $711.1111$ & $4.55e-13$ \\
+$1.000000$ & $1.000000$ & $0.500000$ & $1728.0000$ & $0.0000$ & $0.00e+00$ \\
+$2.000000$ & $1.250000$ & $0.666667$ & $2439.1111$ & $711.1111$ & $2.27e-13$ \\
+$3.000000$ & $1.666667$ & $0.750000$ & $3905.7778$ & $2177.7778$ & $1.36e-12$ \\
+$4.000000$ & $2.125000$ & $0.800000$ & $5927.0400$ & $4199.0400$ & $3.64e-12$ \\
+$10.000000$ & $5.050000$ & $0.909091$ & $28935.0030$ & $27207.0030$ & $2.55e-11$ \\
+\bottomrule\end{tabular}\end{table}
+\section{Lean 4 Verification \& Zenodo Archival}
+Kernel-verified as \texttt{frey\_j\_invariant\_eoq\_joukowsky\_and\_newsvendor\_law} in \texttt{ClassicalToFrontierBridges.lean} (0~\texttt{sorryAx})~\cite{deMouraUllrich2021}. All four SVH repositories are preserved on \textbf{Zenodo} (\url{https://zenodo.org}), CERN and OpenAIRE's \emph{open-access, general-purpose research repository} for persistent DataCite DOI minting and open versioned preservation (Zenodo is an archival repository rather than a peer-reviewed journal; formal deductive rigor is enforced directly by Lean~4 + Mathlib4 and zero-dependency verifiers): Unified Hypergeometric \& Mathlib4 Synthesis (\texttt{10.5281/zenodo.25588205}, additionally sealed via DigiCert RFC~3161 TSA), Unified Textbook (\texttt{10.5281/zenodo.25589062}), Comparative Atlas (\texttt{10.5281/zenodo.25589549}), and Foundations Edition (\texttt{10.5281/zenodo.25140123}).
+
+\begin{thebibliography}{4}
+\bibitem{ArrowHarrisMarschak1951} K.~J.~Arrow, T.~Harris, and J.~Marschak, \emph{Optimal inventory policy}, Econometrica \textbf{19} (1951), 250--272.
+\bibitem{deMouraUllrich2021} L.~de~Moura and S.~Ullrich, \emph{The Lean~4 theorem prover}, CADE~28, LNCS~12699, 2021, 625--635.
+\bibitem{Harris1913} F.~W.~Harris, \emph{How many parts to make at once}, Factory \textbf{10} (1913), 135--136.
+\bibitem{PylesSynthesis2026} J.~Pyles, \emph{SVH Unified Hypergeometric \& Mathlib4 Synthesis}, Zenodo (2026), \url{https://doi.org/10.5281/zenodo.25588205}.
+\end{thebibliography}
+\end{document}

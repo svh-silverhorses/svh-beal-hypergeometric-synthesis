@@ -1,0 +1,11 @@
+Cert_ID,Mechanism,Exact_Value,Numerical_Check,Residual,Status
+PARITY-B1,"2-Adic k=2 Parity (B=1, odd)",-9/8,-1.1250,0/1,VERIFIED_LEAN4_EXACT_Q
+PARITY-B2,"2-Adic k=2 Parity (B=2, even)",11/2,+5.5000,0/1,VERIFIED_LEAN4_EXACT_Q
+PARITY-B3,"2-Adic k=2 Parity (B=3, odd)",-297/8,-37.1250,0/1,VERIFIED_LEAN4_EXACT_Q
+PARITY-B4,"2-Adic k=2 Parity (B=4, even)",38/1,+38.0000,0/1,VERIFIED_LEAN4_EXACT_Q
+PARITY-B5,"2-Adic k=2 Parity (B=5, odd)",-1425/8,-178.1250,0/1,VERIFIED_LEAN4_EXACT_Q
+PARITY-B6,"2-Adic k=2 Parity (B=6, even)",243/2,+121.5000,0/1,VERIFIED_LEAN4_EXACT_Q
+PARITY-B7,"2-Adic k=2 Parity (B=7, odd)",-3969/8,-496.1250,0/1,VERIFIED_LEAN4_EXACT_Q
+PARITY-B8,"2-Adic k=2 Parity (B=8, even)",280/1,+280.0000,0/1,VERIFIED_LEAN4_EXACT_Q
+SIMP-LI4,Simpson H=1 on Li_4(1),(1 - 1/16)*zeta(4) = pi^4/96,1.014678031604,1.33e-12,VERIFIED_LEAN4_AND_NUM
+EIS-L1CHI3,Eisenstein Li_1(omega),"L(1, chi_-3) = pi/(3*sqrt(3)) [h=1]",0.604599788078,6.41e-17,VERIFIED_ANALYTIC_EXACT

@@ -9,7 +9,7 @@ require 'open3'
 ROOT = File.expand_path('..', __dir__)
 issues = []
 
-# 1. Verify all 7 required CSV files and exact row counts
+# 1. Verify all 12 required CSV files and exact row counts (7 core/combined + 5 per-proof standalone)
 csv_expectations = [
   ['data/SVH_PWZ_DLMF_Verified_Certificates.csv', 19],
   ['data/SVH_Foundations_vs_Synthesis_Benchmark_Ledger.csv', 10],
@@ -17,7 +17,12 @@ csv_expectations = [
   ['what-improved/Foundations_to_Synthesis_Upgrade_Summary.csv', 6],
   ['where-the-conjecture-stands/beal_conjecture_status_ledger.csv', 14],
   ['ams-submission-dossier/MANIFEST_All_Synthesis_Artifacts.csv', 13],
-  ['17-USC-102b-Laws-to-Diophantine-Frontiers/SVH_Classical_to_Frontier_Bridge_Certificates.csv', 10]
+  ['17-USC-102b-Laws-to-Diophantine-Frontiers/SVH_Classical_to_Frontier_Bridge_Certificates.csv', 10],
+  ['17-USC-102b-Laws-to-Diophantine-Frontiers/01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost/SVH_Proof01_AMGM_Eisenstein_Szpiro_Certificates.csv', 4],
+  ['17-USC-102b-Laws-to-Diophantine-Frontiers/02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/SVH_Proof02_EOQ_Newsvendor_Frey_j_Certificates.csv', 9],
+  ['17-USC-102b-Laws-to-Diophantine-Frontiers/03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/SVH_Proof03_SL2Z_Newsvendor_Planck_Certificates.csv', 9],
+  ['17-USC-102b-Laws-to-Diophantine-Frontiers/04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/SVH_Proof04_Cardano_3F2_and_Vieta_Clock_Certificates.csv', 14],
+  ['17-USC-102b-Laws-to-Diophantine-Frontiers/05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/SVH_Proof05_Simpson_Zeta4_and_Eisenstein_Certificates.csv', 10]
 ]
 csv_expectations.each do |rel_csv, expected_rows|
   full = File.join(ROOT, rel_csv)
@@ -29,7 +34,14 @@ csv_expectations.each do |rel_csv, expected_rows|
   end
 end
 
-# 2. Verify Zenodo, GitHub citation metadata, and Lean 4 kernel modules + axiom log exist
+# 2. Verify Zenodo, GitHub citation metadata, Lean 4 kernel modules, combined + 5 standalone publication bundles exist
+standalone_tex_files = [
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost/Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost.tex',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant.tex',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/SL2Z_Newsvendor_Littles_Law_Planck_Duality.tex',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity.tex',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1.tex'
+]
 [
   'CITATION.cff',
   '.zenodo.json',
@@ -39,8 +51,18 @@ end
   'lean4/SvhUnified/AXIOM_AUDIT_LOG.txt',
   '17-USC-102b-Laws-to-Diophantine-Frontiers/Classical_Laws_to_Beal_and_Zeta_Bridges.pdf',
   '17-USC-102b-Laws-to-Diophantine-Frontiers/Classical_Laws_to_Beal_and_Zeta_Bridges.tex',
-  '17-USC-102b-Laws-to-Diophantine-Frontiers/SVH_Classical_Laws_to_Beal_and_Zeta_Bridges_Source.tar.gz'
-].each do |meta|
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/SVH_Classical_Laws_to_Beal_and_Zeta_Bridges_Source.tar.gz',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost/Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost.pdf',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost/SVH_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost_Source.tar.gz',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant.pdf',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/SVH_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant_Source.tar.gz',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/SL2Z_Newsvendor_Littles_Law_Planck_Duality.pdf',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/SVH_SL2Z_Newsvendor_Littles_Law_Planck_Duality_Source.tar.gz',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity.pdf',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/SVH_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity_Source.tar.gz',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1.pdf',
+  '17-USC-102b-Laws-to-Diophantine-Frontiers/05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/SVH_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1_Source.tar.gz'
+].concat(standalone_tex_files).each do |meta|
   issues << "Missing required verification/archival file #{meta}" unless File.exist?(File.join(ROOT, meta))
 end
 
@@ -65,9 +87,13 @@ else
   issues << 'Missing 17-USC-102b-Laws-to-Diophantine-Frontiers/verify_classical_frontier_bridges.rb'
 end
 
-# 4. Validate all 13 SVG figures (11 core + 2 17-USC-102b-Laws-to-Diophantine-Frontiers: REXML + zero '!' + Rule 20 ASCII math + Rule 22 stale names)
-svg_files = (Dir.glob(File.join(ROOT, 'figures', '*.svg')) + Dir.glob(File.join(ROOT, '17-USC-102b-Laws-to-Diophantine-Frontiers', 'figures', '*.svg'))).sort
-issues << "Expected 13 SVG files, got #{svg_files.length}" unless svg_files.length == 13
+# 4. Validate all 18 SVG figures (11 core + 2 combined + 5 dedicated standalone proof SVGs: REXML + zero '!' + Rule 20 ASCII math + Rule 22 stale names)
+svg_files = (
+  Dir.glob(File.join(ROOT, 'figures', '*.svg')) +
+  Dir.glob(File.join(ROOT, '17-USC-102b-Laws-to-Diophantine-Frontiers', 'figures', '*.svg')) +
+  Dir.glob(File.join(ROOT, '17-USC-102b-Laws-to-Diophantine-Frontiers', '*', 'figures', '*.svg'))
+).sort
+issues << "Expected 18 SVG files, got #{svg_files.length}" unless svg_files.length == 18
 
 ASCII_MATH_BANNED = [
   /theta\^|theta\+/i,
@@ -283,11 +309,11 @@ md_files.each do |path|
   end
 end
 
-# 6. Rule 22 check on all 7 CSVs + TeX files
+# 6. Rule 22 check on all 12 CSVs + all 7 TeX files
 (csv_expectations.map(&:first) + [
   'ams-submission-dossier/Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex',
   '17-USC-102b-Laws-to-Diophantine-Frontiers/Classical_Laws_to_Beal_and_Zeta_Bridges.tex'
-]).each do |rel|
+] + standalone_tex_files).each do |rel|
   full = File.join(ROOT, rel)
   next unless File.file?(full)
   File.read(full, encoding: 'UTF-8').lines.each_with_index do |line, idx|

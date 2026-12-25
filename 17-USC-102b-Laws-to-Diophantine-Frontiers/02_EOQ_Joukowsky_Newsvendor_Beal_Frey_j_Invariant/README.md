@@ -2,7 +2,7 @@
 
 > **Proof Tabs:** [`[Overview]`](../README.md) &nbsp;|&nbsp; [`[1. Weighted AM–GM & Eisenstein Lift]`](../01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost/README.md) &nbsp;|&nbsp; **`[2. EOQ Joukowsky & Frey j-Invariant]`** &nbsp;|&nbsp; [`[3. SL₂(ℤ) Newsvendor–Planck Duality]`](../03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/README.md) &nbsp;|&nbsp; [`[4. Cardano Cubic & Vieta Reciprocity]`](../04_Cardano_Depressed_Cubic_and_Vieta_Clock_Reciprocity/README.md) &nbsp;|&nbsp; [`[5. Simpson H=1, ζ(4) & Eisenstein L(1)]`](../05_Simpson_H1_Filter_Euler_Zeta4_and_Eisenstein_L1/README.md)
 
-> **Direct Links:** [← Proof 1](../01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost/README.md) &nbsp;|&nbsp; [Typeset PDF](../Classical_Laws_to_Beal_and_Zeta_Bridges.pdf) &nbsp;|&nbsp; [Lean 4 Proof (`frey_j_invariant_eoq_joukowsky_and_newsvendor_law`)](../../lean4/SvhUnified/ClassicalToFrontierBridges.lean) &nbsp;|&nbsp; [Certificate CSV (`BRG-JFREY-EOQ`)](../SVH_Classical_to_Frontier_Bridge_Certificates.csv) &nbsp;|&nbsp; [Next: Proof 3 →](../03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/README.md)
+> **Standalone Publication Package:** [**Typeset PDF (`EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant.pdf`)**](EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant.pdf) &nbsp;|&nbsp; [`amsart` LaTeX](EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant.tex) &nbsp;|&nbsp; [Source Bundle (`.tar.gz`)](SVH_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant_Source.tar.gz) &nbsp;|&nbsp; [Certificate CSV](SVH_Proof02_EOQ_Newsvendor_Frey_j_Certificates.csv) &nbsp;|&nbsp; [Lean 4 Proof (`frey_j_invariant_eoq_joukowsky_and_newsvendor_law`)](../../lean4/SvhUnified/ClassicalToFrontierBridges.lean) &nbsp;|&nbsp; [Next: Proof 3 →](../03_SL2Z_Newsvendor_Littles_Law_Planck_Duality/README.md)
 
 ---
 
@@ -68,7 +68,7 @@ Because $J - 1 = \frac{(a - b)^2}{2ab} \ge 0$ and $(4J + 5)^2 \gt 0$, we obtain 
 
 ## Visual Verification (Exact $k \leftrightarrow 1/k$ Symmetry & CM Floor)
 
-![Figure 1 — Free AM-GM and Eisenstein Proof-Collision Lift and Beal-Frey j-Invariant Law](../figures/fig_bridge_01_amgm_eisenstein_szpiro_boost.svg)
+![Figure 1 — EOQ Joukowsky and Newsvendor Fractile Symmetry of the Beal-Frey j-Invariant](figures/fig_02_eoq_joukowsky_frey_j_invariant.svg)
 
 ---
 
