@@ -16,7 +16,7 @@ csv_expectations = [
   ['data/SVH_Ecosystem_Theorem_Census.csv', 14],
   ['what-improved/Foundations_to_Synthesis_Upgrade_Summary.csv', 6],
   ['where-the-conjecture-stands/beal_conjecture_status_ledger.csv', 14],
-  ['ams-submission-dossier/MANIFEST_All_Synthesis_Artifacts.csv', 13],
+  ['AMS_MCOM_Beal_Conjecture_Unified_Synthesis/MANIFEST_All_Synthesis_Artifacts.csv', 18],
   ['17-USC-102b-Laws-to-Diophantine-Frontiers/SVH_Classical_to_Frontier_Bridge_Certificates.csv', 10],
   ['17-USC-102b-Laws-to-Diophantine-Frontiers/01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost/SVH_Proof01_AMGM_Eisenstein_Szpiro_Certificates.csv', 4],
   ['17-USC-102b-Laws-to-Diophantine-Frontiers/02_EOQ_Joukowsky_Newsvendor_Beal_Frey_j_Invariant/SVH_Proof02_EOQ_Newsvendor_Frey_j_Certificates.csv', 9],
@@ -51,6 +51,9 @@ standalone_tex_files = [
   'lean4/SvhUnified/ClassicalToFrontierBridges.lean',
   'lean4/SvhUnified/RiemannHypothesisClockBridges.lean',
   'lean4/SvhUnified/AXIOM_AUDIT_LOG.txt',
+  'AMS_MCOM_Beal_Conjecture_Unified_Synthesis/SVH_Beal_Conjecture_Unified_Synthesis_AMS_MCOM.pdf',
+  'AMS_MCOM_Beal_Conjecture_Unified_Synthesis/SVH_Beal_Conjecture_Unified_Synthesis_AMS_MCOM.tex',
+  'AMS_MCOM_Beal_Conjecture_Unified_Synthesis/SVH_Beal_Conjecture_Unified_Synthesis_AMS_MCOM_Source.tar.gz',
   'Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.pdf',
   'Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.tex',
   'Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/SVH_Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges_Source.tar.gz',
@@ -141,6 +144,8 @@ STALE_NAMING_PATTERNS = [
   /main_v2\.tex/,
   /main_consolidated_v2\.tex/,
   /research-paper-bridges/,
+  /ams-submission-dossier/,
+  /Beal_Hypergeometric_Mathlib4/,
   /\bAnalyses\s+0[1-6]\b|\bAnalysis\s+0[1-6]\b|\banalyses\//i,
   /(?<![A-Za-z0-9_])[Vv][12](?![A-Za-z0-9_])/
 ].freeze
@@ -176,7 +181,7 @@ md_files = (
   Dir.glob(File.join(ROOT, 'chapters', '*.md')) +
   Dir.glob(File.join(ROOT, 'what-improved', '*.md')) +
   Dir.glob(File.join(ROOT, 'where-the-conjecture-stands', '*.md')) +
-  Dir.glob(File.join(ROOT, 'ams-submission-dossier', '*.md')) +
+  Dir.glob(File.join(ROOT, 'AMS_MCOM_Beal_Conjecture_Unified_Synthesis', '*.md')) +
   Dir.glob(File.join(ROOT, '17-USC-102b-Laws-to-Diophantine-Frontiers', '*.md')) +
   Dir.glob(File.join(ROOT, '17-USC-102b-Laws-to-Diophantine-Frontiers', '*', '*.md')) +
   Dir.glob(File.join(ROOT, 'Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges', '*.md'))
@@ -342,7 +347,7 @@ end
 
 # 6. Rule 22 check on all 13 CSVs + all 8 TeX files
 (csv_expectations.map(&:first) + [
-  'ams-submission-dossier/Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex',
+  'AMS_MCOM_Beal_Conjecture_Unified_Synthesis/SVH_Beal_Conjecture_Unified_Synthesis_AMS_MCOM.tex',
   '17-USC-102b-Laws-to-Diophantine-Frontiers/Classical_Laws_to_Beal_and_Zeta_Bridges.tex',
   'Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges.tex'
 ] + standalone_tex_files).each do |rel|
