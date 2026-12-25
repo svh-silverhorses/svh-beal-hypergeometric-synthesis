@@ -141,6 +141,7 @@ STALE_NAMING_PATTERNS = [
   /main_v2\.tex/,
   /main_consolidated_v2\.tex/,
   /research-paper-bridges/,
+  /\bAnalyses\s+0[1-6]\b|\bAnalysis\s+0[1-6]\b|\banalyses\//i,
   /(?<![A-Za-z0-9_])[Vv][12](?![A-Za-z0-9_])/
 ].freeze
 

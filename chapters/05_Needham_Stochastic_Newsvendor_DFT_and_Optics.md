@@ -2,7 +2,7 @@
 
 > **Navigation:** [← Ch. 04 PWZ/DLMF](04_PWZ_AB_and_NIST_DLMF_Ch16_Unification.md) &nbsp;|&nbsp; [Repository Home](../README.md) &nbsp;|&nbsp; [Architecture Guide](../GUIDE_Architecture_and_Upgrade_Traceability.md) &nbsp;|&nbsp; **Ch. 05 Applied** &nbsp;|&nbsp; [Ch. 06 Uplift →](06_Foundations_vs_Synthesis_Benchmark_Uplift.md)
 
-**Implementing Analysis 05 Conclusions (`Pair 5A` & `Pair 5B`):** In our comparative audit, **Pair 5A** (SVH's `4,444` Argand Clocks & 3D Studio vs. Tristan Needham's *Visual Complex Analysis*) won Balanced Nash (`86.1` vs. `83.4`), while **Pair 5B** (SVH Newsvendor / Harmonics / $W_6$ vs. Arrow–Harris–Marschak / Simpson 1759 / Hillery–Zubairy 2006) was the second of only two pairs where external peers led Foundations (`86.3` vs. `81.4`). Chapter 05 implements all four Domain 5 synthesis upgrades — lifting **Pair 5A to `90.2`** and pushing **Pair 5B to `88.3` (`+6.9`)**, surpassing standalone external `86.3`.
+**Implementing Benchmark Comparison 05 Conclusions (`Pair 5A` & `Pair 5B`):** In our comparative audit, **Pair 5A** (SVH's `4,444` Argand Clocks & 3D Studio vs. Tristan Needham's *Visual Complex Analysis*) won Balanced Nash (`86.1` vs. `83.4`), while **Pair 5B** (SVH Newsvendor / Harmonics / $W_6$ vs. Arrow–Harris–Marschak / Simpson 1759 / Hillery–Zubairy 2006) was the second of only two pairs where external peers led Foundations (`86.3` vs. `81.4`). Chapter 05 implements all four Domain 5 synthesis upgrades — lifting **Pair 5A to `90.2`** and pushing **Pair 5B to `88.3` (`+6.9`)**, surpassing standalone external `86.3`.
 
 ![Chapter 05 Needham Stochastic Newsvendor DFT and Optics Synthesis](../figures/fig_05_stochastic_newsvendor_dft_and_optics.svg)
 
@@ -70,7 +70,7 @@ $$
 
 ## 4. Upgrade 5B-3 — Honest Physical Boundary: Classical $W_6$ Contrast vs. Hillery–Zubairy (2006) Entanglement Witness
 
-Analysis 05 identified a subtle scientific risk in Foundations: naming SVH's classical $H=6$ algebraic contrast $W_6 = \pm 8.00$ alongside quantum optics vocabulary could mislead readers into equating a deterministic classical Fourier invariant with a quantum entanglement witness. Chapter 05 draws a crystal-clear, rigorous boundary:
+Benchmark Comparison 05 identified a subtle scientific risk in Foundations: naming SVH's classical $H=6$ algebraic contrast $W_6 = \pm 8.00$ alongside quantum optics vocabulary could mislead readers into equating a deterministic classical Fourier invariant with a quantum entanglement witness. Chapter 05 draws a crystal-clear, rigorous boundary:
 
 | Property | **SVH Harmonic Contrast $W_6$** | **Hillery–Zubairy (2006) Entanglement Witness** |
 | :--- | :--- | :--- |

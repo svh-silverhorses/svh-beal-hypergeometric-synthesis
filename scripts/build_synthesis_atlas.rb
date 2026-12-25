@@ -6,7 +6,7 @@
 # Uses the EXACT same open-formula equations (P, R, T, U_lin, U_geo) established
 # in svh-theorem-comparison-parsability-practicality-atlas to measure genuine,
 # conservative Foundations -> Synthesis uplift after implementing every improvement
-# discovered in Analyses 01-06 + deep PWZ (A=B) & NIST DLMF Ch. 16 integration.
+# discovered in Benchmark Comparisons 01-06 + deep PWZ (A=B) & NIST DLMF Ch. 16 integration.
 #
 # Renders ALL 11 high-contrast editorial SVGs (fig_00 .. fig_10) using true
 # mathematical Unicode glyphs (θ, Γ, Δ, Φ, δ, γ, η, ε, Σ, ∞, ℤ, ℚ, ≤, ≥, ≠,
@@ -435,7 +435,7 @@ fig01_body = <<~BODY
   <text x="44" y="288" fill="#0F172A" font-family="#{FONT_MONO}" font-size="12.2" font-weight="700">3. window2_c_mod16: degree-11 &amp; degree-13 expansions</text>
   <text x="44" y="312" fill="#334155" font-family="#{FONT_SANS}" font-size="12.5">Expands (16q + r)#{sup('11')} and (16q + r)#{sup('13')} manually</text>
   <rect x="44" y="346" width="470" height="76" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
-  <text x="60" y="372" fill="#0369A1" font-family="#{FONT_SANS}" font-size="13" font-weight="800">Foundations Strength &amp; Gap Identified in Analysis 01</text>
+  <text x="60" y="372" fill="#0369A1" font-family="#{FONT_SANS}" font-size="13" font-weight="800">Foundations Strength &amp; Gap Identified in Benchmark Comparison 01</text>
   <text x="60" y="394" fill="#1E293B" font-family="#{FONT_SANS}" font-size="12">65/65 kernel-verified, yet proved one prime at a time instead of</text>
   <text x="60" y="411" fill="#1E293B" font-family="#{FONT_SANS}" font-size="12">importing Mathlib QuadraticReciprocity for ∀ p ≡ 11, 13 (mod 24).</text>
 

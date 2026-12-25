@@ -2,7 +2,7 @@
 
 > **Navigation:** [Repository Home](../README.md) &nbsp;|&nbsp; [Architecture Guide](../GUIDE_Architecture_and_Upgrade_Traceability.md) &nbsp;|&nbsp; **Ch. 01** &nbsp;|&nbsp; [Ch. 02 →](02_Non_GRH_3_4_13_Pipeline_BDMTV_and_A03.md)
 
-**Implementing Analysis 01 Conclusions (`Pair 1A` & `Pair 1B`):** Analysis 01 proved that SVH's `65/65` Lean 4 proof suite excelled on Parsability (`90.3`), yet verified symplectic kills one prime at a time (`ZMod 11`, `ZMod 13`) rather than upstreaming a reusable infinite-family module into **Mathlib4** (where Pillar 3 of the 5-Pillar Mathlib Chasm — symplectic criteria and Halberstadt $\mathrm{III}^{\ast}$ — currently has `0` files). Meanwhile, Pair 1B showed that SVH's Integer Wronskian No-Free-Lunch Wall should be framed alongside **Alexandru Buium's positive $p$-adic jet-space geometry** so readers see both why Archimedean porting fails and how $p$-adic differential algebra succeeds.
+**Implementing Benchmark Comparison 01 Conclusions (`Pair 1A` & `Pair 1B`):** Benchmark Comparison 01 proved that SVH's `65/65` Lean 4 proof suite excelled on Parsability (`90.3`), yet verified symplectic kills one prime at a time (`ZMod 11`, `ZMod 13`) rather than upstreaming a reusable infinite-family module into **Mathlib4** (where Pillar 3 of the 5-Pillar Mathlib Chasm — symplectic criteria and Halberstadt $\mathrm{III}^{\ast}$ — currently has `0` files). Meanwhile, Pair 1B showed that SVH's Integer Wronskian No-Free-Lunch Wall should be framed alongside **Alexandru Buium's positive $p$-adic jet-space geometry** so readers see both why Archimedean porting fails and how $p$-adic differential algebra succeeds.
 
 ![Chapter 01 Mathlib4 Upstream PR and Dual Wronskian Synthesis](../figures/fig_01_mathlib4_pr_and_dual_wronskian.svg)
 

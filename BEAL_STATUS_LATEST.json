@@ -6,9 +6,9 @@
   "latest_commit_short": "9cf5922",
   "zenodo_doi": "10.5281/zenodo.25588205",
   "foundations_zenodo_doi": "10.5281/zenodo.25140123",
-  "digicert_tsa_serial": "0xE70D0F7704CE0ADB907E0F7DF61B591F",
-  "digicert_tsa_time_gmt": "Dec 25 13:39:38 2026 GMT",
-  "master_sha256_digest": "4f2d6ccccde6d3194838132a54adb257c62d1c9859f423559e59c01c6ed24ef9",
+  "digicert_tsa_serial": "0x1B4752ABDDB974CA337585761C284CEA",
+  "digicert_tsa_time_gmt": "Dec 25 15:38:48 2026 GMT",
+  "master_sha256_digest": "b89188a607592337a8198b4736c125f8d772aba324be25bebfa2da93db542b11",
   "census": {
     "a1_beal_nt_lean4": 67,
     "a2_atlas_textbook_lean4": 8,
