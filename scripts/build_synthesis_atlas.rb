@@ -258,6 +258,7 @@ CSV.open(census_csv, "w") do |csv|
     ["A1. Beal / Number Theory Lean 4", "Repo 4: svh-beal-hypergeometric-synthesis", "A03_Halberstadt_Symplectic_PR.lean", 4, 2, "Lean 4 + Mathlib4 (0 sorryAx)", "2 strictly new infinite-family theorems (mod 24 & odd-p mod 16) + 2 upstream PR lifts"],
     ["A2. Comparative Atlas Lean 4", "Repo 4 (formalizing Repo 3)", "AtlasAndTextbookLaws.lean (M.1-S.3)", 5, 5, "Lean 4 + Mathlib4 (0 sorryAx)", "Promoted from Cat C: M.1 Gradient, M.2 AM-GM, S.1/S.2 Pareto (0 axioms), S.3 Multiplier"],
     ["A2. Unified Textbook Lean 4", "Repo 4 (formalizing Repo 2)", "AtlasAndTextbookLaws.lean (Laws 6-8)", 3, 3, "Lean 4 + Mathlib4 (0 sorryAx)", "Promoted from Cat C: Asymptote Midpoint Tangent, Newsvendor Mirror, Clock/Countable Q[X]^2"],
+    ["A3. Classical-to-Frontier Bridges Lean 4", "Repo 4: svh-beal-hypergeometric-synthesis", "ClassicalToFrontierBridges.lean", 6, 6, "Lean 4 + Mathlib4 (0 sorryAx)", "Weighted AM-GM Beal lift (11.95x-24.56x), EOQ Frey j>=1728, SL2(Z), Cardano 3F2, Vieta reciprocity, Simpson 1/16 zeta(4)"],
     ["B. Exact-Q Symbolic Certs", "Repo 4: svh-beal-hypergeometric-synthesis", "svh_pwz_dlmf_engine.rb", 19, 19, "Exact Ruby Rational (19/19 PASS)", "4 Gosper + 4 WZ 1-line + 5 DLMF Ch.16 + 4 Collision + 2 AHM/DFT"],
     ["D. Verified Catalogs (Sep.)", "Repos 1 & 2", "4,444 Argand Clocks + 65 Gen-8 Floors", 4509, 4509, "Automated Audit / ARM64 NEON", "Strictly separated from formal theorems: 4,444 verified clocks & 65 Gen-8 floors (482T+ checks)"]
   ].each { |row| csv << row }
@@ -900,34 +901,35 @@ census_bars = [
   ["A1 · Synthesis Mathlib4 PR (Net New)",                2, "4 gross (2 infinite-family new + 2 PR lifts)",        "url(#v2BarH)", "#064E3B"],
   ["A2 · Comparative Atlas Laws (Lean 4)",                5, "M.1, M.2, S.1, S.2, S.3 (0 sorryAx, #print axioms)",  "url(#v2BarH)", "#064E3B"],
   ["A2 · Unified Textbook Laws (Lean 4)",                 3, "Midpoint Tangent · Mirror · Clock/ℵ₀ (0 sorryAx)",    "url(#v2BarH)", "#064E3B"],
+  ["A3 · Classical-to-Frontier Bridges (Lean 4)",         6, "AM–GM Lift · EOQ j · SL₂(ℤ) · Cardano/Vieta · ζ(4)", "url(#v2BarH)", "#064E3B"],
   ["B  · Exact-ℚ PWZ &amp; DLMF Ch. 16 Certs",           19, "4 Gosper · 4 WZ · 5 DLMF · 4 Coll · 2 AHM/DFT",       "url(#extBarH)","#7C2D12"]
 ]
 c9_svg = +""
 census_bars.each_with_index do |(lbl_xml, cnt, note_xml, grad, dk), i|
-  y = 248 + i * 54
+  y = 248 + i * 50
   bw = [((cnt / 70.0) * 340.0), 16.0].max
   bg = i.even? ? "#F8FAFC" : "#FFFFFF"
-  c9_svg << %(<rect x="24" y="#{y - 6}" width="1072" height="44" rx="7" fill="#{bg}"/>\n)
-  c9_svg << %(<text x="38" y="#{y + 21}" fill="#0F172A" font-family="#{FONT_SANS}" font-size="13.0" font-weight="700">#{lbl_xml}</text>\n)
-  c9_svg << %(<rect x="334" y="#{y + 3}" width="340" height="26" rx="6" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>\n)
-  c9_svg << %(<rect x="334" y="#{y + 3}" width="#{format('%.1f', bw)}" height="26" rx="6" fill="#{grad}" stroke="#{dk}" stroke-width="1.8"/>\n)
+  c9_svg << %(<rect x="24" y="#{y - 6}" width="1072" height="42" rx="7" fill="#{bg}"/>\n)
+  c9_svg << %(<text x="38" y="#{y + 20}" fill="#0F172A" font-family="#{FONT_SANS}" font-size="12.6" font-weight="700">#{lbl_xml}</text>\n)
+  c9_svg << %(<rect x="334" y="#{y + 2}" width="340" height="25" rx="6" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>\n)
+  c9_svg << %(<rect x="334" y="#{y + 2}" width="#{format('%.1f', bw)}" height="25" rx="6" fill="#{grad}" stroke="#{dk}" stroke-width="1.8"/>\n)
   if bw > 60
-    c9_svg << %(<text x="#{format('%.1f', 334 + bw - 10)}" y="#{y + 21}" text-anchor="end" fill="#FFFFFF" font-family="#{FONT_MONO}" font-size="12.5" font-weight="800">#{cnt}</text>\n)
+    c9_svg << %(<text x="#{format('%.1f', 334 + bw - 10)}" y="#{y + 19}" text-anchor="end" fill="#FFFFFF" font-family="#{FONT_MONO}" font-size="12.2" font-weight="800">#{cnt}</text>\n)
   else
-    c9_svg << %(<text x="#{format('%.1f', 334 + bw + 8)}" y="#{y + 21}" fill="#0F172A" font-family="#{FONT_MONO}" font-size="12.5" font-weight="800">#{cnt}</text>\n)
+    c9_svg << %(<text x="#{format('%.1f', 334 + bw + 8)}" y="#{y + 19}" fill="#0F172A" font-family="#{FONT_MONO}" font-size="12.2" font-weight="800">#{cnt}</text>\n)
   end
-  c9_svg << %(<text x="692" y="#{y + 21}" fill="#334155" font-family="#{FONT_SANS}" font-size="11.6" font-weight="600">#{note_xml}</text>\n)
+  c9_svg << %(<text x="692" y="#{y + 20}" fill="#334155" font-family="#{FONT_SANS}" font-size="11.4" font-weight="600">#{note_xml}</text>\n)
 end
 
 fig09_body = <<~BODY
-  #{header_band(1120, "SVH Ecosystem Theorem Census (All 4 Repositories — 100% Machine-Verified)", "A1: 67 Beal/NT Lean 4 + A2: 8 Atlas/Textbook Lean 4 = 75 Lean 4 + B: 19 Exact-ℚ = 94/94 Machine-Verified (Catalogs Separate)")}
+  #{header_band(1120, "SVH Ecosystem Theorem Census (All 4 Repositories — 100/100 Machine-Verified)", "A1: 67 Beal/NT + A2: 8 Atlas/Book + A3: 6 Bridges = 81 Lean 4 + B: 19 Exact-ℚ = 100/100 Machine-Verified (Catalogs Separate)")}
 
   <!-- Top 4 KPI Stat Cards -->
   <rect x="24" y="112" width="254" height="106" rx="12" fill="#F0F9FF" stroke="#0369A1" stroke-width="2.4" filter="url(#cardShadow)"/>
-  <text x="42" y="138" fill="#0369A1" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">LEAN 4 KERNEL (A1 + A2)</text>
-  <text x="42" y="178" fill="#0C4A6E" font-family="#{FONT_MONO}" font-size="34" font-weight="800">75</text>
+  <text x="42" y="138" fill="#0369A1" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">LEAN 4 KERNEL (A1–A3)</text>
+  <text x="42" y="178" fill="#0C4A6E" font-family="#{FONT_MONO}" font-size="34" font-weight="800">81</text>
   <text x="100" y="176" fill="#334155" font-family="#{FONT_SANS}" font-size="12.2" font-weight="700">unique theorems</text>
-  <text x="42" y="204" fill="#475569" font-family="#{FONT_MONO}" font-size="10.6" font-weight="700">A1: 67 Beal/NT · A2: 8 Atlas/Book</text>
+  <text x="42" y="204" fill="#475569" font-family="#{FONT_MONO}" font-size="10.2" font-weight="700">A1: 67 · A2: 8 · A3: 6 Bridges</text>
 
   <rect x="296" y="112" width="254" height="106" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="2.4" filter="url(#cardShadow)"/>
   <text x="314" y="138" fill="#047857" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">EXACT-ℚ SYMBOLIC (B)</text>
@@ -937,9 +939,9 @@ fig09_body = <<~BODY
 
   <rect x="568" y="112" width="256" height="106" rx="12" fill="#0F172A" stroke="#0F172A" stroke-width="2.4" filter="url(#cardShadow)"/>
   <text x="586" y="138" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">MACHINE-VERIFIED (A + B)</text>
-  <text x="586" y="178" fill="#FFFFFF" font-family="#{FONT_MONO}" font-size="34" font-weight="800">94</text>
-  <text x="644" y="176" fill="#E2E8F0" font-family="#{FONT_SANS}" font-size="12.2" font-weight="700">of 94 (100%)</text>
-  <text x="586" y="204" fill="#FDE68A" font-family="#{FONT_MONO}" font-size="10.6" font-weight="700">96 w/ 2 Lean lem. · 0 sorryAx</text>
+  <text x="586" y="178" fill="#FFFFFF" font-family="#{FONT_MONO}" font-size="34" font-weight="800">100</text>
+  <text x="664" y="176" fill="#E2E8F0" font-family="#{FONT_SANS}" font-size="12.2" font-weight="700">of 100 (100%)</text>
+  <text x="586" y="204" fill="#FDE68A" font-family="#{FONT_MONO}" font-size="10.6" font-weight="700">102 w/ 2 Lean lem. · 0 sorryAx</text>
 
   <rect x="842" y="112" width="254" height="106" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.4" filter="url(#cardShadow)"/>
   <text x="860" y="138" fill="#C2410C" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">CATALOGS D (SEPARATE)</text>
@@ -955,12 +957,12 @@ fig09_body = <<~BODY
   #{c9_svg}
 
   <!-- Bottom Honesty Banner -->
-  <rect x="24" y="526" width="1072" height="86" rx="12" fill="#0F172A" filter="url(#cardShadow)"/>
-  <text x="44" y="553" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="13.8" font-weight="800">Strict Anti-Inflation Policy: A1 (67 Beal/NT) &amp; A2 (8 Atlas/Textbook) Kept Explicitly Separated (0 Double-Counting)</text>
-  <text x="44" y="576" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12.0" font-weight="500">All 8 former prose laws (5 Atlas M.1–S.3 + 3 Textbook) are promoted to Lean 4 (A2, #print axioms verified: 0 sorryAx, std axioms only);</text>
-  <text x="44" y="596" fill="#E2E8F0" font-family="#{FONT_SANS}" font-size="12.0" font-weight="500">LaTeX overlaps (Papers 01–11) are excluded, and Category D catalogs (4,444 Argand clocks + 65 Gen-8 floors) remain strictly separate.</text>
+  <rect x="24" y="556" width="1072" height="86" rx="12" fill="#0F172A" filter="url(#cardShadow)"/>
+  <text x="44" y="583" fill="#6EE7B7" font-family="#{FONT_SANS}" font-size="13.8" font-weight="800">Strict Anti-Inflation Policy: A1 (67 Beal/NT), A2 (8 Atlas/Book) &amp; A3 (6 Bridges) Separated (0 Double-Counting)</text>
+  <text x="44" y="606" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="12.0" font-weight="500">All 18 Synthesis Lean 4 theorems compile with 0 errors, 0 warnings, 0 sorryAx (#print axioms audited; standard axioms only);</text>
+  <text x="44" y="626" fill="#E2E8F0" font-family="#{FONT_SANS}" font-size="12.0" font-weight="500">LaTeX overlaps (Papers 01–11) are excluded, and Category D catalogs (4,444 Argand clocks + 65 Gen-8 floors) remain strictly separate.</text>
 BODY
-write_svg("fig_09_svh_ecosystem_theorem_census.svg", 1120, 632, "SVH Ecosystem Theorem Census Across All 4 Repositories", fig09_body)
+write_svg("fig_09_svh_ecosystem_theorem_census.svg", 1120, 662, "SVH Ecosystem Theorem Census Across All 4 Repositories", fig09_body)
 
 # === FIG 10: Upgraded Five-Pillars & Three-Doors Roadmap (Modeled on Original fig12) ===
 pillars_10 = [
@@ -1004,8 +1006,8 @@ fig10_body = <<~BODY
   <rect x="36" y="28" width="372" height="22" rx="11" fill="#F59E0B"/>
   <text x="222" y="43" text-anchor="middle" fill="#0F172A" font-family="#{FONT_SANS}" font-size="10.8" font-weight="800">SVH HYPERGEOMETRIC &amp; MATHLIB4 · ROADMAP TO ℤ</text>
   <text x="424" y="43" fill="#94A3B8" font-family="#{FONT_SANS}" font-size="11.5" font-weight="700">BEAL CONJECTURE &amp; PWZ / DLMF VISUAL ATLAS · 2026 EDITION</text>
-  <text x="36" y="77" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="21.0" font-weight="800">From 75 Unique Lean 4 Theorems &amp; 19 PWZ/DLMF Certs to Full Integer Beal Closure</text>
-  <text x="36" y="100" fill="#CBD5E1" font-family="#{FONT_SANS}" font-size="12.2" font-weight="500">Complete 2026 map: 94/94 (100%) machine-verified (A1: 67 Beal/NT + A2: 8 Atlas/Book + B: 19 Exact-ℚ), Pillar 3 PR live, and 3 doors to ℤ</text>
+  <text x="36" y="77" fill="#FFFFFF" font-family="#{FONT_SANS}" font-size="21.0" font-weight="800">From 81 Unique Lean 4 Theorems &amp; 19 PWZ/DLMF Certs to Full Integer Beal Closure</text>
+  <text x="36" y="100" fill="#CBD5E1" font-family="#{FONT_SANS}" font-size="12.2" font-weight="500">Complete 2026 map: 100/100 (100%) machine-verified (A1: 67 Beal/NT + A2: 8 Atlas/Book + A3: 6 Bridges + B: 19 Exact-ℚ), Pillar 3 PR live</text>
 
   <!-- TOP LAYER: Destination — 3 Final Doors Over Z -->
   <rect x="24" y="128" width="1152" height="148" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.3" filter="url(#cardShadow)"/>
@@ -1023,7 +1025,7 @@ fig10_body = <<~BODY
   <rect x="419" y="168" width="362" height="96" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="2.0"/>
   <text x="600" y="188" text-anchor="middle" fill="#0369A1" font-family="#{FONT_SANS}" font-size="12.2" font-weight="800">DOOR B · GLOBAL GATE 1 (ALL EXPONENTS)</text>
   <text x="600" y="209" text-anchor="middle" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">Bridge Pasten (2024) exp(c · R#{sup('ε')}) → Polynomial C#{sub('0')} · N#{sup('8')}</text>
-  <text x="600" y="227" text-anchor="middle" fill="#1E293B" font-family="#{FONT_SANS}" font-size="10.6" font-weight="600">C#{sub('0')} ≤ #{pow10('21.15')} (3,5,7) · ≤ #{pow10('27.14')} (3,4,13) · ≤ #{pow10('109.24')} (4,5,23)</text>
+  <text x="600" y="227" text-anchor="middle" fill="#1E293B" font-family="#{FONT_SANS}" font-size="10.4" font-weight="600">AM–GM Lift: C#{sub('0')} ≤ #{pow10('22.40')} (3,5,7) · #{pow10('28.53')} (3,4,13) · #{pow10('110.32')} (4,5,23)</text>
   <text x="600" y="249" text-anchor="middle" fill="#0369A1" font-family="#{FONT_MONO}" font-size="10.6" font-weight="800">Instant Vise Closure Across Verified Frontier</text>
 
   <!-- Door C (Vivid Emerald) -->
@@ -1051,9 +1053,9 @@ fig10_body = <<~BODY
 
   <!-- Foundation Card 1 -->
   <rect x="42" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
-  <text x="223" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">75 Unique Lean 4 (A1: 67 Beal/NT + A2: 8 Laws)</text>
+  <text x="223" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="11.6" font-weight="800">81 Unique Lean 4 (A1: 67 · A2: 8 · A3: 6 Bridges)</text>
   <text x="56" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• A1: 67 Beal/NT (k[X] closed, mod 24 &amp; odd-p PR)</text>
-  <text x="56" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• A2: 5 Atlas (M.1–S.3) + 3 Textbook Laws (Lean 4)</text>
+  <text x="56" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• A2: 8 Atlas/Book + A3: 6 Classical-Frontier Bridges</text>
   <text x="56" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• #print axioms verified: 0 sorryAx, std axioms only</text>
 
   <!-- Foundation Card 2 -->
@@ -1061,19 +1063,19 @@ fig10_body = <<~BODY
   <text x="600" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">B: 19 / 19 PWZ (A=B) &amp; DLMF + 482T+ Mesh</text>
   <text x="433" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Exact-ℚ Gosper, 4 WZ certs &amp; Clausen #{f_pq(2, 1)}#{sup('2')} = #{f_pq(3, 2)}</text>
   <text x="433" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• DLMF §16.2 K = 0.789216 &amp; §16.8 Picard–Fuchs ODE</text>
-  <text x="433" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Gen-8 floors #{pow10('38.5')} / #{pow10('40.0')} / #{pow10('54.0')} (strip #{pow10('109.24')})</text>
+  <text x="433" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">• Gen-8 floors #{pow10('38.5')} / #{pow10('40.0')} / #{pow10('54.0')} (AM–GM #{pow10('110.32')})</text>
 
   <!-- Foundation Card 3 -->
   <rect x="796" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
-  <text x="977" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="11.8" font-weight="800">94 / 94 Machine-Verified · 4,444 Clocks · 4 Repos</text>
-  <text x="810" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• 100% machine-verified (75 Lean 4 + 19 Exact-ℚ)</text>
+  <text x="977" y="548" text-anchor="middle" fill="#047857" font-family="#{FONT_SANS}" font-size="11.6" font-weight="800">100 / 100 Machine-Verified · 4,444 Clocks · 4 Repos</text>
+  <text x="810" y="569" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• 100% machine-verified (81 Lean 4 + 19 Exact-ℚ)</text>
   <text x="810" y="588" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• Stochastic AHM Q#{sup('∗')} + Simpson–DFT (err 2.2 × #{pow10('−16')})</text>
   <text x="810" y="607" fill="#0F172A" font-family="#{FONT_SANS}" font-size="11.0" font-weight="600">• Foundations → Synthesis Nash: 79.37 → 85.03 (+5.66)</text>
 
   <!-- Bottom Key Takeaway Strip -->
   <rect x="24" y="646" width="1152" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
   <text x="42" y="669" fill="#0F172A" font-family="#{FONT_SANS}" font-size="12.0" font-weight="800">KEY TAKEAWAY:</text>
-  <text x="148" y="669" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">Polynomial Beal k[X] and 75 Lean 4 theorems (A1: 67 Beal/NT + A2: 8 Laws = 94/94 machine-verified) are live; Synthesis opens Pillar 3 for ℤ.</text>
+  <text x="148" y="669" fill="#1E293B" font-family="#{FONT_SANS}" font-size="11.2" font-weight="600">Polynomial Beal k[X] and 81 Lean 4 theorems (A1: 67 + A2: 8 + A3: 6 = 100/100 machine-verified) are live; Synthesis opens Pillar 3 for ℤ.</text>
 BODY
 write_svg("fig_10_five_pillars_and_three_doors_roadmap.svg", 1200, 700, "SVH Five Pillars and Three Final Doors to Integer Beal Closure", fig10_body)
 

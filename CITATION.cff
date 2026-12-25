@@ -6,21 +6,25 @@ authors:
   - family-names: Pyles
     given-names: Jonathan
     affiliation: "Independent Researcher, SVH — Silver Horses"
-version: "2026.12.23.1"
+version: "2026.12.25"
 doi: "10.5281/zenodo.25588205"
-date-released: "2026-12-23"
+date-released: "2026-12-25"
 license: MIT
 repository-code: "https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis"
 url: "https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis"
 abstract: >-
-  Unified Hypergeometric & Mathlib4 Synthesis edition (v2026.12.23.1) of the SVH Beal Conjecture
-  program, extending the Foundations Edition (Zenodo DOI 10.5281/zenodo.25140123) with two
-  kernel-verified Lean 4 + Mathlib4 modules (0 errors, 0 warnings, 0 sorryAx): A03_Halberstadt_Symplectic_PR.lean
-  (Pillar 3 upstream PR proving infinite-family symplectic incompatibility for every prime p = 11, 13 mod 24
-  and universal odd-p Window-2 mod-16 lock) and AtlasAndTextbookLaws.lean (formalizing all 5 Comparative
-  Atlas theorems M.1-S.3 and all 3 Unified Textbook structural laws, lifting the audited ecosystem to
-  A1: 67 Beal/NT Lean 4 + A2: 8 Atlas/Textbook Lean 4 = 75 unique Lean 4 theorems + B: 19 exact-Q PWZ/DLMF
-  certificates = 94/94 100% machine-verified, keeping 4,444 Argand clocks and 65 Gen-8 floors separate).
+  Unified Hypergeometric & Mathlib4 Synthesis edition (v2026.12.25) of the SVH Beal Conjecture
+  program, extending the Foundations Edition (Zenodo DOI 10.5281/zenodo.25140123) with three
+  kernel-verified Lean 4 + Mathlib4 modules (18/18 theorems, 0 errors, 0 warnings, 0 sorryAx):
+  A03_Halberstadt_Symplectic_PR.lean (Pillar 3 upstream PR proving infinite-family symplectic
+  incompatibility for every prime p = 11, 13 mod 24 and universal odd-p Window-2 mod-16 lock),
+  AtlasAndTextbookLaws.lean (all 5 Comparative Atlas theorems M.1-S.3 and 3 Unified Textbook laws),
+  and ClassicalToFrontierBridges.lean (five exact classical-to-frontier bridges lifting Beal
+  Proof-Collision Szpiro ceilings 11.95x-24.56x for free, unifying EOQ/Newsvendor with Beal-Frey
+  j >= 1728, SL2(Z) Planck duality, Cardano depressed cubic <=> DLMF 16.2 excess s = -1, Vieta
+  reciprocity, and Simpson 1/16 zeta(4) parity). Lifts the audited SVH ecosystem to A1: 67 + A2: 8
+  + A3: 6 = 81 unique Lean 4 theorems + B: 19 exact-Q PWZ/DLMF certificates = 100/100 (100%
+  machine-verified), keeping 4,444 Argand clocks and 65 Gen-8 floors strictly separate.
 keywords:
   - Beal Conjecture
   - Generalized Fermat Equation

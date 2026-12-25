@@ -9,14 +9,15 @@ require 'open3'
 ROOT = File.expand_path('..', __dir__)
 issues = []
 
-# 1. Verify all 6 required CSV files and exact row counts
+# 1. Verify all 7 required CSV files and exact row counts
 csv_expectations = [
   ['data/SVH_PWZ_DLMF_Verified_Certificates.csv', 19],
   ['data/SVH_Foundations_vs_Synthesis_Benchmark_Ledger.csv', 10],
-  ['data/SVH_Ecosystem_Theorem_Census.csv', 12],
+  ['data/SVH_Ecosystem_Theorem_Census.csv', 13],
   ['what-improved/Foundations_to_Synthesis_Upgrade_Summary.csv', 6],
   ['where-the-conjecture-stands/beal_conjecture_status_ledger.csv', 14],
-  ['ams-submission-dossier/MANIFEST_All_Synthesis_Artifacts.csv', 13]
+  ['ams-submission-dossier/MANIFEST_All_Synthesis_Artifacts.csv', 13],
+  ['research-paper-bridges/SVH_Classical_to_Frontier_Bridge_Certificates.csv', 10]
 ]
 csv_expectations.each do |rel_csv, expected_rows|
   full = File.join(ROOT, rel_csv)
@@ -34,12 +35,16 @@ end
   '.zenodo.json',
   'lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean',
   'lean4/SvhUnified/AtlasAndTextbookLaws.lean',
-  'lean4/SvhUnified/AXIOM_AUDIT_LOG.txt'
+  'lean4/SvhUnified/ClassicalToFrontierBridges.lean',
+  'lean4/SvhUnified/AXIOM_AUDIT_LOG.txt',
+  'research-paper-bridges/Classical_Laws_to_Beal_and_Zeta_Bridges.pdf',
+  'research-paper-bridges/Classical_Laws_to_Beal_and_Zeta_Bridges.tex',
+  'research-paper-bridges/SVH_Classical_Laws_to_Beal_and_Zeta_Bridges_Source.tar.gz'
 ].each do |meta|
   issues << "Missing required verification/archival file #{meta}" unless File.exist?(File.join(ROOT, meta))
 end
 
-# 3. Live execution check of the exact-Rational PWZ/DLMF Ruby engine
+# 3. Live execution check of the exact-Rational PWZ/DLMF Ruby engine & Classical-to-Frontier Bridges verifier
 engine_path = File.join(ROOT, 'scripts', 'svh_pwz_dlmf_engine.rb')
 if File.exist?(engine_path)
   out, err, status = Open3.capture3('/usr/bin/ruby', '-EUTF-8', engine_path)
@@ -50,9 +55,19 @@ else
   issues << 'Missing scripts/svh_pwz_dlmf_engine.rb'
 end
 
-# 4. Validate all 11 SVG figures (REXML well-formedness + zero '!' + Rule 20 ASCII math + Rule 22 stale v1/v2)
-svg_files = Dir.glob(File.join(ROOT, 'figures', '*.svg')).sort
-issues << "Expected 11 SVG files, got #{svg_files.length}" unless svg_files.length == 11
+bridges_path = File.join(ROOT, 'research-paper-bridges', 'verify_classical_frontier_bridges.rb')
+if File.exist?(bridges_path)
+  out, err, status = Open3.capture3('/usr/bin/ruby', '-EUTF-8', bridges_path)
+  unless status.success? && out.include?('ALL 10 CLASSICAL-TO-FRONTIER BRIDGE CERTIFICATES & 2 SVGS VERIFIED')
+    issues << "Classical-to-Frontier Bridges verifier failed (exit=#{status.exitstatus}): #{err.strip}"
+  end
+else
+  issues << 'Missing research-paper-bridges/verify_classical_frontier_bridges.rb'
+end
+
+# 4. Validate all 13 SVG figures (11 core + 2 research-paper-bridges: REXML + zero '!' + Rule 20 ASCII math + Rule 22 stale v1/v2)
+svg_files = (Dir.glob(File.join(ROOT, 'figures', '*.svg')) + Dir.glob(File.join(ROOT, 'research-paper-bridges', 'figures', '*.svg'))).sort
+issues << "Expected 13 SVG files, got #{svg_files.length}" unless svg_files.length == 13
 
 ASCII_MATH_BANNED = [
   /theta\^|theta\+/i,
@@ -111,15 +126,16 @@ svg_files.each do |svg|
   end
 end
 
-# 5. Audit all 19 Markdown files across 22 strict GitHub MathJax + SVH style + naming rules
+# 5. Audit all 20 Markdown files across 22 strict GitHub MathJax + SVH style + naming rules
 md_files = (
   Dir.glob(File.join(ROOT, '*.md')) +
   Dir.glob(File.join(ROOT, 'chapters', '*.md')) +
   Dir.glob(File.join(ROOT, 'what-improved', '*.md')) +
   Dir.glob(File.join(ROOT, 'where-the-conjecture-stands', '*.md')) +
-  Dir.glob(File.join(ROOT, 'ams-submission-dossier', '*.md'))
+  Dir.glob(File.join(ROOT, 'ams-submission-dossier', '*.md')) +
+  Dir.glob(File.join(ROOT, 'research-paper-bridges', '*.md'))
 ).sort
-issues << "Expected 19 Markdown files, got #{md_files.length}" unless md_files.length == 19
+issues << "Expected 20 Markdown files, got #{md_files.length}" unless md_files.length == 20
 
 md_files.each do |path|
   rel = path.sub("#{ROOT}/", '')
@@ -265,8 +281,11 @@ md_files.each do |path|
   end
 end
 
-# 6. Rule 22 check on all 6 CSVs + TeX file
-(csv_expectations.map(&:first) + ['ams-submission-dossier/Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex']).each do |rel|
+# 6. Rule 22 check on all 7 CSVs + TeX files
+(csv_expectations.map(&:first) + [
+  'ams-submission-dossier/Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex',
+  'research-paper-bridges/Classical_Laws_to_Beal_and_Zeta_Bridges.tex'
+]).each do |rel|
   full = File.join(ROOT, rel)
   next unless File.file?(full)
   File.read(full, encoding: 'UTF-8').lines.each_with_index do |line, idx|
