@@ -3,7 +3,7 @@
   "repository": "svh-silverhorses/svh-beal-hypergeometric-synthesis",
   "updated_date_iso": "2026-12-25",
   "updated_date_display": "December 25, 2026",
-  "latest_commit_short": "679cb9a",
+  "latest_commit_short": "9cf5922",
   "zenodo_doi": "10.5281/zenodo.25588205",
   "foundations_zenodo_doi": "10.5281/zenodo.25140123",
   "digicert_tsa_serial": "0xE70D0F7704CE0ADB907E0F7DF61B591F",
@@ -47,5 +47,5 @@
       }
     }
   },
-  "status_badge_label": "2026-12-25 · 679cb9a"
+  "status_badge_label": "2026-12-25 · 9cf5922"
 }
