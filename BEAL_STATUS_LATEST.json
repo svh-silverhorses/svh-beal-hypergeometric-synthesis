@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "repository": "svh-silverhorses/svh-beal-hypergeometric-synthesis",
+  "updated_date_iso": "2026-12-25",
+  "updated_date_display": "December 25, 2026",
+  "latest_commit_short": "679cb9a",
+  "zenodo_doi": "10.5281/zenodo.25588205",
+  "foundations_zenodo_doi": "10.5281/zenodo.25140123",
+  "digicert_tsa_serial": "0xE70D0F7704CE0ADB907E0F7DF61B591F",
+  "digicert_tsa_time_gmt": "Dec 25 13:39:38 2026 GMT",
+  "master_sha256_digest": "4f2d6ccccde6d3194838132a54adb257c62d1c9859f423559e59c01c6ed24ef9",
+  "census": {
+    "a1_beal_nt_lean4": 67,
+    "a2_atlas_textbook_lean4": 8,
+    "a3_classical_bridges_lean4": 6,
+    "a4_rh_clock_bridges_lean4": 4,
+    "total_unique_lean4": 85,
+    "helper_lemmas": 2,
+    "b_exact_q_certs": 19,
+    "grand_total": 104,
+    "summary_badge": "104 / 104 (100% Verified)"
+  },
+  "beal_szpiro_lift": {
+    "boost_range": "11.95x-24.56x",
+    "max_ceiling_badge": "10^110.32 (Free AM-GM Lift)",
+    "max_log10_c0": "110.32",
+    "signatures": {
+      "(3, 5, 7)": {
+        "old_log10_c0": "21.15",
+        "new_log10_c0": "22.40",
+        "joint_boost_x": "17.56"
+      },
+      "(3, 4, 13)": {
+        "old_log10_c0": "27.14",
+        "new_log10_c0": "28.53",
+        "joint_boost_x": "24.56"
+      },
+      "(3, 4, 23)": {
+        "old_log10_c0": "41.29",
+        "new_log10_c0": "42.68",
+        "joint_boost_x": "24.56"
+      },
+      "(4, 5, 23)": {
+        "old_log10_c0": "109.24",
+        "new_log10_c0": "110.32",
+        "joint_boost_x": "11.95"
+      }
+    }
+  },
+  "status_badge_label": "2026-12-25 · 679cb9a"
+}
